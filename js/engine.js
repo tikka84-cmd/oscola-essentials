@@ -3,7 +3,7 @@
 
 import { el, renderRich } from './format.js';
 import { renderQuestion, maxPoints } from './questions.js';
-import { saveCheckpoint, takeCheckpoint, recordLevelResult } from './state.js';
+import { saveCheckpoint, takeCheckpoint, clearCheckpoint, recordLevelResult } from './state.js';
 
 export function runLevel({ level, progress, mount, onExit }) {
   const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
@@ -127,6 +127,15 @@ export function runLevel({ level, progress, mount, onExit }) {
     back.title = 'Back to home — your progress is saved';
     back.addEventListener('click', onExit);
 
+    const restart = el('button', 'btn-quiet', '↺');
+    restart.type = 'button';
+    restart.title = 'Restart this level from the beginning';
+    restart.setAttribute('aria-label', 'Restart this level');
+    restart.addEventListener('click', () => {
+      clearCheckpoint(progress);
+      showIntro(0);
+    });
+
     const label = el('span', 'level-title', renderRich(title));
 
     const bar = el('div', 'progress-track');
@@ -136,7 +145,7 @@ export function runLevel({ level, progress, mount, onExit }) {
     fill.style.width = `${Math.round(ratio * 100)}%`;
     bar.append(fill);
 
-    head.append(back, label, bar);
+    head.append(back, restart, label, bar);
     return head;
   }
 }

@@ -11,8 +11,20 @@ export function maxPoints(question) {
 }
 
 export function renderQuestion(question, mount, callbacks) {
+  if (question.teach) mount.append(teachBlock(question.teach));
   const renderer = RENDERERS[question.type];
   renderer(question, mount, callbacks);
+}
+
+// A rule card shown directly above a question, so the student reads the
+// rule first and then immediately applies it.
+function teachBlock(teach) {
+  const box = el('div', 'teach');
+  box.append(el('p', 'teach-kicker', 'The rule'));
+  if (teach.title) box.append(el('p', 'teach-title', renderRich(teach.title)));
+  box.append(el('p', 'teach-body', renderRich(teach.body)));
+  if (teach.example) box.append(el('p', 'q-citation', renderRich(teach.example)));
+  return box;
 }
 
 const RENDERERS = {

@@ -59,7 +59,8 @@ for (const mod of allModules) {
 const questionIds = new Set();
 const levelIds = new Set();
 
-for (const mod of allModules.filter((m) => m.status === 'ready')) {
+// Validate every module that has content, including "soon" seeds.
+for (const mod of allModules.filter((m) => m.dataFile)) {
   let content;
   try {
     content = await loadJSON(mod.dataFile);
@@ -98,6 +99,13 @@ for (const mod of allModules.filter((m) => m.status === 'ready')) {
       checkRich(where, q.prompt);
       checkRich(where, q.explain);
       checkRich(where, q.citation);
+
+      if (q.teach) {
+        if (!q.teach.body) problem(where, 'teach block missing "body"');
+        checkRich(where, q.teach.title);
+        checkRich(where, q.teach.body);
+        checkRich(where, q.teach.example);
+      }
 
       switch (q.type) {
         case 'choice':

@@ -3,7 +3,7 @@
 // forward once the basics are in place. Nothing is ever hard-locked.
 
 import { el, renderRich } from './format.js';
-import { isLevelCompleted, levelRecord } from './state.js';
+import { isLevelCompleted, levelRecord, resetAllProgress } from './state.js';
 
 export function renderHome({ registry, startModule, progress, mount, onPlayLevel }) {
   mount.replaceChildren();
@@ -93,13 +93,21 @@ export function renderHome({ registry, startModule, progress, mount, onPlayLevel
   view.append(strandsWrap);
 
   // ----- footer -----
-  view.append(
-    el(
-      'footer',
-      'home-footer',
-      'Progress saves automatically in this browser. Based on the University of Liverpool OSCOLA Quick Guide (5th edition).'
-    )
+  const footer = el(
+    'footer',
+    'home-footer',
+    'Progress saves automatically in this browser. Based on the University of Liverpool OSCOLA Quick Guide (5th edition). '
   );
+  const reset = el('button', 'reset-link', 'Reset progress');
+  reset.type = 'button';
+  reset.addEventListener('click', () => {
+    if (confirm('Start again from scratch? All progress will be cleared.')) {
+      resetAllProgress();
+      window.location.reload();
+    }
+  });
+  footer.append(reset);
+  view.append(footer);
 
   mount.append(view);
 

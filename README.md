@@ -58,6 +58,9 @@ Conventions:
   <i>Administrative Law</i>. Everything else is plain text (no HTML).
 - Every question carries a `ruleRef` naming the Quick Guide section it is
   based on, so answers can be audited against the source.
+- A question may carry an optional `teach` block (`body`, plus optional
+  `title` and `example`) — a rule card shown directly above the question,
+  so the student reads the rule first and immediately applies it.
 - UK English throughout.
 
 Question types the engine understands:

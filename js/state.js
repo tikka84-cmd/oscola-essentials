@@ -54,6 +54,14 @@ export function clearCheckpoint(progress) {
   save(progress);
 }
 
+export function resetAllProgress() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    // Nothing to do — storage was unavailable anyway.
+  }
+}
+
 export function recordLevelResult(progress, levelId, earned, total) {
   const existing = progress.levels[levelId];
   const best = existing ? Math.max(existing.best, earned) : earned;

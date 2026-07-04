@@ -173,6 +173,17 @@ body {
   font-size: 0.82rem;
 }
 
+.reset-link {
+  background: none;
+  border: none;
+  font: inherit;
+  color: var(--ink-soft);
+  text-decoration: underline dotted;
+  cursor: pointer;
+  padding: 0;
+}
+.reset-link:hover { color: var(--red); }
+
 /* ---------- level chrome ---------- */
 
 .level-header {
@@ -228,6 +239,26 @@ body {
 /* ---------- questions ---------- */
 
 .question { animation: rise 0.25s ease; }
+
+.teach {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 0 0 16px;
+}
+.teach-kicker {
+  margin: 0 0 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--navy);
+}
+.teach-title { margin: 0 0 4px; font-weight: 700; color: var(--navy); }
+.teach-body { margin: 0 0 6px; font-size: 0.95rem; }
+.teach .q-citation { margin-bottom: 0; background: var(--paper); }
 
 .q-prompt-text { font-size: 1.05rem; font-weight: 600; margin: 0 0 14px; }
 
