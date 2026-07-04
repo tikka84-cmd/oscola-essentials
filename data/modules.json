@@ -80,7 +80,8 @@
           "id": "biblio-convert",
           "title": "Convert",
           "blurb": "Footnote in, bibliography entry out.",
-          "status": "soon"
+          "status": "soon",
+          "dataFile": "data/biblio-convert.json"
         },
         {
           "id": "biblio-sort",

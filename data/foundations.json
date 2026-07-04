@@ -8,7 +8,7 @@
       "intro": [
         {
           "title": "Welcome to OSCOLA",
-          "body": "OSCOLA (the Oxford Standard for Citation of Legal Authorities) is the referencing style used in the Liverpool Law School. The big thing to know: it is a footnote style. Every reference goes in a footnote at the bottom of the page — no in-text citations, no endnotes."
+          "body": "OSCOLA (the Oxford Standard for Citation of Legal Authorities) is the referencing style used in the Liverpool Law School. The big thing to know: it is a footnote style. Every citation goes in a footnote at the bottom of the page — never in brackets in the text."
         },
         {
           "title": "Why bother?",
@@ -23,20 +23,20 @@
         {
           "id": "f1-q1",
           "type": "choice",
-          "prompt": "Where do your references go in OSCOLA?",
+          "prompt": "As you write your essay, where does each citation go?",
           "options": [
-            { "text": "In footnotes at the bottom of the page" },
+            { "text": "In a footnote at the bottom of the page" },
             {
               "text": "In brackets in the text, like (Smith, 2020)",
-              "explain": "That is an in-text style such as Harvard — OSCOLA never cites in the text."
+              "explain": "That is an in-text style such as Harvard — OSCOLA never puts citations in the text itself."
             },
             {
-              "text": "In endnotes at the end of the essay",
-              "explain": "OSCOLA does not use endnotes — every reference is a footnote on the page where it arises."
+              "text": "Only in a list of sources at the end",
+              "explain": "You will list every source at the end too — that is the bibliography — but the citation itself goes in a footnote on the page where you use the source."
             }
           ],
           "correct": 0,
-          "explain": "OSCOLA is a footnote style. It does not use in-text citations or endnotes.",
+          "explain": "OSCOLA is a footnote style: citations go in footnotes as they arise. Every source is also gathered into a bibliography at the end — that is the next level.",
           "ruleRef": { "label": "The OSCOLA referencing style" }
         },
         {
@@ -112,44 +112,6 @@
           "ruleRef": { "label": "Creating footnotes" }
         },
         {
-          "id": "f1-q6",
-          "type": "choice",
-          "prompt": "You have an interesting side-point that does not quite fit your argument. Should it live in a footnote?",
-          "options": [
-            { "text": "If it is important enough to include, put it in the text; if not, leave it out" },
-            {
-              "text": "Yes — footnotes are the place for extra comments",
-              "explain": "In student essays, avoid commentary in footnotes — you are working to tight word limits."
-            },
-            {
-              "text": "Yes, as long as it is short",
-              "explain": "Length is not the test. If it matters, it belongs in the text; if it does not, it is better excluded."
-            }
-          ],
-          "correct": 0,
-          "explain": "Try to avoid additional comments in footnotes in student essays. A good rule of thumb: if it is important enough to include, it should be in the text; if not, it is better excluded altogether.",
-          "ruleRef": { "label": "Creating footnotes" }
-        },
-        {
-          "id": "f1-q7",
-          "type": "choice",
-          "prompt": "Do footnotes count towards your word limit?",
-          "options": [
-            { "text": "It depends on your programme and module — check with the module coordinator" },
-            {
-              "text": "Never — footnotes are always free",
-              "explain": "Not always! It varies by programme and module, so check rather than assume."
-            },
-            {
-              "text": "Always — every word counts",
-              "explain": "It actually depends on your programme and module — check with the teaching team if unsure."
-            }
-          ],
-          "correct": 0,
-          "explain": "Whether footnotes are included in the word count depends on your programme and module. Always check with the module coordinator or teaching team if you are not sure.",
-          "ruleRef": { "label": "Creating footnotes" }
-        },
-        {
           "id": "f1-q8",
           "type": "choice",
           "prompt": "You write: 'This case highlights the far-reaching judicial role ushered in by the Human Rights Act 1998.' Does this sentence need a footnote for the Act?",
@@ -180,11 +142,11 @@
         },
         {
           "title": "Three sections, always in order",
-          "body": "A bibliography usually has three sections: a Table of Cases, then a Table of Legislation, then Secondary Sources (books, journal articles and other commentary — including official publications)."
+          "body": "A bibliography usually has three sections: a Table of Cases, then a Table of Legislation, then Secondary Sources (books, journal articles and other commentary — including official publications). Within each section, sources are listed in alphabetical order."
         },
         {
           "title": "Nearly the same, not quite",
-          "body": "Many bibliography entries look exactly like the footnote. But some change: authors flip to surname-first with initials, and case names lose their italics. Spotting those small changes is the skill.",
+          "body": "Many bibliography entries look exactly like the footnote, but some change in small ways — for example, authors flip to surname-first. You will practise those changes properly in the Bibliography strand.",
           "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011). — Bibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
         }
       ],
@@ -220,11 +182,11 @@
             },
             {
               "text": "It depends on the module",
-              "explain": "That is the rule for footnotes. The bibliography is simpler: it is not included in your word count."
+              "explain": "That is the rule for footnotes (check with your module coordinator). The bibliography is simpler: it is never included in your word count."
             }
           ],
           "correct": 0,
-          "explain": "Your bibliography is not included in your word count. (Footnotes are the ones that vary by module.)",
+          "explain": "Your bibliography is not included in your word count. (Whether footnotes count depends on your programme and module.)",
           "ruleRef": { "label": "Creating a bibliography" }
         },
         {
@@ -244,7 +206,7 @@
             {
               "text": "Corr v IBC Vehicles [2008] UKHL 13",
               "bucket": "Table of Cases",
-              "explain": "A case — it goes in the Table of Cases (and note: no italics for case names in the bibliography)."
+              "explain": "A case — it goes in the Table of Cases."
             },
             {
               "text": "Human Rights Act 1998",
@@ -276,67 +238,12 @@
           "ruleRef": { "label": "Creating a bibliography" }
         },
         {
-          "id": "f2-q5",
-          "type": "gapfill",
-          "prompt": "In the bibliography, authors flip around. Complete this bibliography entry for a book by Timothy Endicott.",
-          "template": "___, *Administrative Law* (2nd edn, OUP 2011).",
-          "options": [
-            { "text": "Endicott T" },
-            {
-              "text": "Timothy Endicott",
-              "explain": "First-name-first is the footnote form. In the bibliography the surname comes first, with initials."
-            },
-            {
-              "text": "Endicott Timothy",
-              "explain": "Right order, but the bibliography uses the author's initial(s), not their full first name."
-            }
-          ],
-          "correct": 0,
-          "explain": "In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
-          "ruleRef": { "label": "Books — general guidance" }
-        },
-        {
-          "id": "f2-q6",
-          "type": "choice",
-          "prompt": "In your footnote, the case name *Corr v IBC Vehicles* is in italics. How does it appear in the bibliography?",
-          "options": [
-            { "text": "Not in italics" },
-            {
-              "text": "Still in italics",
-              "explain": "Italics are for the text and footnotes — case names lose them in the bibliography."
-            },
-            {
-              "text": "Underlined instead",
-              "explain": "No underlining in OSCOLA — case names simply appear without italics in the bibliography."
-            }
-          ],
-          "correct": 0,
-          "explain": "Party names are italicised in the text and footnotes, but not in the bibliography.",
-          "ruleRef": { "label": "Cases — general guidance" }
-        },
-        {
-          "id": "f2-q7",
-          "type": "choice",
-          "prompt": "You cited 'Human Rights Act 1998, s 7' in a footnote. How does it appear in the Table of Legislation?",
-          "options": [
-            { "text": "Human Rights Act 1998" },
-            {
-              "text": "Human Rights Act 1998, s 7",
-              "explain": "Section and sub-section information is dropped in the Table of Legislation."
-            },
-            {
-              "text": "It is listed once for every section you cited",
-              "explain": "Each statute is listed once, without any section information."
-            }
-          ],
-          "correct": 0,
-          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute, listed alphabetically by first significant word.",
-          "ruleRef": { "label": "Table of legislation" }
-        },
-        {
           "id": "f2-q8",
           "type": "choice",
-          "prompt": "Where is the case Re Farquar's Estate listed in the Table of Cases?",
+          "teach": {
+            "body": "Each section of the bibliography runs in alphabetical order: cases by the first major word of the case name, legislation by the first significant word of the title, and secondary sources by author surname."
+          },
+          "prompt": "So where is the case Re Farquar's Estate listed in the Table of Cases?",
           "options": [
             { "text": "Under F, as 'Farquar's Estate, Re'" },
             {

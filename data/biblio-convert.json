@@ -1,0 +1,82 @@
+{
+  "id": "biblio-convert",
+  "title": "Convert",
+  "levels": [
+    {
+      "id": "biblio-convert-1",
+      "title": "Small changes, easy marks",
+      "intro": [
+        {
+          "title": "Footnote in, bibliography entry out",
+          "body": "Most bibliography entries look almost exactly like the footnote. The skill is spotting the small changes — they are quick to learn and students lose easy marks by missing them."
+        }
+      ],
+      "questions": [
+        {
+          "id": "bc1-q1",
+          "type": "gapfill",
+          "teach": {
+            "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
+            "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011). — Bibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
+          },
+          "prompt": "Now apply it to a different author. Complete this bibliography entry for an article by Paul Craig.",
+          "template": "___, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
+          "options": [
+            { "text": "Craig P" },
+            {
+              "text": "Paul Craig",
+              "explain": "First-name-first is the footnote form. In the bibliography the surname comes first, with initials."
+            },
+            {
+              "text": "Craig Paul",
+              "explain": "Right order, but the bibliography uses the author's initial(s), not their full first name."
+            }
+          ],
+          "correct": 0,
+          "explain": "In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
+          "ruleRef": { "label": "Journal articles — general guidance" }
+        },
+        {
+          "id": "bc1-q2",
+          "type": "choice",
+          "teach": {
+            "body": "Party names are in italics in the text of your work and in footnotes — but not in the bibliography."
+          },
+          "prompt": "Which is the correct Table of Cases entry?",
+          "options": [
+            { "text": "Corr v IBC Vehicles [2008] UKHL 13" },
+            {
+              "text": "*Corr v IBC Vehicles* [2008] UKHL 13",
+              "explain": "Italics are for the text and footnotes — case names lose them in the bibliography."
+            }
+          ],
+          "correct": 0,
+          "explain": "Do not put case names in italics in the Table of Cases.",
+          "ruleRef": { "label": "Cases — general guidance" }
+        },
+        {
+          "id": "bc1-q3",
+          "type": "choice",
+          "teach": {
+            "body": "In the Table of Legislation, list each statute once, without any section or sub-section information."
+          },
+          "prompt": "Your footnote reads 'Human Rights Act 1998, s 7.' How does it appear in the Table of Legislation?",
+          "options": [
+            { "text": "Human Rights Act 1998" },
+            {
+              "text": "Human Rights Act 1998, s 7",
+              "explain": "Section and sub-section information is dropped in the Table of Legislation."
+            },
+            {
+              "text": "It is listed once for every section you cited",
+              "explain": "Each statute is listed once, without any section information."
+            }
+          ],
+          "correct": 0,
+          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute, listed alphabetically by first significant word.",
+          "ruleRef": { "label": "Table of legislation" }
+        }
+      ]
+    }
+  ]
+}
