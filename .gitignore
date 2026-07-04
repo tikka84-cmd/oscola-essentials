@@ -1,0 +1,13 @@
+# OS cruft
+Thumbs.db
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Node (only used for local tooling, if ever installed)
+node_modules/
+
+# Local scratch
+*.log
