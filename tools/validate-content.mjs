@@ -1,0 +1,171 @@
+// Content sanity checker. Run after editing anything in /data:
+//   node tools/validate-content.mjs
+// Checks structure only — OSCOLA accuracy is always a human job,
+// verified against the Quick Guide.
+
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const problems = [];
+
+function problem(where, message) {
+  problems.push(`${where}: ${message}`);
+}
+
+function checkRich(where, text) {
+  if (typeof text !== 'string') return;
+  const stars = (text.match(/\*/g) ?? []).length;
+  if (stars % 2 !== 0) problem(where, `unbalanced *italics* markers in: "${text}"`);
+  if (/<[a-z/!]/i.test(text)) problem(where, `raw HTML is not allowed in content: "${text}"`);
+}
+
+async function loadJSON(rel) {
+  const raw = await readFile(path.join(root, rel), 'utf8');
+  return JSON.parse(raw);
+}
+
+const registry = await loadJSON('data/modules.json');
+
+// ---------- registry ----------
+
+for (const key of ['appTitle', 'tagline', 'guideUrl']) {
+  if (!registry[key]) problem('modules.json', `missing "${key}"`);
+}
+
+const allModules = [registry.start];
+for (const strand of registry.strands ?? []) {
+  allModules.push(...(strand.modules ?? []), ...(strand.more?.modules ?? []));
+}
+
+const moduleIds = new Set();
+for (const mod of allModules) {
+  const where = `modules.json → ${mod.id ?? '?'}`;
+  if (!mod.id) problem(where, 'module missing "id"');
+  if (moduleIds.has(mod.id)) problem(where, `duplicate module id "${mod.id}"`);
+  moduleIds.add(mod.id);
+  if (!mod.title) problem(where, 'module missing "title"');
+  if (!['ready', 'soon'].includes(mod.status)) {
+    problem(where, `status must be "ready" or "soon", got "${mod.status}"`);
+  }
+  if (mod.status === 'ready' && !mod.dataFile) {
+    problem(where, 'ready module needs a "dataFile"');
+  }
+}
+
+// ---------- module content ----------
+
+const questionIds = new Set();
+const levelIds = new Set();
+
+for (const mod of allModules.filter((m) => m.status === 'ready')) {
+  let content;
+  try {
+    content = await loadJSON(mod.dataFile);
+  } catch (err) {
+    problem(mod.dataFile, `cannot load: ${err.message}`);
+    continue;
+  }
+
+  if (content.id !== mod.id) {
+    problem(mod.dataFile, `content id "${content.id}" does not match registry id "${mod.id}"`);
+  }
+
+  for (const level of content.levels ?? []) {
+    const lWhere = `${mod.dataFile} → ${level.id ?? '?'}`;
+    if (!level.id) problem(lWhere, 'level missing "id"');
+    if (levelIds.has(level.id)) problem(lWhere, `duplicate level id "${level.id}"`);
+    levelIds.add(level.id);
+    if (!level.title) problem(lWhere, 'level missing "title"');
+    if (!level.questions?.length) problem(lWhere, 'level has no questions');
+
+    for (const card of level.intro ?? []) {
+      if (!card.body) problem(lWhere, 'intro card missing "body"');
+      checkRich(lWhere, card.title);
+      checkRich(lWhere, card.body);
+      checkRich(lWhere, card.example);
+    }
+
+    for (const q of level.questions ?? []) {
+      const where = `${lWhere} → ${q.id ?? '?'}`;
+      if (!q.id) problem(where, 'question missing "id"');
+      if (questionIds.has(q.id)) problem(where, `duplicate question id "${q.id}"`);
+      questionIds.add(q.id);
+      if (!q.prompt) problem(where, 'question missing "prompt"');
+      if (!q.explain) problem(where, 'question missing "explain" feedback');
+      if (!q.ruleRef?.label) problem(where, 'question missing "ruleRef.label" (Quick Guide section)');
+      checkRich(where, q.prompt);
+      checkRich(where, q.explain);
+      checkRich(where, q.citation);
+
+      switch (q.type) {
+        case 'choice':
+          checkOptions(where, q);
+          break;
+        case 'gapfill':
+          checkOptions(where, q);
+          if (!q.template?.includes('___')) {
+            problem(where, 'gapfill template must contain "___"');
+          }
+          checkRich(where, q.template);
+          break;
+        case 'build':
+          if (!Array.isArray(q.fragments) || q.fragments.length < 2) {
+            problem(where, 'build needs at least two "fragments"');
+          }
+          for (const f of q.fragments ?? []) checkRich(where, f);
+          for (const d of q.distractors ?? []) checkRich(where, d);
+          for (const field of q.brief ?? []) {
+            if (!field.label || !field.value) problem(where, 'brief rows need "label" and "value"');
+          }
+          break;
+        case 'sort':
+          if (!Array.isArray(q.buckets) || q.buckets.length < 2) {
+            problem(where, 'sort needs at least two "buckets"');
+          }
+          if (!Array.isArray(q.items) || q.items.length === 0) {
+            problem(where, 'sort needs "items"');
+          }
+          for (const item of q.items ?? []) {
+            if (!item.text) problem(where, 'sort item missing "text"');
+            checkRich(where, item.text);
+            checkRich(where, item.explain);
+            if (!q.buckets?.includes(item.bucket)) {
+              problem(where, `sort item bucket "${item.bucket}" is not one of the buckets`);
+            }
+          }
+          break;
+        default:
+          problem(where, `unknown question type "${q.type}"`);
+      }
+    }
+  }
+}
+
+function checkOptions(where, q) {
+  if (!Array.isArray(q.options) || q.options.length < 2) {
+    problem(where, 'needs at least two "options"');
+    return;
+  }
+  if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct >= q.options.length) {
+    problem(where, `"correct" index ${q.correct} is out of range`);
+  }
+  for (const opt of q.options) {
+    if (!opt.text) problem(where, 'option missing "text"');
+    checkRich(where, opt.text);
+    checkRich(where, opt.explain);
+  }
+}
+
+// ---------- report ----------
+
+if (problems.length) {
+  console.error(`✗ ${problems.length} problem(s) found:\n`);
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+} else {
+  console.log(
+    `✓ Content OK: ${moduleIds.size} modules registered, ${levelIds.size} levels, ${questionIds.size} questions.`
+  );
+}

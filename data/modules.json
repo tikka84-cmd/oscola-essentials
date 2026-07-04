@@ -1,0 +1,94 @@
+{
+  "appTitle": "Cite Right",
+  "tagline": "OSCOLA referencing, learned in short bursts.",
+  "guideUrl": "https://libguides.liverpool.ac.uk/referencing/oscola_quickguide",
+  "start": {
+    "id": "foundations",
+    "title": "How OSCOLA works",
+    "blurb": "The five-minute big picture: what footnotes and bibliographies are for, before any fiddly detail.",
+    "status": "ready",
+    "dataFile": "data/foundations.json"
+  },
+  "strands": [
+    {
+      "id": "footnotes",
+      "title": "Footnote skills",
+      "blurb": "Cite each type of source correctly, one short module at a time.",
+      "modules": [
+        {
+          "id": "cases",
+          "title": "Cases",
+          "blurb": "Party names, neutral citations and law reports.",
+          "status": "soon"
+        },
+        {
+          "id": "legislation",
+          "title": "Legislation",
+          "blurb": "Statutes, sections and statutory instruments.",
+          "status": "soon"
+        },
+        {
+          "id": "books",
+          "title": "Books",
+          "blurb": "Authors, editions and publishers.",
+          "status": "soon"
+        },
+        {
+          "id": "journals",
+          "title": "Journal articles",
+          "blurb": "Titles in quotes, volumes and those brackets.",
+          "status": "soon"
+        }
+      ],
+      "more": {
+        "title": "More sources",
+        "blurb": "For when you need them — no pressure otherwise.",
+        "modules": [
+          {
+            "id": "official-publications",
+            "title": "Official publications",
+            "blurb": "Hansard, Command Papers and Law Commission reports.",
+            "status": "soon"
+          },
+          {
+            "id": "websites-media",
+            "title": "Websites & media",
+            "blurb": "Blogs, broadcasts and podcasts.",
+            "status": "soon"
+          },
+          {
+            "id": "eu-sources",
+            "title": "EU sources",
+            "blurb": "EU legislation, cases and official documents.",
+            "status": "soon"
+          },
+          {
+            "id": "international",
+            "title": "ECtHR & international",
+            "blurb": "Strasbourg cases, treaties and UN documents.",
+            "status": "soon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bibliography",
+      "title": "Bibliography skills",
+      "blurb": "Turning your footnotes into a tidy bibliography — the other half of referencing.",
+      "modules": [
+        {
+          "id": "biblio-convert",
+          "title": "Convert",
+          "blurb": "Footnote in, bibliography entry out.",
+          "status": "soon"
+        },
+        {
+          "id": "biblio-sort",
+          "title": "Sort & order",
+          "blurb": "The three tables, in the right order.",
+          "status": "soon"
+        }
+      ]
+    }
+  ]
+}
