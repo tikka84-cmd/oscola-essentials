@@ -142,6 +142,31 @@ body {
 .module-card { padding: 14px 16px; position: relative; }
 .module-soon { opacity: 0.65; box-shadow: none; }
 
+.module-ready {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+.module-ready:hover { border-color: var(--amber); transform: translateY(-1px); }
+
+.module-progress {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.module-progress-done { color: var(--green); }
+
+.module-view { animation: rise 0.25s ease; }
+.module-title {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-size: 1.6rem;
+  margin: 10px 0 4px;
+}
+
 .badge {
   display: inline-block;
   margin-top: 6px;
@@ -206,6 +231,13 @@ body {
 .btn-quiet:hover { color: var(--navy); background: rgba(31, 58, 95, 0.06); }
 
 .level-title { font-weight: 600; color: var(--navy); white-space: nowrap; }
+
+.level-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
 
 .progress-track {
   flex: 1;
@@ -367,7 +399,11 @@ body {
   gap: 8px;
   margin-bottom: 16px;
   min-height: 40px;
+  padding: 6px;
+  border-radius: 10px;
 }
+
+.drop-hover { outline: 2px dashed var(--amber); outline-offset: 2px; }
 
 /* sort */
 
@@ -451,7 +487,15 @@ body {
   font-size: 1.7rem;
   margin: 0 0 10px;
 }
-.results-score { font-size: 2.4rem; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+.results-score { font-size: 2.4rem; font-weight: 700; color: var(--ink); margin: 0; }
+.results-sub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
 .results-note { color: var(--ink-soft); margin: 0; }
 
 /* ---------- animation ---------- */

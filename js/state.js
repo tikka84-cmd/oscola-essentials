@@ -39,14 +39,16 @@ export function isLevelCompleted(progress, levelId) {
 }
 
 // Called after every answered question so mid-level progress survives.
-export function saveCheckpoint(progress, levelId, index, earned) {
-  progress.inProgress = { levelId, index, earned };
+// "total" is the level's current points total: if the content changes
+// between sessions, a stale checkpoint no longer matches and is ignored.
+export function saveCheckpoint(progress, levelId, index, earned, total) {
+  progress.inProgress = { levelId, index, earned, total };
   save(progress);
 }
 
-export function takeCheckpoint(progress, levelId) {
+export function takeCheckpoint(progress, levelId, total) {
   const cp = progress.inProgress;
-  return cp && cp.levelId === levelId ? cp : null;
+  return cp && cp.levelId === levelId && cp.total === total ? cp : null;
 }
 
 export function clearCheckpoint(progress) {
@@ -64,7 +66,10 @@ export function resetAllProgress() {
 
 export function recordLevelResult(progress, levelId, earned, total) {
   const existing = progress.levels[levelId];
-  const best = existing ? Math.max(existing.best, earned) : earned;
+  // A best score only carries over if the level still has the same total —
+  // otherwise the content has changed and the old score is meaningless.
+  const best =
+    existing && existing.total === total ? Math.max(existing.best, earned) : earned;
   progress.levels[levelId] = { completed: true, best, total };
   progress.inProgress = null;
   save(progress);

@@ -143,6 +143,9 @@ function renderGapfill(question, mount, { onResult }) {
 
 // ---------- build ----------
 // question.fragments is the correct sequence; optional question.distractors.
+// Pieces can be tapped (append / send back) or dragged, including dragging
+// to reorder within the answer row. The answer order is always read from
+// the DOM, so both interactions stay in sync.
 
 function renderBuild(question, mount, { onResult }) {
   mount.append(promptBlock(question));
@@ -163,43 +166,81 @@ function renderBuild(question, mount, { onResult }) {
 
   const answerRow = el('div', 'build-answer');
   const pool = el('div', 'build-pool');
-  const placed = [];
-
-  const allChips = shuffle([
-    ...question.fragments.map((text) => ({ text, distractor: false })),
-    ...(question.distractors ?? []).map((text) => ({ text, distractor: true })),
-  ]);
-
+  const textOf = new Map();
   let checked = false;
+  let dragging = null;
+
   const checkBtn = el('button', 'btn btn-check', 'Check');
   checkBtn.type = 'button';
   checkBtn.disabled = true;
 
   function refresh() {
-    checkBtn.disabled = checked || placed.length === 0;
+    checkBtn.disabled = checked || !answerRow.querySelector('.chip');
   }
 
-  for (const chipData of allChips) {
-    const chip = el('button', 'chip', renderRich(chipData.text));
+  const allChips = shuffle([
+    ...question.fragments,
+    ...(question.distractors ?? []),
+  ]);
+
+  for (const text of allChips) {
+    const chip = el('button', 'chip', renderRich(text));
     chip.type = 'button';
+    textOf.set(chip, text);
+    chip.draggable = true;
+
     chip.addEventListener('click', () => {
       if (checked) return;
-      if (chip.parentElement === pool) {
-        answerRow.append(chip);
-        placed.push(chipData);
-      } else {
-        pool.append(chip);
-        placed.splice(placed.indexOf(chipData), 1);
-      }
+      (chip.parentElement === pool ? answerRow : pool).append(chip);
       refresh();
     });
+
+    chip.addEventListener('dragstart', (e) => {
+      if (checked) {
+        e.preventDefault();
+        return;
+      }
+      dragging = chip;
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    chip.addEventListener('dragend', () => {
+      dragging = null;
+    });
+
     pool.append(chip);
   }
+
+  function makeDropZone(zone, position) {
+    zone.addEventListener('dragover', (e) => {
+      if (dragging && !checked) {
+        e.preventDefault();
+        zone.classList.add('drop-hover');
+      }
+    });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drop-hover'));
+    zone.addEventListener('drop', (e) => {
+      zone.classList.remove('drop-hover');
+      if (!dragging || checked) return;
+      e.preventDefault();
+      const before = position ? position(e) : null;
+      if (before) zone.insertBefore(dragging, before);
+      else zone.append(dragging);
+      refresh();
+    });
+  }
+
+  makeDropZone(pool, null);
+  makeDropZone(answerRow, (e) =>
+    [...answerRow.querySelectorAll('.chip')].find((c) => {
+      const r = c.getBoundingClientRect();
+      return e.clientY < r.top || (e.clientY <= r.bottom && e.clientX < r.left + r.width / 2);
+    })
+  );
 
   checkBtn.addEventListener('click', () => {
     checked = true;
     checkBtn.disabled = true;
-    const attempt = placed.map((c) => c.text);
+    const attempt = [...answerRow.querySelectorAll('.chip')].map((c) => textOf.get(c));
     const correct =
       attempt.length === question.fragments.length &&
       attempt.every((text, i) => text === question.fragments[i]);
@@ -215,7 +256,7 @@ function renderBuild(question, mount, { onResult }) {
   });
 
   mount.append(
-    el('p', 'build-hint', 'Tap the pieces in order. Tap a placed piece to put it back.'),
+    el('p', 'build-hint', 'Tap or drag the pieces into order. Tap a placed piece to put it back.'),
     answerRow,
     pool,
     checkBtn
@@ -225,7 +266,7 @@ function renderBuild(question, mount, { onResult }) {
 // ---------- sort ----------
 // One source at a time; each placement is marked immediately.
 
-function renderSort(question, mount, { onResult }) {
+function renderSort(question, mount, { onResult, onStep }) {
   mount.append(promptBlock(question));
 
   const stage = el('div', 'sort-stage');
@@ -250,6 +291,7 @@ function renderSort(question, mount, { onResult }) {
         buttons.forEach((b) => (b.disabled = true));
         const correct = bucket === item.bucket;
         if (correct) earned += 1;
+        onStep?.(index + 1, items.length);
         btn.classList.add(correct ? 'option-correct' : 'option-wrong');
         if (!correct) {
           buttons[question.buckets.indexOf(item.bucket)].classList.add('option-reveal');

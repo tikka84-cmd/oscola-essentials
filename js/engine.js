@@ -7,7 +7,7 @@ import { saveCheckpoint, takeCheckpoint, clearCheckpoint, recordLevelResult } fr
 
 export function runLevel({ level, progress, mount, onExit }) {
   const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
-  const checkpoint = takeCheckpoint(progress, level.id);
+  const checkpoint = takeCheckpoint(progress, level.id, total);
 
   if (checkpoint && checkpoint.index > 0 && checkpoint.index < level.questions.length) {
     showQuestion(checkpoint.index, checkpoint.earned);
@@ -26,7 +26,7 @@ export function runLevel({ level, progress, mount, onExit }) {
     mount.replaceChildren();
     const card = cards[cardIndex];
     const view = el('section', 'level-view');
-    view.append(header(`${level.title}`, cardIndex, cards.length, 'intro'));
+    view.append(header('intro', 0));
 
     const intro = el('div', 'intro-card');
     if (card.title) intro.append(el('h2', 'intro-title', renderRich(card.title)));
@@ -47,18 +47,27 @@ export function runLevel({ level, progress, mount, onExit }) {
   function showQuestion(index, earned) {
     mount.replaceChildren();
     const question = level.questions[index];
+    const steps = level.questions.length;
     const view = el('section', 'level-view');
-    view.append(header(level.title, index, level.questions.length, 'questions'));
+    view.append(header('questions', index));
+
+    const fill = view.querySelector('.progress-fill');
 
     const qMount = el('div', 'question');
     view.append(qMount);
 
     renderQuestion(question, qMount, {
+      // Sort questions nudge the bar forward as each source is placed, so
+      // a multi-part question never looks like a stalled level.
+      onStep: (done, of) => {
+        fill.style.width = `${Math.round(((index + done / of) / steps) * 100)}%`;
+      },
       onResult: ({ earned: got }) => {
         const runningTotal = earned + got;
         const nextIndex = index + 1;
+        fill.style.width = `${Math.round((nextIndex / steps) * 100)}%`;
         if (nextIndex < level.questions.length) {
-          saveCheckpoint(progress, level.id, nextIndex, runningTotal);
+          saveCheckpoint(progress, level.id, nextIndex, runningTotal, total);
           const next = el('button', 'btn btn-primary', 'Next');
           next.type = 'button';
           next.addEventListener('click', () => showQuestion(nextIndex, runningTotal));
@@ -93,6 +102,7 @@ export function runLevel({ level, progress, mount, onExit }) {
       el('p', 'results-kicker', 'Level complete'),
       el('h2', 'results-headline', headline),
       el('p', 'results-score', `${earned} of ${total}`),
+      el('p', 'results-sub', 'answers correct'),
       el(
         'p',
         'results-note',
@@ -119,7 +129,8 @@ export function runLevel({ level, progress, mount, onExit }) {
 
   // ----- chrome -----
 
-  function header(title, step, steps, phase) {
+  function header(phase, step) {
+    const steps = level.questions.length;
     const head = el('div', 'level-header');
 
     const back = el('button', 'btn-quiet', '‹ Home');
@@ -136,16 +147,23 @@ export function runLevel({ level, progress, mount, onExit }) {
       showIntro(0);
     });
 
-    const label = el('span', 'level-title', renderRich(title));
+    const label = el('span', 'level-title', renderRich(level.title));
 
     const bar = el('div', 'progress-track');
     const fill = el('div', 'progress-fill');
-    // Intro cards fill the first sliver; questions fill the rest.
-    const ratio = phase === 'intro' ? 0.05 : (step + 0.0) / steps;
+    const ratio = phase === 'intro' ? 0.04 : step / steps;
     fill.style.width = `${Math.round(ratio * 100)}%`;
     bar.append(fill);
 
-    head.append(back, restart, label, bar);
+    // Always-visible counter, so a multi-part question (e.g. sorting six
+    // sources) can never be mistaken for the length of the level.
+    const counter = el(
+      'span',
+      'level-counter',
+      phase === 'intro' ? `${steps} questions` : `${step + 1} of ${steps}`
+    );
+
+    head.append(back, restart, label, bar, counter);
     return head;
   }
 }

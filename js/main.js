@@ -1,9 +1,10 @@
 // Entry point: loads content, keeps hold of progress, and switches between
-// the home screen and a running level.
+// the home screen, a module screen and a running level.
 
 import { loadRegistry, loadModule } from './data.js';
 import { loadProgress } from './state.js';
-import { renderHome } from './home.js';
+import { maxPoints } from './questions.js';
+import { renderHome, renderModule } from './home.js';
 import { runLevel } from './engine.js';
 import { el } from './format.js';
 
@@ -18,26 +19,70 @@ init().catch((err) => {
 
 async function init() {
   const registry = await loadRegistry();
-  const startModule = await loadModule(registry.start);
+
+  // Load content for every playable module up front (a handful of small
+  // JSON files, cached by the loader).
+  const readyEntries = [
+    registry.start,
+    ...registry.strands.flatMap((s) => [
+      ...s.modules,
+      ...(s.more?.modules ?? []),
+    ]),
+  ].filter((m) => m.status === 'ready');
+
+  const moduleData = new Map();
+  for (const entry of readyEntries) {
+    moduleData.set(entry.id, await loadModule(entry));
+  }
+
   const progress = loadProgress();
 
   function goHome() {
     window.scrollTo(0, 0);
-    renderHome({ registry, startModule, progress, mount, onPlayLevel: playLevel });
+    renderHome({
+      registry,
+      moduleData,
+      progress,
+      mount,
+      onPlayLevel: (level) => playLevel(level, goHome),
+      onOpenModule: openModule,
+    });
   }
 
-  function playLevel(level) {
+  function openModule(moduleEntry) {
     window.scrollTo(0, 0);
-    runLevel({ level, progress, mount, onExit: goHome });
+    renderModule({
+      moduleEntry,
+      moduleData: moduleData.get(moduleEntry.id),
+      progress,
+      mount,
+      onPlayLevel: (level) => playLevel(level, () => openModule(moduleEntry)),
+      onBack: goHome,
+    });
   }
 
-  // If the student closed the tab mid-level, drop them straight back in.
-  const checkpoint = progress.inProgress;
-  const resumeLevel =
-    checkpoint && startModule.levels.find((lv) => lv.id === checkpoint.levelId);
-  if (resumeLevel) {
-    playLevel(resumeLevel);
-  } else {
-    goHome();
+  function playLevel(level, onExit) {
+    window.scrollTo(0, 0);
+    runLevel({ level, progress, mount, onExit });
   }
+
+  // If the student closed the tab mid-level, drop them straight back in —
+  // but only if the checkpoint still matches the level's current content.
+  const checkpoint = progress.inProgress;
+  if (checkpoint) {
+    for (const entry of readyEntries) {
+      const data = moduleData.get(entry.id);
+      const level = data.levels.find((lv) => lv.id === checkpoint.levelId);
+      if (level) {
+        const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
+        if (checkpoint.total === total) {
+          const exitTo = entry.id === registry.start.id ? goHome : () => openModule(entry);
+          playLevel(level, exitTo);
+          return;
+        }
+        break;
+      }
+    }
+  }
+  goHome();
 }

@@ -1,11 +1,39 @@
-// The home screen. Staged reveal: until Foundations is finished it is the
-// one big obvious thing to do; the two strands sit quietly beneath and come
-// forward once the basics are in place. Nothing is ever hard-locked.
+// The home screen and the module screen. Staged reveal: until Foundations
+// is finished it is the one big obvious thing to do; the two strands sit
+// quietly beneath and come forward once the basics are in place. Nothing
+// is ever hard-locked.
 
 import { el, renderRich } from './format.js';
+import { maxPoints } from './questions.js';
 import { isLevelCompleted, levelRecord, resetAllProgress } from './state.js';
 
-export function renderHome({ registry, startModule, progress, mount, onPlayLevel }) {
+function levelTotal(level) {
+  return level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
+}
+
+// One tappable row per level, with an honest completion state. A best
+// score is only shown while it still matches the level's current content.
+function levelRow(level, progress, onPlayLevel) {
+  const rec = levelRecord(progress, level.id);
+  const row = el('button', `level-row ${rec?.completed ? 'level-done' : ''}`);
+  row.type = 'button';
+
+  let status;
+  if (rec?.completed) {
+    status = rec.total === levelTotal(level) ? `✓ ${rec.best}/${rec.total}` : '✓';
+  } else {
+    status = `${level.questions.length} questions · ~3 min`;
+  }
+
+  row.append(
+    el('span', 'level-row-title', renderRich(level.title)),
+    el('span', 'level-row-status', status)
+  );
+  row.addEventListener('click', () => onPlayLevel(level));
+  return row;
+}
+
+export function renderHome({ registry, moduleData, progress, mount, onPlayLevel, onOpenModule }) {
   mount.replaceChildren();
 
   const view = el('section', 'home');
@@ -24,6 +52,7 @@ export function renderHome({ registry, startModule, progress, mount, onPlayLevel
   view.append(head);
 
   // ----- foundations hero -----
+  const startModule = moduleData.get(registry.start.id);
   const levels = startModule.levels;
   const done = levels.filter((lv) => isLevelCompleted(progress, lv.id)).length;
   const foundationsComplete = done === levels.length;
@@ -37,19 +66,7 @@ export function renderHome({ registry, startModule, progress, mount, onPlayLevel
 
   const levelList = el('div', 'level-list');
   for (const lv of levels) {
-    const rec = levelRecord(progress, lv.id);
-    const row = el('button', `level-row ${rec?.completed ? 'level-done' : ''}`);
-    row.type = 'button';
-    row.append(
-      el('span', 'level-row-title', renderRich(lv.title)),
-      el(
-        'span',
-        'level-row-status',
-        rec?.completed ? `✓ ${rec.best}/${rec.total}` : `${lv.questions.length} questions · ~3 min`
-      )
-    );
-    row.addEventListener('click', () => onPlayLevel(lv));
-    levelList.append(row);
+    levelList.append(levelRow(lv, progress, onPlayLevel));
   }
   hero.append(levelList);
   view.append(hero);
@@ -113,10 +130,56 @@ export function renderHome({ registry, startModule, progress, mount, onPlayLevel
 
   function moduleCard(mod) {
     const ready = mod.status === 'ready';
-    const card = el('div', `card module-card ${ready ? '' : 'module-soon'}`);
+
+    if (!ready) {
+      const card = el('div', 'card module-card module-soon');
+      card.append(el('h4', 'card-title', renderRich(mod.title)));
+      if (mod.blurb) card.append(el('p', 'card-blurb', renderRich(mod.blurb)));
+      card.append(el('span', 'badge', 'Coming soon'));
+      return card;
+    }
+
+    const data = moduleData.get(mod.id);
+    const doneCount = data.levels.filter((lv) => isLevelCompleted(progress, lv.id)).length;
+    const card = el('button', 'card module-card module-ready');
+    card.type = 'button';
     card.append(el('h4', 'card-title', renderRich(mod.title)));
     if (mod.blurb) card.append(el('p', 'card-blurb', renderRich(mod.blurb)));
-    if (!ready) card.append(el('span', 'badge', 'Coming soon'));
+    card.append(
+      el(
+        'span',
+        `module-progress ${doneCount === data.levels.length ? 'module-progress-done' : ''}`,
+        doneCount === data.levels.length
+          ? 'All levels complete ✓'
+          : `${doneCount}/${data.levels.length} levels`
+      )
+    );
+    card.addEventListener('click', () => onOpenModule(mod));
     return card;
   }
+}
+
+// ----- module screen: one module's levels -----
+
+export function renderModule({ moduleEntry, moduleData, progress, mount, onPlayLevel, onBack }) {
+  mount.replaceChildren();
+  const view = el('section', 'module-view');
+
+  const back = el('button', 'btn-quiet', '‹ Home');
+  back.type = 'button';
+  back.addEventListener('click', onBack);
+  view.append(back);
+
+  view.append(
+    el('h2', 'module-title', renderRich(moduleData.title)),
+    el('p', 'card-blurb', renderRich(moduleEntry.blurb ?? ''))
+  );
+
+  const levelList = el('div', 'level-list');
+  for (const lv of moduleData.levels) {
+    levelList.append(levelRow(lv, progress, onPlayLevel));
+  }
+  view.append(levelList);
+
+  mount.append(view);
 }
