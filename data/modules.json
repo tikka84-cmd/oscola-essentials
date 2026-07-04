@@ -19,7 +19,8 @@
           "id": "cases",
           "title": "Cases",
           "blurb": "Party names, neutral citations and law reports.",
-          "status": "soon"
+          "status": "ready",
+          "dataFile": "data/cases.json"
         },
         {
           "id": "legislation",
