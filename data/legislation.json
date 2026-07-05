@@ -1,0 +1,475 @@
+{
+  "id": "legislation",
+  "title": "Legislation",
+  "levels": [
+    {
+      "id": "legislation-statutes",
+      "title": "Citing statutes",
+      "intro": [
+        {
+          "title": "The easiest citation in OSCOLA",
+          "body": "Statutes (Acts of Parliament) are primary legislation, and they get the simplest citation in the whole system: the short title and the year. No author, no italics, no brackets — and a full stop to close.",
+          "example": "Human Rights Act 1998."
+        },
+        {
+          "title": "The no-footnote trick",
+          "body": "Remember this one from Foundations: if your sentence already gives the name of the statute, the relevant section and the year, you don't need a footnote at all. The citation is already in your text."
+        },
+        {
+          "title": "Citing it again and again",
+          "body": "Referring to the same Act many times? Flag an abbreviation in brackets after the first full citation — Human Rights Act 1998 (HRA 1998) — and from then on, HRA 1998 is all you need."
+        }
+      ],
+      "questions": [
+        {
+          "id": "ls-q1",
+          "type": "choice",
+          "prompt": "Which is the correct footnote for the Human Rights Act 1998?",
+          "options": [
+            { "text": "Human Rights Act 1998." },
+            {
+              "text": "*Human Rights Act 1998*.",
+              "explain": "Italics are for case names — statutes stay in plain text."
+            },
+            {
+              "text": "Human Rights Act (1998).",
+              "explain": "No brackets around the year — the short title and year run together: Human Rights Act 1998."
+            }
+          ],
+          "correct": 0,
+          "explain": "Statutes are cited by their short title and year, in plain text, with a full stop to close.",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+        },
+        {
+          "id": "ls-q2",
+          "type": "choice",
+          "prompt": "How does OSCOLA refer to a statute?",
+          "options": [
+            { "text": "By its short title and year of enactment" },
+            {
+              "text": "By its full official long title",
+              "explain": "Long titles can run to paragraphs — OSCOLA uses the short title and year."
+            },
+            {
+              "text": "By an abbreviation of your choosing",
+              "explain": "You can introduce an abbreviation later, but the statute itself is referred to by its short title and year."
+            }
+          ],
+          "correct": 0,
+          "explain": "Statutes are primary legislation and are referred to by their short title and year of enactment.",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "ls-q3",
+          "type": "choice",
+          "prompt": "Sentence A: 'Section 7 of the Human Rights Act 1998 provides a remedy.' Sentence B: 'Parliament strengthened human rights protection in the late 1990s.' Which needs a footnote citing the Act?",
+          "options": [
+            { "text": "Only sentence B" },
+            {
+              "text": "Only sentence A",
+              "explain": "Sentence A already names the statute, the section and the year in the text — no footnote needed. It is the vaguer sentence B that needs the citation."
+            },
+            {
+              "text": "Both sentences",
+              "explain": "Sentence A already contains the name, section and year in the text, so it needs nothing more. Only B needs a footnote."
+            }
+          ],
+          "correct": 0,
+          "explain": "If the name of the statute, the relevant section and the year appear in your text, no footnote is needed. Sentence B names nothing, so the reader needs the footnote.",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "ls-q4",
+          "type": "choice",
+          "prompt": "What must you do before using 'HRA 1998' in a footnote?",
+          "options": [
+            { "text": "Alert your reader: put (HRA 1998) after the first full citation" },
+            {
+              "text": "Nothing — everyone knows what HRA means",
+              "explain": "Even famous abbreviations must be flagged: give the full title once, with (HRA 1998) after it."
+            },
+            {
+              "text": "List the abbreviation in your bibliography",
+              "explain": "The flag goes where the reader meets it: in brackets after the first full citation in your footnotes."
+            }
+          ],
+          "correct": 0,
+          "explain": "The first time you cite a statute, use the short title and year and put the abbreviation in brackets afterwards — Human Rights Act 1998 (HRA 1998). After that, the abbreviation is enough.",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+        },
+        {
+          "id": "ls-q5",
+          "type": "gapfill",
+          "prompt": "Earlier you cited 'Human Rights Act 1998 (HRA 1998)'. Complete this later footnote pointing at section 7.",
+          "template": "___, s 7.",
+          "options": [
+            { "text": "HRA 1998" },
+            {
+              "text": "The HRA",
+              "explain": "Use the abbreviation exactly as you flagged it, year included: HRA 1998."
+            },
+            {
+              "text": "Human Rights Act (HRA)",
+              "explain": "The flagging is done — later footnotes just use the abbreviated form: HRA 1998."
+            }
+          ],
+          "correct": 0,
+          "explain": "Once flagged, use the abbreviated form with the year: HRA 1998.",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+        }
+      ]
+    },
+    {
+      "id": "legislation-sections",
+      "title": "Sections and pinpoints",
+      "intro": [
+        {
+          "title": "How a statute is built",
+          "body": "Statutes divide into ever-smaller pieces, each with its own abbreviation. Schedules hang off the end of the Act and divide into paragraphs of their own.",
+          "list": [
+            "Part — pt (plural pts)",
+            "Section — s (plural ss)",
+            "Subsection — sub-s (plural sub-ss)",
+            "Paragraph — para (plural paras)",
+            "Subparagraph — subpara (plural subparas)",
+            "Schedule — sch (plural schs)"
+          ]
+        },
+        {
+          "title": "The recipe",
+          "body": "To pinpoint, add a comma after the year, then the abbreviation and the number: Human Rights Act 1998, s 7. And a shortcut worth knowing: for a subsection within a section, just use s — Human Rights Act 1998, s 15(1).",
+          "example": "Human Rights Act 1998, s 15(1)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lsec-q1",
+          "type": "gapfill",
+          "prompt": "Point your reader to section 7.",
+          "template": "Human Rights Act 1998___",
+          "options": [
+            { "text": ", s 7." },
+            {
+              "text": " s 7.",
+              "explain": "A comma comes after the year, before the pinpoint: 1998, s 7."
+            },
+            {
+              "text": ", section 7.",
+              "explain": "Use the abbreviation: s for section."
+            }
+          ],
+          "correct": 0,
+          "explain": "Insert a comma after the year, then the abbreviation and the number: , s 7.",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+        },
+        {
+          "id": "lsec-q2",
+          "type": "choice",
+          "prompt": "You want subsection (1) of section 15. Which is right?",
+          "options": [
+            { "text": "Human Rights Act 1998, s 15(1)." },
+            {
+              "text": "Human Rights Act 1998, s 15, sub-s 1.",
+              "explain": "Within a section, just use the s abbreviation with the subsection in brackets: s 15(1)."
+            },
+            {
+              "text": "Human Rights Act 1998, sub-s 15(1).",
+              "explain": "The section leads: s 15(1). ('sub-s' is only for referring to subsections on their own.)"
+            }
+          ],
+          "correct": 0,
+          "explain": "If referring to a paragraph or subsection within a section, just use the abbreviation for section: s 15(1).",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+        },
+        {
+          "id": "lsec-q3",
+          "type": "gapfill",
+          "prompt": "Now point to schedule 1.",
+          "template": "Human Rights Act 1998, ___ 1.",
+          "options": [
+            { "text": "sch" },
+            {
+              "text": "schedule",
+              "explain": "Abbreviate it: sch."
+            },
+            {
+              "text": "sc",
+              "explain": "The abbreviation for schedule is sch."
+            }
+          ],
+          "correct": 0,
+          "explain": "Schedule abbreviates to sch (plural schs).",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "lsec-q4",
+          "type": "gapfill",
+          "prompt": "And Part 2 of the Act.",
+          "template": "Human Rights Act 1998, ___ 2.",
+          "options": [
+            { "text": "pt" },
+            {
+              "text": "p",
+              "explain": "p would look like a page. Part abbreviates to pt."
+            },
+            {
+              "text": "part",
+              "explain": "Abbreviate it: pt."
+            }
+          ],
+          "correct": 0,
+          "explain": "Part abbreviates to pt (plural pts).",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "lsec-q5",
+          "type": "build",
+          "prompt": "Build the footnote: subsection (1) of section 15 of the Human Rights Act 1998.",
+          "brief": [
+            { "label": "Statute", "value": "Human Rights Act 1998" },
+            { "label": "Pinpoint", "value": "subsection (1) of section 15" }
+          ],
+          "fragments": ["Human Rights Act 1998,", "s", "15(1)."],
+          "distractors": ["sub-s", "para"],
+          "explain": "Within a section, s does all the work: Human Rights Act 1998, s 15(1).",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+        }
+      ]
+    },
+    {
+      "id": "legislation-sis",
+      "title": "Statutory instruments",
+      "intro": [
+        {
+          "title": "Secondary legislation",
+          "body": "Statutory Instruments (SIs) are secondary legislation. You will meet them under several names — Orders, Regulations, Rules — but they all cite the same way."
+        },
+        {
+          "title": "Every SI has a number",
+          "body": "SIs are numbered consecutively through the year, and that number combines with the year and the abbreviation 'SI' into a unique identifier — SI 2014/1291 is the 1,291st statutory instrument of 2014."
+        },
+        {
+          "title": "The recipe",
+          "body": "The title, the year, then a comma and the SI number. To pinpoint, add another comma and the right abbreviation — and note SIs use their own set: reg (regulation), r (rule), art (article).",
+          "example": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617, reg 7(2)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lsi-q1",
+          "type": "choice",
+          "prompt": "Statutory Instruments may also be known as…",
+          "options": [
+            { "text": "Orders, Regulations or Rules" },
+            {
+              "text": "Acts, Bills or Statutes",
+              "explain": "Those are (or become) primary legislation. SIs are secondary legislation: Orders, Regulations or Rules."
+            },
+            {
+              "text": "Practice Directions",
+              "explain": "Practice Directions supplement rules of court. SIs go by Orders, Regulations or Rules."
+            }
+          ],
+          "correct": 0,
+          "explain": "Statutory Instruments are secondary legislation and may also be known as Orders, Regulations or Rules.",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "lsi-q2",
+          "type": "choice",
+          "prompt": "What does SI 2014/1291 tell you?",
+          "options": [
+            { "text": "It is the 1,291st statutory instrument made in 2014" },
+            {
+              "text": "It was made under section 1291 of an Act",
+              "explain": "The number is not a section — SIs are numbered consecutively through the year, so this is the 1,291st of 2014."
+            },
+            {
+              "text": "It dates from the year 1291",
+              "explain": "The year comes first: 2014. The 1291 is its place in that year's consecutive numbering."
+            }
+          ],
+          "correct": 0,
+          "explain": "SIs are numbered consecutively throughout the year; the number combines with the year and 'SI' into a unique identifying number.",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "lsi-q3",
+          "type": "gapfill",
+          "prompt": "Complete the footnote for this statutory instrument.",
+          "template": "The Compulsory Purchase (Inquiries Procedure) Rules 2007___",
+          "options": [
+            { "text": ", SI 2007/3617." },
+            {
+              "text": " (SI 2007/3617).",
+              "explain": "No brackets — a comma, then the SI number: , SI 2007/3617."
+            },
+            {
+              "text": ", 2007/3617.",
+              "explain": "Keep the 'SI' abbreviation in: , SI 2007/3617."
+            }
+          ],
+          "correct": 0,
+          "explain": "Start with the title of the SI and the year, then after a comma insert the SI number.",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statutory instrument" }
+        },
+        {
+          "id": "lsi-q4",
+          "type": "sort",
+          "prompt": "Statutes and SIs use different pinpoint abbreviations. Sort these.",
+          "buckets": ["Statutes (Acts)", "Statutory Instruments"],
+          "items": [
+            {
+              "text": "s 7",
+              "bucket": "Statutes (Acts)",
+              "explain": "Sections belong to statutes."
+            },
+            {
+              "text": "reg 7(2)",
+              "bucket": "Statutory Instruments",
+              "explain": "Regulations are pinpoints within SIs."
+            },
+            {
+              "text": "sch 2",
+              "bucket": "Statutes (Acts)",
+              "explain": "Schedules hang off statutes."
+            },
+            {
+              "text": "r 14",
+              "bucket": "Statutory Instruments",
+              "explain": "r is for rule — an SI pinpoint."
+            },
+            {
+              "text": "art 3",
+              "bucket": "Statutory Instruments",
+              "explain": "art is for article — an SI pinpoint."
+            },
+            {
+              "text": "pt 2",
+              "bucket": "Statutes (Acts)",
+              "explain": "Parts are divisions of statutes."
+            }
+          ],
+          "explain": "Statutes use pt, s, sub-s, para, subpara and sch. SIs use their own set: reg, r and art.",
+          "ruleRef": { "label": "Legislation — general guidance" }
+        },
+        {
+          "id": "lsi-q5",
+          "type": "build",
+          "prompt": "Build the full footnote, pointing at regulation 7(2).",
+          "brief": [
+            { "label": "Title", "value": "The Compulsory Purchase (Inquiries Procedure) Rules 2007" },
+            { "label": "SI number", "value": "3617th of 2007" },
+            { "label": "Pinpoint", "value": "regulation 7(2)" }
+          ],
+          "fragments": [
+            "The Compulsory Purchase (Inquiries Procedure) Rules 2007,",
+            "SI 2007/3617,",
+            "reg 7(2)."
+          ],
+          "distractors": ["s 7(2)."],
+          "explain": "Title and year, comma, SI number, comma, then the SI abbreviation: reg 7(2).",
+          "ruleRef": { "label": "Legislation — creating a footnote for a statutory instrument" }
+        }
+      ]
+    },
+    {
+      "id": "legislation-special",
+      "title": "Special cases",
+      "intro": [
+        {
+          "title": "Explanatory Notes",
+          "body": "Statutes come with Explanatory Notes, and they are cited exactly as the name suggests: 'Explanatory Notes to' plus the statute. Pinpoint with para.",
+          "example": "Explanatory Notes to the Charities Act 2006, para 15."
+        },
+        {
+          "title": "Rules of court",
+          "body": "The Civil Procedure Rules (CPR) — and their predecessors the Rules of the Supreme Court (RSC) and County Court Rules (CCR) — are technically statutory instruments, but they get special treatment: cite them directly, with no SI number. Practice Directions are referred to by number, according to the part they supplement.",
+          "example": "CPR 7. — RSC Ord 24, r 14A. — 6A PD 4.1."
+        }
+      ],
+      "questions": [
+        {
+          "id": "lsp-q1",
+          "type": "choice",
+          "prompt": "How do you cite the Explanatory Notes to the Charities Act 2006?",
+          "options": [
+            { "text": "Explanatory Notes to the Charities Act 2006." },
+            {
+              "text": "Charities Act 2006 (Explanatory Notes).",
+              "explain": "The Notes lead: Explanatory Notes to the Charities Act 2006."
+            },
+            {
+              "text": "Charities Act 2006, explanatory notes.",
+              "explain": "They are cited as their own document: Explanatory Notes to the Charities Act 2006."
+            }
+          ],
+          "correct": 0,
+          "explain": "Cite them as 'Explanatory Notes to' followed by the statute.",
+          "ruleRef": { "label": "Legislation — explanatory notes of a statute" }
+        },
+        {
+          "id": "lsp-q2",
+          "type": "gapfill",
+          "prompt": "Point your reader to paragraph 15 of those Notes.",
+          "template": "Explanatory Notes to the Charities Act 2006___",
+          "options": [
+            { "text": ", para 15." },
+            {
+              "text": ", s 15.",
+              "explain": "Explanatory Notes have paragraphs, not sections: , para 15."
+            },
+            {
+              "text": " at [15].",
+              "explain": "Square-bracket pinpoints are for judgments. Here: , para 15."
+            }
+          ],
+          "correct": 0,
+          "explain": "Pinpoint Explanatory Notes with para: , para 15.",
+          "ruleRef": { "label": "Legislation — explanatory notes of a statute" }
+        },
+        {
+          "id": "lsp-q3",
+          "type": "choice",
+          "teach": {
+            "body": "The Civil Procedure Rules and their predecessors may be cited directly, without reference to their statutory instrument number."
+          },
+          "prompt": "How do you cite Part 7 of the Civil Procedure Rules?",
+          "options": [
+            { "text": "CPR 7." },
+            {
+              "text": "Civil Procedure Rules 1998, SI 1998/3132, pt 7.",
+              "explain": "The CPR skip the SI treatment — cite them directly: CPR 7."
+            },
+            {
+              "text": "The CPR, part 7.",
+              "explain": "Just the abbreviation and the number: CPR 7."
+            }
+          ],
+          "correct": 0,
+          "explain": "The CPR, RSC and CCR are cited directly, without their SI number.",
+          "ruleRef": { "label": "Legislation — rules of court" }
+        },
+        {
+          "id": "lsp-q4",
+          "type": "choice",
+          "prompt": "Which correctly cites a CPR Practice Direction?",
+          "options": [
+            { "text": "6A PD 4.1." },
+            {
+              "text": "PD 6A, para 4.1.",
+              "explain": "The number leads: 6A PD 4.1."
+            },
+            {
+              "text": "Practice Direction 6A.4.1.",
+              "explain": "Use the abbreviated form with the number first: 6A PD 4.1."
+            }
+          ],
+          "correct": 0,
+          "explain": "CPR Practice Directions are referred to by number, according to the part or rule they supplement: 6A PD 4.1.",
+          "ruleRef": { "label": "Legislation — rules of court" }
+        }
+      ]
+    }
+  ]
+}

@@ -26,7 +26,8 @@
           "id": "legislation",
           "title": "Legislation",
           "blurb": "Statutes, sections and statutory instruments.",
-          "status": "soon"
+          "status": "ready",
+          "dataFile": "data/legislation.json"
         },
         {
           "id": "books",

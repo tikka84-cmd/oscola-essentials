@@ -308,9 +308,9 @@ body {
   padding: 10px 14px;
   margin: 6px 0;
   font-size: 0.95rem;
-  /* each rung down fades a little, so authority is visible at a glance */
-  opacity: calc(1 - var(--rung) * 0.13);
-  width: calc(100% - var(--rung) * 6%);
+  /* each rung down fades and narrows a little (clamped for long lists) */
+  opacity: max(0.55, calc(1 - var(--rung) * 0.13));
+  width: max(72%, calc(100% - var(--rung) * 6%));
 }
 
 /* ---------- questions ---------- */
