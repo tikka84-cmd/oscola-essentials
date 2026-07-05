@@ -29,9 +29,22 @@ export function runLevel({ level, progress, mount, onExit }) {
     view.append(header('intro', 0));
 
     const intro = el('div', 'intro-card');
+    intro.append(el('p', 'intro-kicker', 'Worth knowing'));
     if (card.title) intro.append(el('h2', 'intro-title', renderRich(card.title)));
     intro.append(el('p', 'intro-body', renderRich(card.body)));
     if (card.example) intro.append(el('p', 'q-citation', renderRich(card.example)));
+    // Optional visual ladder, e.g. the hierarchy of law report authority.
+    if (card.list?.length) {
+      const ladder = el('div', 'ladder');
+      if (card.listLabels?.top) ladder.append(el('p', 'ladder-label', renderRich(card.listLabels.top)));
+      card.list.forEach((item, i) => {
+        const rung = el('div', 'ladder-rung', renderRich(item));
+        rung.style.setProperty('--rung', i);
+        ladder.append(rung);
+      });
+      if (card.listLabels?.bottom) ladder.append(el('p', 'ladder-label', renderRich(card.listLabels.bottom)));
+      intro.append(ladder);
+    }
     view.append(intro);
 
     const next = el('button', 'btn btn-primary', cardIndex + 1 < cards.length ? 'Next' : 'Let’s go');

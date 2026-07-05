@@ -86,6 +86,9 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
       checkRich(lWhere, card.title);
       checkRich(lWhere, card.body);
       checkRich(lWhere, card.example);
+      for (const item of card.list ?? []) checkRich(lWhere, item);
+      checkRich(lWhere, card.listLabels?.top);
+      checkRich(lWhere, card.listLabels?.bottom);
     }
 
     for (const q of level.questions ?? []) {

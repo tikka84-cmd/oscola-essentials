@@ -12,8 +12,14 @@ export function escapeHTML(text) {
 }
 
 // *Administrative Law* -> <i>Administrative Law</i>
+// [Cardiff Index](https://...) -> a link opening in a new tab (http/https only)
 export function renderRich(text) {
-  return escapeHTML(text).replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  return escapeHTML(text)
+    .replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener">$1</a>'
+    )
+    .replace(/\*([^*]+)\*/g, '<i>$1</i>');
 }
 
 export function el(tag, className, html) {

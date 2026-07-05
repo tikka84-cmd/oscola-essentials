@@ -18,7 +18,7 @@
         },
         {
           "title": "Two kinds of address",
-          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation — the court's own reference for the judgment. Many cases have both; the next two levels take one each. And if you ever meet an abbreviation you don't recognise — the law uses hundreds — the Cardiff Index to Legal Abbreviations decodes them."
+          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation — the court's own reference for the judgment. Many cases have both; the next two levels take one each. And if you ever meet an abbreviation you don't recognise — the law uses hundreds — the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes them."
         }
       ],
       "questions": [
@@ -133,7 +133,7 @@
             }
           ],
           "correct": 0,
-          "explain": "Law report titles are usually abbreviated. Use the Cardiff Index to Legal Abbreviations to find out what they mean. (EMLR is the Entertainment and Media Law Reports, a specialist series.)",
+          "explain": "Law report titles are usually abbreviated. Use the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) to find out what they mean. (EMLR is the Entertainment and Media Law Reports, a specialist series.)",
           "ruleRef": { "label": "Cases — general guidance" }
         }
       ]
@@ -144,7 +144,14 @@
       "intro": [
         {
           "title": "Where cases get printed",
-          "body": "For most of legal history, the printed law report was the only address a case had. Cases may be reported in more than one place, and some reports carry more authority than others: The Law Reports sit at the top — its volumes include the Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam) and Queens Bench (QB) — then general series like the Weekly Law Reports and All England Law Reports, then specialist series for particular fields, such as the Entertainment and Media Law Reports (EMLR). Given a choice, cite the most authoritative report you can."
+          "body": "For most of legal history, the printed law report was the only address a case had. Cases are often reported in more than one place — and here is the strange part: the reports themselves have a pecking order. Some series are treated as more authoritative than others, and given a choice, you cite the most authoritative report you can.",
+          "list": [
+            "The Law Reports — Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam), Queens Bench (QB)",
+            "General series — the Weekly Law Reports and the All England Law Reports",
+            "Specialist series — by field of law, e.g. the Entertainment and Media Law Reports (EMLR)",
+            "Case transcripts — the judgment direct from the court, with no report at all"
+          ],
+          "listLabels": { "top": "Most authoritative", "bottom": "Least authoritative" }
         },
         {
           "title": "The recipe",
@@ -152,7 +159,7 @@
           "example": "*Corr v IBC Vehicles* [2008] 1 AC 884."
         },
         {
-          "title": "Square or round? Here's the why",
+          "title": "Square or round brackets? Here's the why",
           "body": "Some series publish several volumes a year and restart at volume 1 each January — so '1 AC' alone is meaningless. Which volume 1? The year answers that, so it is essential, and essential years wear square brackets: [2008] 1 AC 884. Other series number their volumes 1, 2, 3… continuously, so the volume number alone finds the book and the year is just a courtesy, in round brackets: *Chapman v UK* (2001) 33 EHRR 18. Follow whichever style your source shows."
         }
       ],
@@ -173,26 +180,7 @@
             }
           ],
           "correct": 0,
-          "explain": "Square brackets mean the year is essential to locating the report — here, because the series starts again at volume 1 each year.",
-          "ruleRef": { "label": "Cases — use of brackets" }
-        },
-        {
-          "id": "clr-q2",
-          "type": "choice",
-          "prompt": "*Chapman v UK* (2001) 33 EHRR 18 uses round brackets. What does that tell you?",
-          "options": [
-            { "text": "The volumes are numbered consecutively — volume 33 exists only once, so the year is not essential" },
-            {
-              "text": "The citation is wrong — years always take square brackets",
-              "explain": "Round brackets are perfectly correct here: the volume number alone finds the report. Follow whichever style your source gives."
-            },
-            {
-              "text": "The case is less authoritative",
-              "explain": "Brackets say nothing about authority — round brackets mean the year is not essential because there is a consecutive volume number."
-            }
-          ],
-          "correct": 0,
-          "explain": "Round brackets mean the year is not essential to locating the report, usually because there is a consecutive volume number.",
+          "explain": "Square brackets mean the year is essential to locating the report — here, because the series starts again at volume 1 each year. (Round brackets are the opposite: the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise over it — follow whichever style your source shows.)",
           "ruleRef": { "label": "Cases — use of brackets" }
         },
         {

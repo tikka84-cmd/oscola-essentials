@@ -66,6 +66,14 @@ body {
 }
 .guide-link:hover { color: var(--amber); border-color: var(--amber); }
 
+/* links inside content (cards, feedback, rule cards) */
+.intro-body a, .feedback-body a, .teach-body a, .q-prompt-text a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline dotted;
+}
+.intro-body a:hover, .feedback-body a:hover, .teach-body a:hover { color: var(--amber); }
+
 .card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -258,15 +266,52 @@ body {
 .intro-card {
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--amber);
+  border-left: 5px solid var(--amber);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 22px;
+  padding: 24px;
   margin-bottom: 18px;
   animation: rise 0.25s ease;
 }
-.intro-title { margin: 0 0 8px; font-size: 1.15rem; color: var(--navy); }
-.intro-body { margin: 0; }
+.intro-kicker {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--amber);
+}
+.intro-title {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--navy);
+}
+.intro-body { margin: 0; font-size: 1.02rem; }
+.intro-card .q-citation { margin: 14px 0 0; background: var(--paper); }
+
+/* visual ladder (e.g. hierarchy of law report authority) */
+.ladder { margin-top: 16px; }
+.ladder-label {
+  margin: 4px 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+.ladder-rung {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--navy);
+  border-radius: 8px;
+  background: var(--card);
+  padding: 10px 14px;
+  margin: 6px 0;
+  font-size: 0.95rem;
+  /* each rung down fades a little, so authority is visible at a glance */
+  opacity: calc(1 - var(--rung) * 0.13);
+  width: calc(100% - var(--rung) * 6%);
+}
 
 /* ---------- questions ---------- */
 
