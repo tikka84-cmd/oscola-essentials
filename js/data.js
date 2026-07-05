@@ -4,7 +4,9 @@ const cache = new Map();
 
 export async function loadJSON(path) {
   if (cache.has(path)) return cache.get(path);
-  const response = await fetch(path);
+  // no-cache = always revalidate with the server, so content edits show up
+  // on the next reload (the server answers 304 when nothing changed).
+  const response = await fetch(path, { cache: 'no-cache' });
   if (!response.ok) {
     throw new Error(`Could not load ${path} (${response.status})`);
   }
