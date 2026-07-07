@@ -32,7 +32,7 @@
         {
           "id": "bc1-q0",
           "type": "choice",
-          "prompt": "First things first: those superscript numbers on your footnotes — what happens to them in the bibliography?",
+          "prompt": "Footnotes carry superscript numbers. What happens to those numbers in the bibliography?",
           "options": [
             { "text": "They disappear — the bibliography is one alphabetical list, with no numbers" },
             {
@@ -53,8 +53,14 @@
           "type": "gapfill",
           "teach": {
             "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
-            "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011). — Bibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
+            "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).\nBibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
           },
+          "footnotes": [
+            {
+              "n": 4,
+              "text": "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440, 442."
+            }
+          ],
           "prompt": "Convert footnote 4 — Paul Craig's article. Complete the bibliography entry.",
           "template": "___, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
           "options": [
@@ -75,6 +81,12 @@
         {
           "id": "bc1-q4",
           "type": "choice",
+          "footnotes": [
+            {
+              "n": 4,
+              "text": "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440, 442."
+            }
+          ],
           "prompt": "Footnote 4 pinpointed page 442. What does your bibliography entry end with?",
           "options": [
             { "text": "440. — the first page only" },
@@ -94,6 +106,7 @@
         {
           "id": "bc1-q2",
           "type": "choice",
+          "footnotes": [{ "n": 2, "text": "*Corr v IBC Vehicles* [2008] UKHL 13 [43]." }],
           "prompt": "Convert footnote 2. Which is the correct Table of Cases entry?",
           "options": [
             { "text": "Corr v IBC Vehicles [2008] UKHL 13" },
@@ -113,7 +126,8 @@
         {
           "id": "bc1-q3",
           "type": "choice",
-          "prompt": "Convert footnote 3 — 'Human Rights Act 1998, s 7.' How does it appear in the Table of Legislation?",
+          "footnotes": [{ "n": 3, "text": "Human Rights Act 1998, s 7." }],
+          "prompt": "Convert footnote 3. How does it appear in the Table of Legislation?",
           "options": [
             { "text": "Human Rights Act 1998" },
             {
@@ -132,7 +146,8 @@
         {
           "id": "bc1-q5",
           "type": "build",
-          "prompt": "Convert footnote 1: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58. Build the bibliography entry.",
+          "footnotes": [{ "n": 1, "text": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58." }],
+          "prompt": "Convert footnote 1. Build the bibliography entry.",
           "fragments": ["Endicott T,", "*Administrative Law*", "(2nd edn, OUP 2011)."],
           "distractors": ["Timothy Endicott,", "58."],
           "explain": "The author flips to surname-first, and the page pinpoint drops: Endicott T, *Administrative Law* (2nd edn, OUP 2011).",

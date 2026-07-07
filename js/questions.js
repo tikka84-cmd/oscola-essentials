@@ -49,12 +49,16 @@ function promptBlock(question) {
 }
 
 // A block of numbered footnotes, styled like the foot of an essay page —
-// superscript markers and all, so students see the real thing.
+// superscript markers and all, so students see the real thing. Items are
+// plain strings (numbered 1, 2, 3…) or { n, text } to show a true number,
+// e.g. when a question displays just "footnote 4" from an earlier list.
 export function footnotePanel(footnotes) {
   const panel = el('div', 'footnotes');
   footnotes.forEach((note, i) => {
+    const num = typeof note === 'object' ? note.n : i + 1;
+    const text = typeof note === 'object' ? note.text : note;
     const row = el('p', 'footnote-row');
-    row.append(el('sup', 'footnote-num', String(i + 1)), el('span', null, ' ' + renderRich(note)));
+    row.append(el('sup', 'footnote-num', String(num)), el('span', null, ' ' + renderRich(text)));
     panel.append(row);
   });
   return panel;

@@ -26,17 +26,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
 
   // ----- intro cards -----
 
-  function showIntro(cardIndex) {
-    const cards = level.intro ?? [];
-    if (cardIndex >= cards.length) {
-      showQuestion(0, 0);
-      return;
-    }
-    mount.replaceChildren();
-    const card = cards[cardIndex];
-    const view = el('section', 'level-view');
-    view.append(header('intro', 0));
-
+  function introCard(card) {
     const intro = el('div', 'intro-card');
     intro.append(el('p', 'intro-kicker', 'Worth knowing'));
     if (card.title) intro.append(el('h2', 'intro-title', renderRich(card.title)));
@@ -55,14 +45,66 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
       if (card.listLabels?.bottom) ladder.append(el('p', 'ladder-label', renderRich(card.listLabels.bottom)));
       intro.append(ladder);
     }
-    view.append(intro);
+    return intro;
+  }
 
+  function showIntro(cardIndex) {
+    const cards = level.intro ?? [];
+    if (cardIndex >= cards.length) {
+      showQuestion(0, 0);
+      return;
+    }
+    mount.replaceChildren();
+    const view = el('section', 'level-view');
+    view.append(header('intro', 0));
+    view.append(introCard(cards[cardIndex]));
+
+    const nav = el('div', 'intro-nav');
+    if (cardIndex > 0) {
+      const prev = el('button', 'btn', '‹ Previous');
+      prev.type = 'button';
+      prev.addEventListener('click', () => showIntro(cardIndex - 1));
+      nav.append(prev);
+    }
     const next = el('button', 'btn btn-primary', cardIndex + 1 < cards.length ? 'Next' : 'Let’s go');
     next.type = 'button';
     next.addEventListener('click', () => showIntro(cardIndex + 1));
-    view.append(next);
+    nav.append(next);
+    view.append(nav);
 
     mount.replaceChildren(view);
+  }
+
+  // ----- recap overlay: re-read this level's cards at any point -----
+
+  function showRecap() {
+    const overlay = el('div', 'overlay');
+    const panel = el('div', 'overlay-panel');
+
+    const close = el('button', 'overlay-close', '✕');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close the recap');
+    panel.append(close, el('h2', 'overlay-heading', 'Recap'));
+
+    for (const card of level.intro ?? []) {
+      panel.append(introCard(card));
+    }
+
+    overlay.append(panel);
+    document.body.append(overlay);
+
+    function dismiss() {
+      overlay.remove();
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') dismiss();
+    }
+    close.addEventListener('click', dismiss);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) dismiss();
+    });
+    document.addEventListener('keydown', onKey);
   }
 
   // ----- questions -----
@@ -151,12 +193,12 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
     again.type = 'button';
     again.addEventListener('click', () => showIntro(0));
 
-    const home = el('button', 'btn btn-primary', 'Back to home');
-    home.type = 'button';
-    home.addEventListener('click', onExit);
+    const done = el('button', 'btn btn-primary', 'Done');
+    done.type = 'button';
+    done.addEventListener('click', onExit);
 
     const row = el('div', 'btn-row');
-    row.append(again, home);
+    row.append(again, done);
     view.append(row);
 
     mount.replaceChildren(view);
@@ -216,19 +258,37 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
     const steps = level.questions.length;
     const head = el('div', 'level-header');
 
-    const back = el('button', 'btn-quiet', '‹ Home');
+    const back = el('button', 'btn-quiet', '‹ Back');
     back.type = 'button';
-    back.title = 'Back to home — your progress is saved';
+    back.title = 'Leave the level — your progress is saved';
     back.addEventListener('click', onExit);
 
     const restart = el('button', 'btn-quiet', '↺');
     restart.type = 'button';
-    restart.title = 'Restart this level from the beginning';
-    restart.setAttribute('aria-label', 'Restart this level');
+    restart.title = quiz
+      ? 'Start again with a fresh set of questions'
+      : 'Restart this level from the beginning';
+    restart.setAttribute('aria-label', 'Restart');
     restart.addEventListener('click', () => {
-      clearCheckpoint(progress);
-      showIntro(0);
+      if (quiz) {
+        quiz.onRetry();
+      } else {
+        clearCheckpoint(progress);
+        showIntro(0);
+      }
     });
+
+    head.append(back, restart);
+
+    // During questions, the level's cards stay one tap away — students
+    // should never have to answer from memory of a card they skimmed.
+    if (phase === 'questions' && level.intro?.length) {
+      const recap = el('button', 'btn-quiet', '📖 Recap');
+      recap.type = 'button';
+      recap.title = 'Re-read this level’s cards — no penalty';
+      recap.addEventListener('click', showRecap);
+      head.append(recap);
+    }
 
     const label = el('span', 'level-title', renderRich(level.title));
 
@@ -246,7 +306,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
       phase === 'intro' ? `${steps} questions` : `${step + 1} of ${steps}`
     );
 
-    head.append(back, restart, label, bar, counter);
+    head.append(label, bar, counter);
     return head;
   }
 }

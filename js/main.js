@@ -1,5 +1,7 @@
-// Entry point: loads content, keeps hold of progress, and switches between
-// the home screen, a module screen and a running level.
+// Entry point: loads content, keeps hold of progress, and routes between
+// the home screen, module screens, levels, the final quiz and the
+// certificate. Views are pushed into browser history, so the back button
+// (and swipe-back on a phone) moves within the game instead of leaving it.
 
 import { loadRegistry, loadModule, loadJSON } from './data.js';
 import { loadProgress } from './state.js';
@@ -32,24 +34,82 @@ async function init() {
   ].filter((m) => m.status === 'ready');
 
   const moduleData = new Map();
+  const entryById = new Map();
   for (const entry of readyEntries) {
     moduleData.set(entry.id, await loadModule(entry));
+    entryById.set(entry.id, entry);
   }
 
-  const progress = loadProgress();
-
-  // The final quiz: a random selection from a pool of existing questions,
-  // served with their rule cards stripped (it is a test, not a lesson).
-  const quizSpec = registry.capstone ? await loadJSON(registry.capstone.dataFile) : null;
+  // Index levels and questions for routing and the final quiz.
+  const levelById = new Map();
   const questionById = new Map();
-  for (const data of moduleData.values()) {
-    for (const level of data.levels) {
+  for (const entry of readyEntries) {
+    for (const level of moduleData.get(entry.id).levels) {
+      levelById.set(level.id, level);
       for (const q of level.questions) questionById.set(q.id, q);
     }
   }
 
-  function startQuiz() {
+  const quizSpec = registry.capstone ? await loadJSON(registry.capstone.dataFile) : null;
+  const progress = loadProgress();
+
+  // ----- routing -----
+
+  function navigate(state) {
+    history.pushState(state, '');
+    render(state);
+  }
+
+  function render(state) {
     window.scrollTo(0, 0);
+    switch (state?.view) {
+      case 'module': {
+        const entry = entryById.get(state.id);
+        if (!entry) return render({ view: 'home' });
+        renderModule({
+          moduleEntry: entry,
+          moduleData: moduleData.get(entry.id),
+          progress,
+          mount,
+          onPlayLevel: (level) => navigate({ view: 'level', id: level.id }),
+          onBack: () => history.back(),
+        });
+        return;
+      }
+      case 'level': {
+        const level = levelById.get(state.id);
+        if (!level) return render({ view: 'home' });
+        runLevel({ level, progress, mount, onExit: () => history.back() });
+        return;
+      }
+      case 'quiz': {
+        startQuiz();
+        return;
+      }
+      case 'certificate': {
+        if (!progress.capstone?.passed) return render({ view: 'home' });
+        renderCertificate({ registry, record: progress.capstone, mount, onBack: () => history.back() });
+        return;
+      }
+      default:
+        renderHome({
+          registry,
+          moduleData,
+          progress,
+          mount,
+          onPlayLevel: (level) => navigate({ view: 'level', id: level.id }),
+          onOpenModule: (entry) => navigate({ view: 'module', id: entry.id }),
+          onStartQuiz: () => navigate({ view: 'quiz' }),
+          onViewCertificate: () => navigate({ view: 'certificate' }),
+        });
+    }
+  }
+
+  window.addEventListener('popstate', (e) => render(e.state ?? { view: 'home' }));
+
+  // The final quiz: a random selection from a pool of existing questions,
+  // served with their rule cards stripped (it is a test, not a lesson).
+  function startQuiz() {
     const questions = shuffle(quizSpec.pool)
       .slice(0, quizSpec.pick)
       .map((id) => {
@@ -61,64 +121,31 @@ async function init() {
       level: { id: quizSpec.id, title: registry.capstone.title, questions },
       progress,
       mount,
-      onExit: goHome,
-      quiz: { passMark: quizSpec.pass, onPass: showCertificate, onRetry: startQuiz },
+      onExit: () => history.back(),
+      quiz: {
+        passMark: quizSpec.pass,
+        onPass: () => navigate({ view: 'certificate' }),
+        onRetry: () => render({ view: 'quiz' }), // same history entry, fresh questions
+      },
     });
   }
 
-  function showCertificate() {
-    window.scrollTo(0, 0);
-    renderCertificate({ registry, record: progress.capstone, mount, onBack: goHome });
-  }
+  // ----- initial view -----
 
-  function goHome() {
-    window.scrollTo(0, 0);
-    renderHome({
-      registry,
-      moduleData,
-      progress,
-      mount,
-      onPlayLevel: (level) => playLevel(level, goHome),
-      onOpenModule: openModule,
-      onStartQuiz: startQuiz,
-      onViewCertificate: showCertificate,
-    });
-  }
-
-  function openModule(moduleEntry) {
-    window.scrollTo(0, 0);
-    renderModule({
-      moduleEntry,
-      moduleData: moduleData.get(moduleEntry.id),
-      progress,
-      mount,
-      onPlayLevel: (level) => playLevel(level, () => openModule(moduleEntry)),
-      onBack: goHome,
-    });
-  }
-
-  function playLevel(level, onExit) {
-    window.scrollTo(0, 0);
-    runLevel({ level, progress, mount, onExit });
-  }
+  history.replaceState({ view: 'home' }, '');
 
   // If the student closed the tab mid-level, drop them straight back in —
   // but only if the checkpoint still matches the level's current content.
   const checkpoint = progress.inProgress;
   if (checkpoint) {
-    for (const entry of readyEntries) {
-      const data = moduleData.get(entry.id);
-      const level = data.levels.find((lv) => lv.id === checkpoint.levelId);
-      if (level) {
-        const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
-        if (checkpoint.total === total) {
-          const exitTo = entry.id === registry.start.id ? goHome : () => openModule(entry);
-          playLevel(level, exitTo);
-          return;
-        }
-        break;
+    const level = levelById.get(checkpoint.levelId);
+    if (level) {
+      const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
+      if (checkpoint.total === total) {
+        navigate({ view: 'level', id: level.id });
+        return;
       }
     }
   }
-  goHome();
+  render({ view: 'home' });
 }

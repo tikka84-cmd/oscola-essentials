@@ -13,13 +13,15 @@ export function escapeHTML(text) {
 
 // *Administrative Law* -> <i>Administrative Law</i>
 // [Cardiff Index](https://...) -> a link opening in a new tab (http/https only)
+// \n -> line break (for showing footnote/bibliography pairs on two lines)
 export function renderRich(text) {
   return escapeHTML(text)
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener">$1</a>'
     )
-    .replace(/\*([^*]+)\*/g, '<i>$1</i>');
+    .replace(/\*([^*]+)\*/g, '<i>$1</i>')
+    .replace(/\n/g, '<br>');
 }
 
 export function el(tag, className, html) {

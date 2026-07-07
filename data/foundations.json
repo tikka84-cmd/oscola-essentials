@@ -147,7 +147,7 @@
         {
           "title": "Nearly the same, not quite",
           "body": "Many bibliography entries look exactly like the footnote, but some change in small ways — for example, authors flip to surname-first. You will practise those changes properly in the Bibliography strand.",
-          "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011). — Bibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
+          "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).\nBibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
         }
       ],
       "questions": [
@@ -243,7 +243,7 @@
           "teach": {
             "body": "Each section of the bibliography runs in alphabetical order: cases by the first major word of the case name, legislation by the first significant word of the title, and secondary sources by author surname."
           },
-          "prompt": "So where is the case Re Farquar's Estate listed in the Table of Cases?",
+          "prompt": "Where is the case Re Farquar's Estate listed in the Table of Cases?",
           "options": [
             { "text": "Under F, as 'Farquar's Estate, Re'" },
             {

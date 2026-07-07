@@ -21,6 +21,21 @@ function checkRich(where, text) {
   if (/<[a-z/!]/i.test(text)) problem(where, `raw HTML is not allowed in content: "${text}"`);
 }
 
+// Footnote panel items are strings or { n, text }.
+function checkFootnotes(where, notes) {
+  for (const note of notes ?? []) {
+    if (typeof note === 'string') {
+      checkRich(where, note);
+    } else {
+      if (!note.text) problem(where, 'footnote object missing "text"');
+      if (note.n !== undefined && !Number.isInteger(note.n)) {
+        problem(where, `footnote "n" must be an integer, got "${note.n}"`);
+      }
+      checkRich(where, note.text);
+    }
+  }
+}
+
 async function loadJSON(rel) {
   const raw = await readFile(path.join(root, rel), 'utf8');
   return JSON.parse(raw);
@@ -90,7 +105,7 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
       for (const item of card.list ?? []) checkRich(lWhere, item);
       checkRich(lWhere, card.listLabels?.top);
       checkRich(lWhere, card.listLabels?.bottom);
-      for (const note of card.footnotes ?? []) checkRich(lWhere, note);
+      checkFootnotes(lWhere, card.footnotes);
     }
 
     for (const q of level.questions ?? []) {
@@ -112,7 +127,7 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
         checkRich(where, q.teach.example);
       }
 
-      for (const note of q.footnotes ?? []) checkRich(where, note);
+      checkFootnotes(where, q.footnotes);
       if (q.layout !== undefined && q.layout !== 'vertical') {
         problem(where, `unknown layout "${q.layout}" (only "vertical" is supported)`);
       }

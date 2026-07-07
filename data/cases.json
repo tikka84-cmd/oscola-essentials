@@ -207,7 +207,7 @@
           "id": "cw-q3",
           "type": "choice",
           "teach": {
-            "body": "Two pinpoint styles, one rule each. Printed reports have pages: a comma after the first page, then your page — no 'p'. Judgments cited neutrally have no pages at all: they use numbered paragraphs, in square brackets, like [43]."
+            "body": "A pinpoint sends your reader to the exact spot you used — and there are two styles, one rule each. Printed reports have pages: a comma after the first page, then your page — no 'p'. Judgments cited neutrally have no pages at all: they use numbered paragraphs, in square brackets, like [43]."
           },
           "prompt": "Send your reader to page 886 of the report.",
           "options": [
