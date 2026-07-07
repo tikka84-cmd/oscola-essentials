@@ -80,6 +80,7 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
     levelIds.add(level.id);
     if (!level.title) problem(lWhere, 'level missing "title"');
     if (!level.questions?.length) problem(lWhere, 'level has no questions');
+    checkRich(lWhere, level.outro);
 
     for (const card of level.intro ?? []) {
       if (!card.body) problem(lWhere, 'intro card missing "body"');

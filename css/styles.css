@@ -543,6 +543,21 @@ body {
 }
 .results-note { color: var(--ink-soft); margin: 0; }
 
+.results-outro {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--navy);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 22px auto 0;
+  max-width: 480px;
+  font-size: 0.93rem;
+  color: var(--ink);
+}
+.results-outro a { color: var(--navy); font-weight: 600; text-decoration: underline dotted; }
+.results-outro a:hover { color: var(--amber); }
+
 /* ---------- animation ---------- */
 
 @keyframes rise {

@@ -125,6 +125,11 @@ export function runLevel({ level, progress, mount, onExit }) {
       )
     );
 
+    // Optional signpost: where the depth lives when the student needs it.
+    if (level.outro) {
+      view.append(el('p', 'results-outro', renderRich(level.outro)));
+    }
+
     const again = el('button', 'btn', 'Play again');
     again.type = 'button';
     again.addEventListener('click', () => showIntro(0));

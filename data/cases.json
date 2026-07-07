@@ -18,7 +18,7 @@
         },
         {
           "title": "Two kinds of address",
-          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation — the court's own reference for the judgment. Many cases have both; the next two levels take one each. And if you ever meet an abbreviation you don't recognise — the law uses hundreds — the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes them."
+          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation — the court's own reference for the judgment. Many cases have both; the next level covers writing each. And if you ever meet an abbreviation you don't recognise — the law uses hundreds — the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes them."
         }
       ],
       "questions": [
@@ -139,12 +139,13 @@
       ]
     },
     {
-      "id": "cases-law-reports",
-      "title": "Law reports",
+      "id": "cases-writing",
+      "title": "Writing case citations",
       "intro": [
         {
           "title": "Where cases get printed",
-          "body": "For most of legal history, the printed law report was the only address a case had. Cases are often reported in more than one place — and here is the strange part: the reports themselves have a pecking order. Some series are treated as more authoritative than others, and given a choice, you cite the most authoritative report you can.",
+          "body": "For most of legal history, the printed law report was a case's only address. Reports have a pecking order — given a choice, cite the most authoritative one you can. The citation itself: the year, the volume number, the series abbreviation, and the first page of the report.",
+          "example": "*Corr v IBC Vehicles* [2008] 1 AC 884.",
           "list": [
             "The Law Reports — Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam), Queens Bench (QB)",
             "General series — the Weekly Law Reports and the All England Law Reports",
@@ -154,19 +155,24 @@
           "listLabels": { "top": "Most authoritative", "bottom": "Least authoritative" }
         },
         {
-          "title": "The recipe",
-          "body": "After the party names: the year, the volume number (if there is one), the abbreviation for the law report series, and the number of the first page of the report.",
-          "example": "*Corr v IBC Vehicles* [2008] 1 AC 884."
+          "title": "Then came 2001",
+          "body": "Courts now publish judgments online, on sites like BAILII, as soon as they are handed down — often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the neutral citation. 'Neutral' because it belongs to no report series — the abbreviation names the court, and the final number is the judgment number.",
+          "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
         },
         {
-          "title": "Square or round brackets? Here's the why",
-          "body": "Some series publish several volumes a year and restart at volume 1 each January — so '1 AC' alone is meaningless. Which volume 1? The year answers that, so it is essential, and essential years wear square brackets: [2008] 1 AC 884. Other series number their volumes 1, 2, 3… continuously, so the volume number alone finds the book and the year is just a courtesy, in round brackets: *Chapman v UK* (2001) 33 EHRR 18. Follow whichever style your source shows."
+          "title": "When a case has both",
+          "body": "Many cases end up with both addresses. Give the neutral citation first, then a comma, then the report.",
+          "example": "*Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884."
         }
       ],
+      "outro": "Unreported cases, ranges of paragraphs, competing reports — the corners exist, and the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has a recipe for each. The skill you have built here is reading them.",
       "questions": [
         {
-          "id": "clr-q1",
+          "id": "cw-q1",
           "type": "choice",
+          "teach": {
+            "body": "Some report series publish several volumes a year, restarting at volume 1 each January — so '1 AC' alone is meaningless, and the year becomes essential. Essential years wear square brackets. Round brackets mean the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise: follow whichever style your source shows."
+          },
           "prompt": "In *Corr v IBC Vehicles* [2008] 1 AC 884, why is the year in square brackets?",
           "options": [
             { "text": "The Appeal Cases restart at volume 1 every year, so you need the year to know which volume 1" },
@@ -180,50 +186,11 @@
             }
           ],
           "correct": 0,
-          "explain": "Square brackets mean the year is essential to locating the report — here, because the series starts again at volume 1 each year. (Round brackets are the opposite: the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise over it — follow whichever style your source shows.)",
+          "explain": "Square brackets mean the year is essential to locating the report — here, because the series starts again at volume 1 each year.",
           "ruleRef": { "label": "Cases — use of brackets" }
         },
         {
-          "id": "clr-q3",
-          "type": "choice",
-          "prompt": "AC, Ch, Fam and QB are volumes of which series?",
-          "options": [
-            { "text": "The Law Reports — the most authoritative series" },
-            {
-              "text": "Specialist series for specific fields of law",
-              "explain": "Specialist series are things like EMLR. AC, Ch, Fam and QB belong to The Law Reports, the most authoritative series."
-            },
-            {
-              "text": "The neutral citation system",
-              "explain": "Neutral citations use court abbreviations like UKHL. AC, Ch, Fam and QB are volumes of The Law Reports."
-            }
-          ],
-          "correct": 0,
-          "explain": "The most authoritative series is The Law Reports, which includes the Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam) and Queens Bench (QB).",
-          "ruleRef": { "label": "Cases — general guidance" }
-        },
-        {
-          "id": "clr-q4",
-          "type": "gapfill",
-          "prompt": "The report of *Corr v IBC Vehicles* begins on page 884 of the volume. Complete the citation.",
-          "template": "*Corr v IBC Vehicles* [2008] 1 AC ___.",
-          "options": [
-            { "text": "884" },
-            {
-              "text": "p 884",
-              "explain": "Never 'p' or 'pp' before page numbers — just the number."
-            },
-            {
-              "text": "13",
-              "explain": "13 is the judgment number from the neutral citation. A law report citation ends with the number of the first page of the report: 884."
-            }
-          ],
-          "correct": 0,
-          "explain": "A law report citation ends with the number of the first page of the report — no 'p' before it.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
-        },
-        {
-          "id": "clr-q5",
+          "id": "cw-q2",
           "type": "build",
           "prompt": "Build the law report citation.",
           "brief": [
@@ -237,10 +204,10 @@
           "ruleRef": { "label": "Cases — creating the footnote" }
         },
         {
-          "id": "clr-q6",
+          "id": "cw-q3",
           "type": "choice",
           "teach": {
-            "body": "To pinpoint a page within a report, insert a comma after the first page, then the page number. No 'p' or 'pp' — and ranges look like 22-24."
+            "body": "Two pinpoint styles, one rule each. Printed reports have pages: a comma after the first page, then your page — no 'p'. Judgments cited neutrally have no pages at all: they use numbered paragraphs, in square brackets, like [43]."
           },
           "prompt": "Send your reader to page 886 of the report.",
           "options": [
@@ -257,49 +224,9 @@
           "correct": 0,
           "explain": "Insert a comma after the first page of the report, followed by the page you want your reader to see.",
           "ruleRef": { "label": "Cases — creating the footnote" }
-        }
-      ]
-    },
-    {
-      "id": "cases-neutral",
-      "title": "Neutral citations",
-      "intro": [
-        {
-          "title": "The court's own number",
-          "body": "Printed reports were the only address a case had — until 2001, when courts began giving every judgment a reference of its own: the neutral citation. 'Neutral' because it belongs to no law report series. The abbreviation names the court; the final number is the judgment number.",
-          "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
         },
         {
-          "title": "Why it matters to you",
-          "body": "Judgments are published online, on sites like BAILII, as soon as they are handed down — often before, and sometimes without, ever appearing in a printed report. The neutral citation is how you cite the judgment itself. What it points to is the court's transcript of the judgment, not a formal law report."
-        },
-        {
-          "title": "The recipe",
-          "body": "Party names in italics, the year in square brackets, the court abbreviation, and the judgment number — full stop to close. One more habit: judgments with neutral citations have numbered paragraphs, not page numbers, so you pinpoint with square brackets: [3] for one paragraph, [12] - [15] for a range."
-        }
-      ],
-      "questions": [
-        {
-          "id": "cn-q1",
-          "type": "choice",
-          "prompt": "Why do neutral citations exist at all?",
-          "options": [
-            { "text": "Courts publish judgments online before the law reporters print them, so those judgments need a citation of their own" },
-            {
-              "text": "To replace law reports entirely",
-              "explain": "Law reports still matter — a neutral citation points to the judgment transcript, which appears before any formal report."
-            },
-            {
-              "text": "To keep citations shorter",
-              "explain": "Brevity is a bonus, not the reason: judgments appear online before the law reports, and those need a citation."
-            }
-          ],
-          "correct": 0,
-          "explain": "Some courts publish their judgments online before the official law reporters publish them in their series. The neutral citation refers people to those judgments, which are case transcripts rather than formal law reports.",
-          "ruleRef": { "label": "Cases — general guidance" }
-        },
-        {
-          "id": "cn-q2",
+          "id": "cw-q4",
           "type": "gapfill",
           "prompt": "Complete the neutral citation.",
           "template": "*Corr v IBC Vehicles* ___ 13.",
@@ -319,27 +246,9 @@
           "ruleRef": { "label": "Cases — creating the footnote" }
         },
         {
-          "id": "cn-q3",
-          "type": "build",
-          "prompt": "Build the footnote for this judgment.",
-          "brief": [
-            { "label": "Parties", "value": "Corr and IBC Vehicles" },
-            { "label": "Year", "value": "2008" },
-            { "label": "Court", "value": "House of Lords (UKHL)" },
-            { "label": "Judgment number", "value": "13" }
-          ],
-          "fragments": ["*Corr v IBC Vehicles*", "[2008]", "UKHL", "13."],
-          "distractors": ["(2008)"],
-          "explain": "Party names in italics, year in square brackets, court abbreviation, judgment number — and a full stop to finish.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
-        },
-        {
-          "id": "cn-q4",
+          "id": "cw-q5",
           "type": "choice",
-          "teach": {
-            "body": "Judgments with neutral citations have paragraphs, not page numbers. Use square brackets to pinpoint a paragraph or a range of paragraphs."
-          },
-          "prompt": "You want to send your reader to paragraph 43. Which footnote is right?",
+          "prompt": "You want to send your reader to paragraph 43 of the judgment. Which footnote is right?",
           "options": [
             { "text": "*Corr v IBC Vehicles* [2008] UKHL 13 [43]." },
             {
@@ -356,81 +265,7 @@
           "ruleRef": { "label": "Cases — creating the footnote" }
         },
         {
-          "id": "cn-q5",
-          "type": "gapfill",
-          "prompt": "Now pinpoint paragraphs 12 to 15.",
-          "template": "*Corr v IBC Vehicles* [2008] UKHL 13 ___.",
-          "options": [
-            { "text": "[12] - [15]" },
-            {
-              "text": "12-15",
-              "explain": "Bare ranges like 22-24 are for pages. Paragraph ranges keep their square brackets: [12] - [15]."
-            },
-            {
-              "text": "paras 12-15",
-              "explain": "No 'paras' needed for a judgment with a neutral citation — square brackets do the work: [12] - [15]."
-            }
-          ],
-          "correct": 0,
-          "explain": "Use square brackets to pinpoint a specific paragraph or range of paragraphs, for example [3] or [12] - [15].",
-          "ruleRef": { "label": "Cases — creating the footnote" }
-        },
-        {
-          "id": "cn-q6",
-          "type": "choice",
-          "teach": {
-            "body": "Neutral citations only began in 2001, and not every case is reported. If a case has no neutral citation and no report, give the court and the date of judgment in brackets after the party names. There is no need to add the word 'unreported'."
-          },
-          "prompt": "How do you cite an unreported Court of Appeal case from 8 November 1990?",
-          "options": [
-            { "text": "*Stubbs v Sayer* (Court of Appeal, 8 November 1990)." },
-            {
-              "text": "*Stubbs v Sayer* (unreported, Court of Appeal, 8 November 1990).",
-              "explain": "Nearly — but there is no need to add the word 'unreported'."
-            },
-            {
-              "text": "*Stubbs v Sayer* [1990] EWCA 1.",
-              "explain": "You cannot invent a neutral citation — they did not exist before 2001. Give the court and date in brackets instead."
-            }
-          ],
-          "correct": 0,
-          "explain": "With no neutral citation and no law report, give the court and the date of the judgment in brackets after the party names.",
-          "ruleRef": { "label": "Unreported cases" }
-        }
-      ]
-    },
-    {
-      "id": "cases-together",
-      "title": "Putting it together",
-      "intro": [
-        {
-          "title": "When a case has both",
-          "body": "Many cases have a neutral citation and a law report citation. Give the neutral citation first, then a comma, then the report.",
-          "example": "*Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884."
-        }
-      ],
-      "questions": [
-        {
-          "id": "ct-q1",
-          "type": "choice",
-          "prompt": "A case has a neutral citation and was later reported. Which comes first in the footnote?",
-          "options": [
-            { "text": "The neutral citation, then the law report citation after a comma" },
-            {
-              "text": "The law report citation — reports are more authoritative",
-              "explain": "The report may be more authoritative, but the neutral citation still comes first, with the report following after a comma."
-            },
-            {
-              "text": "Either — pick whichever you found first",
-              "explain": "OSCOLA fixes the order: neutral citation first, then the law report citation after a comma."
-            }
-          ],
-          "correct": 0,
-          "explain": "If there is a neutral citation it comes first; the law report citation follows after a comma.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
-        },
-        {
-          "id": "ct-q2",
+          "id": "cw-q6",
           "type": "build",
           "prompt": "Build the full footnote for a case with both citations.",
           "brief": [
@@ -444,7 +279,7 @@
           "ruleRef": { "label": "Cases — creating the footnote" }
         },
         {
-          "id": "ct-q3",
+          "id": "cw-q7",
           "type": "choice",
           "teach": {
             "body": "If the case name is already included in your text, you only need the citation in the footnote — not the name again."
@@ -463,64 +298,6 @@
           ],
           "correct": 0,
           "explain": "If the case name is included in the text, you only need to include the case citation in your footnote.",
-          "ruleRef": { "label": "Cases — general guidance" }
-        },
-        {
-          "id": "ct-q4",
-          "type": "gapfill",
-          "prompt": "The case has both citations, and you want your reader on page 886 of the report. Finish the footnote.",
-          "template": "*Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884___",
-          "options": [
-            { "text": ", 886." },
-            {
-              "text": " [886].",
-              "explain": "Square brackets pinpoint paragraphs after a neutral citation. Here you are pointing at a page of the report: comma, then 886."
-            },
-            {
-              "text": ", p 886.",
-              "explain": "Never 'p' or 'pp' before page numbers."
-            }
-          ],
-          "correct": 0,
-          "explain": "Pinpoint the page with a comma after the first page of the report: 884, 886.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
-        },
-        {
-          "id": "ct-q5",
-          "type": "choice",
-          "prompt": "A case was decided in 1990 and never reported. Which is right?",
-          "options": [
-            { "text": "*Stubbs v Sayer* (Court of Appeal, 8 November 1990)." },
-            {
-              "text": "*Stubbs v Sayer* [1990] UKCA 1.",
-              "explain": "There are no neutral citations before 2001, and you cannot invent one. Court and date in brackets instead."
-            },
-            {
-              "text": "Leave the case out — it cannot be cited",
-              "explain": "It can! Give the court and the date of judgment in brackets after the party names."
-            }
-          ],
-          "correct": 0,
-          "explain": "No neutral citation exists before 2001, so give the court and the date of the judgment in brackets after the party names — no need for the word 'unreported'.",
-          "ruleRef": { "label": "Unreported cases" }
-        },
-        {
-          "id": "ct-q6",
-          "type": "choice",
-          "prompt": "Last thing: how does *Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884 appear in your bibliography?",
-          "options": [
-            { "text": "Corr v IBC Vehicles [2008] UKHL 13, [2008] 1 AC 884 — no italics" },
-            {
-              "text": "Exactly as in the footnote, italics included",
-              "explain": "One small change: party names lose their italics in the bibliography."
-            },
-            {
-              "text": "Just the party names, without any citation",
-              "explain": "The Table of Cases keeps the full citation — the party names simply lose their italics."
-            }
-          ],
-          "correct": 0,
-          "explain": "Party names are in italics in the text and footnotes but not in the bibliography — the citation itself stays the same.",
           "ruleRef": { "label": "Cases — general guidance" }
         }
       ]
