@@ -4,75 +4,72 @@
   "levels": [
     {
       "id": "biblio-sort-1",
-      "title": "Three tables, in order",
+      "title": "Building the bibliography",
       "intro": [
         {
-          "title": "The shape of a bibliography",
-          "body": "Three sections, always in this order: Table of Cases, Table of Legislation, then Secondary Sources. Within each section, everything runs alphabetically — but each section has its own idea of the alphabet."
+          "title": "From footnotes to finished list",
+          "body": "You converted the entries — now assemble the bibliography itself. Two more sources turned up in the essay along the way: a second case and a statutory instrument. By the end of this level you will have shelved all six, in the right sections, in the right order."
         },
         {
           "title": "The alphabet, lawyer-style",
-          "body": "Cases file by the first major word of the case name — so Re Farquar's Estate sits under F, as 'Farquar's Estate, Re'. Legislation files by the first significant word of the title, statutes first and then any statutory instruments. Secondary sources file by author surname."
+          "body": "Within each section, everything runs alphabetically — but each section has its own idea of the alphabet. Cases file by the first major word of the case name, so Re Farquar's Estate sits under F as 'Farquar's Estate, Re'. Legislation files by the first significant word of the title, statutes first and then any statutory instruments. Secondary sources file by author surname. Never, ever by footnote number."
         }
       ],
-      "outro": "Hansard debates go in date order, repeat authors get a double dash, and EU cases can take a list of their own — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section covers the special cases.",
+      "outro": "Hansard debates go in date order, repeat authors get a double dash, and EU cases can take a list of their own — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section covers the special cases. That's the whole journey: footnotes in, bibliography out.",
       "questions": [
         {
           "id": "bs1-q1",
-          "type": "sort",
-          "prompt": "A fresh pile of sources. File each into the right section.",
-          "buckets": ["Table of Cases", "Table of Legislation", "Secondary Sources"],
-          "items": [
-            {
-              "text": "Lucasfilm Ltd v Ainsworth [2012] 1 AC 208",
-              "bucket": "Table of Cases",
-              "explain": "A case — and note the plain text: no italics in the Table of Cases."
-            },
-            {
-              "text": "Consumer Protection Act 1987",
-              "bucket": "Table of Legislation",
-              "explain": "A statute — into the Table of Legislation."
-            },
-            {
-              "text": "Chapman v UK (2001) 33 EHRR 18",
-              "bucket": "Table of Cases",
-              "explain": "A case — those round brackets mean the volume number alone finds the report."
-            },
-            {
-              "text": "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166",
-              "bucket": "Table of Legislation",
-              "explain": "An Order is a statutory instrument — legislation, listed after the statutes."
-            },
-            {
-              "text": "Giannoulopoulos D, *Improperly Obtained Evidence in Anglo-American and Continental Law* (Hart Publishing 2019)",
-              "bucket": "Secondary Sources",
-              "explain": "A book — Secondary Sources."
-            },
-            {
-              "text": "Law Commission, *Reforming Bribery* (Law Com No 313, 2008)",
-              "bucket": "Secondary Sources",
-              "explain": "Official publications like Law Commission reports are listed in Secondary Sources."
-            }
-          ],
-          "explain": "Cases, then legislation (statutes and SIs), then everything else — including official publications — as Secondary Sources.",
+          "type": "build",
+          "layout": "vertical",
+          "prompt": "Start with the skeleton. Put the three sections of a bibliography in order.",
+          "fragments": ["Table of Cases", "Table of Legislation", "Secondary Sources"],
+          "explain": "Cases first, then legislation, then everything else as Secondary Sources.",
           "ruleRef": { "label": "Creating a bibliography" }
         },
         {
           "id": "bs1-q2",
-          "type": "build",
-          "prompt": "Put these Table of Cases entries in the right order.",
-          "fragments": [
-            "Chapman v UK (2001) 33 EHRR 18.",
-            "Corr v IBC Vehicles [2008] UKHL 13.",
-            "Lucasfilm Ltd v Ainsworth [2012] 1 AC 208."
+          "type": "sort",
+          "prompt": "Now shelve your six converted entries. File each into the right section.",
+          "buckets": ["Table of Cases", "Table of Legislation", "Secondary Sources"],
+          "items": [
+            {
+              "text": "Corr v IBC Vehicles [2008] UKHL 13",
+              "bucket": "Table of Cases",
+              "explain": "A case — plain text now, exactly as you converted it."
+            },
+            {
+              "text": "Human Rights Act 1998",
+              "bucket": "Table of Legislation",
+              "explain": "A statute — into the Table of Legislation, section pinpoint long gone."
+            },
+            {
+              "text": "Chapman v UK (2001) 33 EHRR 18",
+              "bucket": "Table of Cases",
+              "explain": "The essay's second case — Table of Cases."
+            },
+            {
+              "text": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617",
+              "bucket": "Table of Legislation",
+              "explain": "A statutory instrument is legislation — it will sit after the statutes."
+            },
+            {
+              "text": "Endicott T, *Administrative Law* (2nd edn, OUP 2011)",
+              "bucket": "Secondary Sources",
+              "explain": "A book — Secondary Sources, author duly flipped."
+            },
+            {
+              "text": "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440",
+              "bucket": "Secondary Sources",
+              "explain": "A journal article — Secondary Sources."
+            }
           ],
-          "explain": "Alphabetical by the first major word of the case name: Chapman, Corr, Lucasfilm — never by date.",
-          "ruleRef": { "label": "Table of cases" }
+          "explain": "Cases, then legislation (statutes and SIs), then books and articles as Secondary Sources.",
+          "ruleRef": { "label": "Creating a bibliography" }
         },
         {
           "id": "bs1-q3",
           "type": "choice",
-          "prompt": "Where does the case Re G (A Child) file in the Table of Cases?",
+          "prompt": "A filing puzzle: where does the case Re G (A Child) go in a Table of Cases?",
           "options": [
             { "text": "Under G, as 'G (A Child), Re'" },
             {
@@ -91,34 +88,41 @@
         {
           "id": "bs1-q4",
           "type": "build",
-          "teach": {
-            "body": "List every statute in alphabetical order of the first significant word of the title — not by date — followed by any statutory instruments."
-          },
-          "prompt": "Order this Table of Legislation.",
+          "layout": "vertical",
+          "prompt": "Order your Table of Cases. (Corr was footnote 2, Chapman came later — does that matter?)",
           "fragments": [
-            "Consumer Protection Act 1987.",
-            "Human Rights Act 1998.",
-            "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166."
+            "Chapman v UK (2001) 33 EHRR 18.",
+            "Corr v IBC Vehicles [2008] UKHL 13."
           ],
-          "explain": "Statutes alphabetically first — Consumer Protection, then Human Rights — with statutory instruments following.",
-          "ruleRef": { "label": "Table of legislation" }
+          "explain": "Alphabetical by first major word — Chapman before Corr. Footnote order and date never come into it.",
+          "ruleRef": { "label": "Table of cases" }
         },
         {
           "id": "bs1-q5",
           "type": "build",
-          "prompt": "Now order these Secondary Sources.",
+          "layout": "vertical",
+          "teach": {
+            "body": "The finale brings it all together: section headings in order, each entry in the right section, each section in its own alphabetical order — statutes before statutory instruments, cases by first major word, secondary sources by surname."
+          },
+          "prompt": "Build the entire bibliography — headings and all six entries.",
           "fragments": [
+            "Table of Cases",
+            "Chapman v UK (2001) 33 EHRR 18.",
+            "Corr v IBC Vehicles [2008] UKHL 13.",
+            "Table of Legislation",
+            "Human Rights Act 1998.",
+            "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617.",
+            "Secondary Sources",
             "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
-            "Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
-            "Young AL, 'In Defence of Due Deference' (2009) 72 MLR 554."
+            "Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
           ],
-          "explain": "Alphabetical by author surname: Craig, Endicott, Young.",
-          "ruleRef": { "label": "Secondary sources" }
+          "explain": "Cases (Chapman, Corr), then legislation (the statute, then the SI), then secondary sources by surname (Craig, Endicott). That is a complete, correct bibliography.",
+          "ruleRef": { "label": "Creating a bibliography" }
         },
         {
           "id": "bs1-q6",
           "type": "choice",
-          "prompt": "A report has no author at all. Where does it go in Secondary Sources?",
+          "prompt": "One last rule: a report with no author at all. Where does it go in Secondary Sources?",
           "options": [
             { "text": "In alphabetical order by the first major word of its title" },
             {

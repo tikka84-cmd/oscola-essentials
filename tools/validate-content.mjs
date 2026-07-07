@@ -90,6 +90,7 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
       for (const item of card.list ?? []) checkRich(lWhere, item);
       checkRich(lWhere, card.listLabels?.top);
       checkRich(lWhere, card.listLabels?.bottom);
+      for (const note of card.footnotes ?? []) checkRich(lWhere, note);
     }
 
     for (const q of level.questions ?? []) {
@@ -109,6 +110,11 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
         checkRich(where, q.teach.title);
         checkRich(where, q.teach.body);
         checkRich(where, q.teach.example);
+      }
+
+      for (const note of q.footnotes ?? []) checkRich(where, note);
+      if (q.layout !== undefined && q.layout !== 'vertical') {
+        problem(where, `unknown layout "${q.layout}" (only "vertical" is supported)`);
       }
 
       switch (q.type) {

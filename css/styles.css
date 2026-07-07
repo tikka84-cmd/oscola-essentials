@@ -435,6 +435,10 @@ body {
   margin-bottom: 12px;
 }
 .build-answer .chip { background: var(--amber-soft); border-color: #eccf96; }
+
+/* vertical build: pieces stack like a real bibliography */
+.build-answer-vertical { flex-direction: column; align-items: stretch; }
+.build-answer-vertical .chip { text-align: left; border-radius: 8px; }
 .build-correct { border: 1.5px solid var(--green); background: var(--green-soft); }
 .build-wrong { border: 1.5px solid var(--red); background: var(--red-soft); }
 
@@ -465,6 +469,33 @@ body {
   padding: 12px 16px;
   margin-bottom: 12px;
   animation: rise 0.2s ease;
+}
+
+/* footnote panel: styled like the foot of an essay page */
+.footnotes {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px 10px;
+  margin: 0 0 14px;
+}
+.footnotes::before {
+  content: "";
+  display: block;
+  width: 34%;
+  border-top: 1.5px solid var(--ink-soft);
+  margin-bottom: 8px;
+}
+.footnote-row {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  margin: 4px 0;
+}
+.footnote-num {
+  color: var(--navy);
+  font-weight: 700;
+  font-family: var(--sans);
+  font-size: 0.7rem;
 }
 
 /* ---------- feedback ---------- */

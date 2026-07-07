@@ -7,21 +7,47 @@
       "title": "Small changes, easy marks",
       "intro": [
         {
-          "title": "Footnote in, bibliography entry out",
-          "body": "Most bibliography entries look almost exactly like the footnote. The skill is spotting the small changes — they are quick to learn, and students lose easy marks by missing them."
+          "title": "Your essay's footnotes",
+          "body": "Here is the foot of an essay page — superscript numbers and all. Across this strand you will turn these footnotes into a finished bibliography: first converting each entry, then (next level) putting the whole thing in order.",
+          "footnotes": [
+            "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58.",
+            "*Corr v IBC Vehicles* [2008] UKHL 13 [43].",
+            "Human Rights Act 1998, s 7.",
+            "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440, 442."
+          ]
         },
         {
-          "title": "The three changes",
-          "body": "That is genuinely most of it:",
+          "title": "The changes",
+          "body": "Converting a footnote is mostly small, mechanical changes:",
           "list": [
+            "Numbers vanish — the superscripts are footnote furniture, not part of the reference",
             "Authors flip — Timothy Endicott becomes Endicott T",
             "Cases lose their italics — *Corr v IBC Vehicles* becomes Corr v IBC Vehicles",
             "Pinpoints drop — no page numbers, paragraphs or sections in the bibliography"
           ]
         }
       ],
-      "outro": "Multiple works by one author, works with no author, EU cases — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section has the ordering rules when you need them.",
+      "outro": "Multiple works by one author, works with no author, EU cases — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section has the ordering rules when you need them. Next level: putting your converted entries in order.",
       "questions": [
+        {
+          "id": "bc1-q0",
+          "type": "choice",
+          "prompt": "First things first: those superscript numbers on your footnotes — what happens to them in the bibliography?",
+          "options": [
+            { "text": "They disappear — the bibliography is one alphabetical list, with no numbers" },
+            {
+              "text": "They carry over, so the reader can match entries to footnotes",
+              "explain": "The numbers belong to the footnotes alone. The bibliography is a fresh, unnumbered list, ordered alphabetically."
+            },
+            {
+              "text": "They set the order of the bibliography",
+              "explain": "A common mistake — the bibliography is never in citation order. It is alphabetical, and the numbers vanish."
+            }
+          ],
+          "correct": 0,
+          "explain": "Footnote numbers are part of the footnote apparatus, not the reference. The bibliography is an unnumbered list, arranged alphabetically within each section.",
+          "ruleRef": { "label": "Creating a bibliography" }
+        },
         {
           "id": "bc1-q1",
           "type": "gapfill",
@@ -29,7 +55,7 @@
             "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
             "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011). — Bibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
           },
-          "prompt": "Now apply it to a different author. Complete this bibliography entry for an article by Paul Craig.",
+          "prompt": "Convert footnote 4 — Paul Craig's article. Complete the bibliography entry.",
           "template": "___, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
           "options": [
             { "text": "Craig P" },
@@ -47,43 +73,9 @@
           "ruleRef": { "label": "Journal articles — general guidance" }
         },
         {
-          "id": "bc1-q2",
-          "type": "choice",
-          "prompt": "Which is the correct Table of Cases entry?",
-          "options": [
-            { "text": "Corr v IBC Vehicles [2008] UKHL 13" },
-            {
-              "text": "*Corr v IBC Vehicles* [2008] UKHL 13",
-              "explain": "Italics are for the text and footnotes — case names lose them in the bibliography."
-            }
-          ],
-          "correct": 0,
-          "explain": "Do not put case names in italics in the Table of Cases.",
-          "ruleRef": { "label": "Cases — general guidance" }
-        },
-        {
-          "id": "bc1-q3",
-          "type": "choice",
-          "prompt": "Your footnote reads 'Human Rights Act 1998, s 7.' How does it appear in the Table of Legislation?",
-          "options": [
-            { "text": "Human Rights Act 1998" },
-            {
-              "text": "Human Rights Act 1998, s 7",
-              "explain": "Section and sub-section information is dropped in the Table of Legislation."
-            },
-            {
-              "text": "It is listed once for every section you cited",
-              "explain": "Each statute is listed once, without any section information."
-            }
-          ],
-          "correct": 0,
-          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute.",
-          "ruleRef": { "label": "Table of legislation" }
-        },
-        {
           "id": "bc1-q4",
           "type": "choice",
-          "prompt": "Your footnote pinpointed a page: 'Paul Craig, …' [2005] PL 440, 442. What does the bibliography entry end with?",
+          "prompt": "Footnote 4 pinpointed page 442. What does your bibliography entry end with?",
           "options": [
             { "text": "440. — the first page only" },
             {
@@ -100,12 +92,50 @@
           "ruleRef": { "label": "Creating a bibliography" }
         },
         {
+          "id": "bc1-q2",
+          "type": "choice",
+          "prompt": "Convert footnote 2. Which is the correct Table of Cases entry?",
+          "options": [
+            { "text": "Corr v IBC Vehicles [2008] UKHL 13" },
+            {
+              "text": "*Corr v IBC Vehicles* [2008] UKHL 13",
+              "explain": "Italics are for the text and footnotes — case names lose them in the bibliography."
+            },
+            {
+              "text": "Corr v IBC Vehicles [2008] UKHL 13 [43]",
+              "explain": "No italics is right — but the paragraph pinpoint [43] drops too."
+            }
+          ],
+          "correct": 0,
+          "explain": "Case names lose their italics in the bibliography, and pinpoints drop.",
+          "ruleRef": { "label": "Cases — general guidance" }
+        },
+        {
+          "id": "bc1-q3",
+          "type": "choice",
+          "prompt": "Convert footnote 3 — 'Human Rights Act 1998, s 7.' How does it appear in the Table of Legislation?",
+          "options": [
+            { "text": "Human Rights Act 1998" },
+            {
+              "text": "Human Rights Act 1998, s 7",
+              "explain": "Section and sub-section information is dropped in the Table of Legislation."
+            },
+            {
+              "text": "It is listed once for every section you cited",
+              "explain": "Each statute is listed once, without any section information."
+            }
+          ],
+          "correct": 0,
+          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute.",
+          "ruleRef": { "label": "Table of legislation" }
+        },
+        {
           "id": "bc1-q5",
           "type": "build",
-          "prompt": "Convert this footnote into its bibliography entry: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).",
+          "prompt": "Convert footnote 1: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58. Build the bibliography entry.",
           "fragments": ["Endicott T,", "*Administrative Law*", "(2nd edn, OUP 2011)."],
-          "distractors": ["Timothy Endicott,"],
-          "explain": "Only the author changes: surname first with initials — Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
+          "distractors": ["Timothy Endicott,", "58."],
+          "explain": "The author flips to surname-first, and the page pinpoint drops: Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
           "ruleRef": { "label": "Books — general guidance" }
         },
         {

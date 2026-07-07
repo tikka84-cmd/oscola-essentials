@@ -42,7 +42,22 @@ function promptBlock(question) {
   if (question.citation) {
     wrap.append(el('p', 'q-citation', renderRich(question.citation)));
   }
+  if (question.footnotes?.length) {
+    wrap.append(footnotePanel(question.footnotes));
+  }
   return wrap;
+}
+
+// A block of numbered footnotes, styled like the foot of an essay page —
+// superscript markers and all, so students see the real thing.
+export function footnotePanel(footnotes) {
+  const panel = el('div', 'footnotes');
+  footnotes.forEach((note, i) => {
+    const row = el('p', 'footnote-row');
+    row.append(el('sup', 'footnote-num', String(i + 1)), el('span', null, ' ' + renderRich(note)));
+    panel.append(row);
+  });
+  return panel;
 }
 
 function feedbackPanel({ correct, heading, body, question }) {
@@ -164,7 +179,7 @@ function renderBuild(question, mount, { onResult }) {
     mount.append(card);
   }
 
-  const answerRow = el('div', 'build-answer');
+  const answerRow = el('div', `build-answer ${question.layout === 'vertical' ? 'build-answer-vertical' : ''}`);
   const pool = el('div', 'build-pool');
   const textOf = new Map();
   let checked = false;

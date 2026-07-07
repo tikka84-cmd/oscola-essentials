@@ -2,7 +2,7 @@
 // then a short results screen. Progress is checkpointed after every answer.
 
 import { el, renderRich } from './format.js';
-import { renderQuestion, maxPoints } from './questions.js';
+import { renderQuestion, maxPoints, footnotePanel } from './questions.js';
 import { saveCheckpoint, takeCheckpoint, clearCheckpoint, recordLevelResult } from './state.js';
 
 export function runLevel({ level, progress, mount, onExit }) {
@@ -33,6 +33,7 @@ export function runLevel({ level, progress, mount, onExit }) {
     if (card.title) intro.append(el('h2', 'intro-title', renderRich(card.title)));
     intro.append(el('p', 'intro-body', renderRich(card.body)));
     if (card.example) intro.append(el('p', 'q-citation', renderRich(card.example)));
+    if (card.footnotes?.length) intro.append(footnotePanel(card.footnotes));
     // Optional visual ladder, e.g. the hierarchy of law report authority.
     if (card.list?.length) {
       const ladder = el('div', 'ladder');
