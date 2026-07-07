@@ -1,0 +1,144 @@
+{
+  "id": "books",
+  "title": "Books",
+  "levels": [
+    {
+      "id": "books-citing",
+      "title": "Citing books",
+      "intro": [
+        {
+          "title": "The recipe",
+          "body": "Author's name the natural way round, the title in italics followed by a comma, then round brackets holding the edition (only if it isn't the first), the publisher and the year. Full stop to close.",
+          "example": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011)."
+        },
+        {
+          "title": "Book or not? The ISBN test",
+          "body": "Anything with an ISBN — the 13-digit number by the publication details — is cited as a book, whether you read it in print or online. No URL, no 'ebook version', just the book recipe."
+        },
+        {
+          "title": "Pinpointing a page",
+          "body": "Put the page number at the end of the citation, after the brackets. No 'p' or 'pp' — just the number.",
+          "example": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58."
+        }
+      ],
+      "outro": "Multiple authors, edited collections, organisations as authors, books with no author at all — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) covers each. The shape stays the same: author, *title*, (details).",
+      "questions": [
+        {
+          "id": "bk-q1",
+          "type": "choice",
+          "prompt": "Which is the correct footnote for this book?",
+          "options": [
+            { "text": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011)." },
+            {
+              "text": "Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
+              "explain": "Surname-first with initials is the bibliography form. In footnotes, the first name comes first."
+            },
+            {
+              "text": "Timothy Endicott, Administrative Law, 2nd edn, OUP 2011.",
+              "explain": "Two things missing: the title takes italics, and the edition, publisher and year sit together in round brackets."
+            }
+          ],
+          "correct": 0,
+          "explain": "Author (first name first), title in italics with a comma, then edition, publisher and year in round brackets.",
+          "ruleRef": { "label": "Books — creating the footnote" }
+        },
+        {
+          "id": "bk-q2",
+          "type": "choice",
+          "prompt": "In a footnote, which way round does the author's name go?",
+          "options": [
+            { "text": "First name before surname: Timothy Endicott" },
+            {
+              "text": "Surname before initials: Endicott T",
+              "explain": "That is the bibliography form. In footnotes, the first name comes before the surname."
+            },
+            {
+              "text": "Whichever you prefer, as long as you are consistent",
+              "explain": "This one is fixed: first name before surname in footnotes, surname and initials in the bibliography."
+            }
+          ],
+          "correct": 0,
+          "explain": "In footnotes the author's first name comes before their surname. (In the bibliography it flips: surname first, then initials.)",
+          "ruleRef": { "label": "Books — general guidance" }
+        },
+        {
+          "id": "bk-q3",
+          "type": "gapfill",
+          "prompt": "Complete the footnote for the second edition, published by OUP in 2011.",
+          "template": "Timothy Endicott, *Administrative Law* ___.",
+          "options": [
+            { "text": "(2nd edn, OUP 2011)" },
+            {
+              "text": "(OUP 2011, 2nd edn)",
+              "explain": "The edition leads inside the brackets: (2nd edn, OUP 2011)."
+            },
+            {
+              "text": "2nd edn, OUP 2011",
+              "explain": "The edition, publisher and year sit together in round brackets."
+            }
+          ],
+          "correct": 0,
+          "explain": "Edition first (only when it is not the first edition), then publisher and year, all in round brackets.",
+          "ruleRef": { "label": "Books — creating the footnote" }
+        },
+        {
+          "id": "bk-q4",
+          "type": "choice",
+          "teach": {
+            "body": "All publications with an ISBN should be cited as a book, whether read online or in print."
+          },
+          "prompt": "You read Endicott's book as an ebook on a library database. How do you cite it?",
+          "options": [
+            { "text": "Exactly as the print book — same recipe, no URL" },
+            {
+              "text": "As a website, with the database URL and access date",
+              "explain": "It has an ISBN, so it is a book — cite it as one, wherever you read it."
+            },
+            {
+              "text": "As a book, but adding '(ebook)' at the end",
+              "explain": "No label needed: anything with an ISBN is simply cited as a book."
+            }
+          ],
+          "correct": 0,
+          "explain": "Anything with an ISBN is cited as a book, whether read online or in print — no URL needed.",
+          "ruleRef": { "label": "Books — general guidance" }
+        },
+        {
+          "id": "bk-q5",
+          "type": "gapfill",
+          "prompt": "Send your reader to page 58.",
+          "template": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) ___",
+          "options": [
+            { "text": "58." },
+            {
+              "text": "p 58.",
+              "explain": "Never 'p' or 'pp' before page numbers — just the number."
+            },
+            {
+              "text": "[58].",
+              "explain": "Square brackets pinpoint paragraphs in judgments. Book pages are just the number: 58."
+            }
+          ],
+          "correct": 0,
+          "explain": "Insert the page number at the end of the citation — no 'p' before it.",
+          "ruleRef": { "label": "Books — creating the footnote" }
+        },
+        {
+          "id": "bk-q6",
+          "type": "build",
+          "prompt": "Build the footnote.",
+          "brief": [
+            { "label": "Author", "value": "Timothy Endicott" },
+            { "label": "Title", "value": "Administrative Law" },
+            { "label": "Edition", "value": "2nd" },
+            { "label": "Publisher and year", "value": "OUP, 2011" }
+          ],
+          "fragments": ["Timothy Endicott,", "*Administrative Law*", "(2nd edn, OUP 2011)."],
+          "distractors": ["Endicott T,"],
+          "explain": "Author first name first, title in italics, then the bracketed details: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).",
+          "ruleRef": { "label": "Books — creating the footnote" }
+        }
+      ]
+    }
+  ]
+}

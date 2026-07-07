@@ -33,13 +33,15 @@
           "id": "books",
           "title": "Books",
           "blurb": "Authors, editions and publishers.",
-          "status": "soon"
+          "status": "ready",
+          "dataFile": "data/books.json"
         },
         {
           "id": "journals",
           "title": "Journal articles",
           "blurb": "Titles in quotes, volumes and those brackets.",
-          "status": "soon"
+          "status": "ready",
+          "dataFile": "data/journals.json"
         }
       ],
       "more": {
