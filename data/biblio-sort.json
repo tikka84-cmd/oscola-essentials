@@ -1,0 +1,140 @@
+{
+  "id": "biblio-sort",
+  "title": "Sort & order",
+  "levels": [
+    {
+      "id": "biblio-sort-1",
+      "title": "Three tables, in order",
+      "intro": [
+        {
+          "title": "The shape of a bibliography",
+          "body": "Three sections, always in this order: Table of Cases, Table of Legislation, then Secondary Sources. Within each section, everything runs alphabetically — but each section has its own idea of the alphabet."
+        },
+        {
+          "title": "The alphabet, lawyer-style",
+          "body": "Cases file by the first major word of the case name — so Re Farquar's Estate sits under F, as 'Farquar's Estate, Re'. Legislation files by the first significant word of the title, statutes first and then any statutory instruments. Secondary sources file by author surname."
+        }
+      ],
+      "outro": "Hansard debates go in date order, repeat authors get a double dash, and EU cases can take a list of their own — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section covers the special cases.",
+      "questions": [
+        {
+          "id": "bs1-q1",
+          "type": "sort",
+          "prompt": "A fresh pile of sources. File each into the right section.",
+          "buckets": ["Table of Cases", "Table of Legislation", "Secondary Sources"],
+          "items": [
+            {
+              "text": "Lucasfilm Ltd v Ainsworth [2012] 1 AC 208",
+              "bucket": "Table of Cases",
+              "explain": "A case — and note the plain text: no italics in the Table of Cases."
+            },
+            {
+              "text": "Consumer Protection Act 1987",
+              "bucket": "Table of Legislation",
+              "explain": "A statute — into the Table of Legislation."
+            },
+            {
+              "text": "Chapman v UK (2001) 33 EHRR 18",
+              "bucket": "Table of Cases",
+              "explain": "A case — those round brackets mean the volume number alone finds the report."
+            },
+            {
+              "text": "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166",
+              "bucket": "Table of Legislation",
+              "explain": "An Order is a statutory instrument — legislation, listed after the statutes."
+            },
+            {
+              "text": "Giannoulopoulos D, *Improperly Obtained Evidence in Anglo-American and Continental Law* (Hart Publishing 2019)",
+              "bucket": "Secondary Sources",
+              "explain": "A book — Secondary Sources."
+            },
+            {
+              "text": "Law Commission, *Reforming Bribery* (Law Com No 313, 2008)",
+              "bucket": "Secondary Sources",
+              "explain": "Official publications like Law Commission reports are listed in Secondary Sources."
+            }
+          ],
+          "explain": "Cases, then legislation (statutes and SIs), then everything else — including official publications — as Secondary Sources.",
+          "ruleRef": { "label": "Creating a bibliography" }
+        },
+        {
+          "id": "bs1-q2",
+          "type": "build",
+          "prompt": "Put these Table of Cases entries in the right order.",
+          "fragments": [
+            "Chapman v UK (2001) 33 EHRR 18.",
+            "Corr v IBC Vehicles [2008] UKHL 13.",
+            "Lucasfilm Ltd v Ainsworth [2012] 1 AC 208."
+          ],
+          "explain": "Alphabetical by the first major word of the case name: Chapman, Corr, Lucasfilm — never by date.",
+          "ruleRef": { "label": "Table of cases" }
+        },
+        {
+          "id": "bs1-q3",
+          "type": "choice",
+          "prompt": "Where does the case Re G (A Child) file in the Table of Cases?",
+          "options": [
+            { "text": "Under G, as 'G (A Child), Re'" },
+            {
+              "text": "Under R, for 'Re'",
+              "explain": "'Re' is not a major word — the case files by the first major word, here the initial G."
+            },
+            {
+              "text": "Under A, for 'A Child'",
+              "explain": "Cases identifying parties by initial are listed under the initial: 'G (A Child), Re'."
+            }
+          ],
+          "correct": 0,
+          "explain": "Cases identifying parties by initial are listed under the initial: Re G (A Child) becomes 'G (A Child), Re'.",
+          "ruleRef": { "label": "Table of cases" }
+        },
+        {
+          "id": "bs1-q4",
+          "type": "build",
+          "teach": {
+            "body": "List every statute in alphabetical order of the first significant word of the title — not by date — followed by any statutory instruments."
+          },
+          "prompt": "Order this Table of Legislation.",
+          "fragments": [
+            "Consumer Protection Act 1987.",
+            "Human Rights Act 1998.",
+            "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166."
+          ],
+          "explain": "Statutes alphabetically first — Consumer Protection, then Human Rights — with statutory instruments following.",
+          "ruleRef": { "label": "Table of legislation" }
+        },
+        {
+          "id": "bs1-q5",
+          "type": "build",
+          "prompt": "Now order these Secondary Sources.",
+          "fragments": [
+            "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
+            "Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
+            "Young AL, 'In Defence of Due Deference' (2009) 72 MLR 554."
+          ],
+          "explain": "Alphabetical by author surname: Craig, Endicott, Young.",
+          "ruleRef": { "label": "Secondary sources" }
+        },
+        {
+          "id": "bs1-q6",
+          "type": "choice",
+          "prompt": "A report has no author at all. Where does it go in Secondary Sources?",
+          "options": [
+            { "text": "In alphabetical order by the first major word of its title" },
+            {
+              "text": "At the very end of the section",
+              "explain": "No-author works join the alphabet like everything else — filed by the first major word of the title."
+            },
+            {
+              "text": "Under 'Anonymous'",
+              "explain": "OSCOLA never invents an author — the title itself files the work, by its first major word."
+            }
+          ],
+          "correct": 0,
+          "explain": "If there is no author, list the work in alphabetical order of the first major word of the title.",
+          "ruleRef": { "label": "Secondary sources" }
+        }
+      ]
+    }
+  ]
+}

@@ -8,9 +8,19 @@
       "intro": [
         {
           "title": "Footnote in, bibliography entry out",
-          "body": "Most bibliography entries look almost exactly like the footnote. The skill is spotting the small changes — they are quick to learn and students lose easy marks by missing them."
+          "body": "Most bibliography entries look almost exactly like the footnote. The skill is spotting the small changes — they are quick to learn, and students lose easy marks by missing them."
+        },
+        {
+          "title": "The three changes",
+          "body": "That is genuinely most of it:",
+          "list": [
+            "Authors flip — Timothy Endicott becomes Endicott T",
+            "Cases lose their italics — *Corr v IBC Vehicles* becomes Corr v IBC Vehicles",
+            "Pinpoints drop — no page numbers, paragraphs or sections in the bibliography"
+          ]
         }
       ],
+      "outro": "Multiple works by one author, works with no author, EU cases — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section has the ordering rules when you need them.",
       "questions": [
         {
           "id": "bc1-q1",
@@ -39,9 +49,6 @@
         {
           "id": "bc1-q2",
           "type": "choice",
-          "teach": {
-            "body": "Party names are in italics in the text of your work and in footnotes — but not in the bibliography."
-          },
           "prompt": "Which is the correct Table of Cases entry?",
           "options": [
             { "text": "Corr v IBC Vehicles [2008] UKHL 13" },
@@ -57,9 +64,6 @@
         {
           "id": "bc1-q3",
           "type": "choice",
-          "teach": {
-            "body": "In the Table of Legislation, list each statute once, without any section or sub-section information."
-          },
           "prompt": "Your footnote reads 'Human Rights Act 1998, s 7.' How does it appear in the Table of Legislation?",
           "options": [
             { "text": "Human Rights Act 1998" },
@@ -73,8 +77,55 @@
             }
           ],
           "correct": 0,
-          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute, listed alphabetically by first significant word.",
+          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute.",
           "ruleRef": { "label": "Table of legislation" }
+        },
+        {
+          "id": "bc1-q4",
+          "type": "choice",
+          "prompt": "Your footnote pinpointed a page: 'Paul Craig, …' [2005] PL 440, 442. What does the bibliography entry end with?",
+          "options": [
+            { "text": "440. — the first page only" },
+            {
+              "text": "440, 442. — keep the pinpoint",
+              "explain": "Pinpoints are for footnotes. The bibliography lists the article itself, ending at its first page: 440."
+            },
+            {
+              "text": "442. — the page you actually used",
+              "explain": "The bibliography points at the whole article, so it ends with the first page: 440."
+            }
+          ],
+          "correct": 0,
+          "explain": "Bibliography entries drop pinpoints — the entry ends at the first page of the article.",
+          "ruleRef": { "label": "Creating a bibliography" }
+        },
+        {
+          "id": "bc1-q5",
+          "type": "build",
+          "prompt": "Convert this footnote into its bibliography entry: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).",
+          "fragments": ["Endicott T,", "*Administrative Law*", "(2nd edn, OUP 2011)."],
+          "distractors": ["Timothy Endicott,"],
+          "explain": "Only the author changes: surname first with initials — Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
+          "ruleRef": { "label": "Books — general guidance" }
+        },
+        {
+          "id": "bc1-q6",
+          "type": "choice",
+          "prompt": "Which of these looks exactly the same in the footnote and the bibliography?",
+          "options": [
+            { "text": "Human Rights Act 1998." },
+            {
+              "text": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).",
+              "explain": "Close — but the author flips: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
+            },
+            {
+              "text": "*Corr v IBC Vehicles* [2008] UKHL 13.",
+              "explain": "The citation survives, but the case name loses its italics in the bibliography."
+            }
+          ],
+          "correct": 0,
+          "explain": "Statutes pass through unchanged — no author to flip, no italics to lose. Books flip their authors; cases lose their italics.",
+          "ruleRef": { "label": "Creating a bibliography" }
         }
       ]
     }

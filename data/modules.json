@@ -84,14 +84,15 @@
           "id": "biblio-convert",
           "title": "Convert",
           "blurb": "Footnote in, bibliography entry out.",
-          "status": "soon",
+          "status": "ready",
           "dataFile": "data/biblio-convert.json"
         },
         {
           "id": "biblio-sort",
           "title": "Sort & order",
           "blurb": "The three tables, in the right order.",
-          "status": "soon"
+          "status": "ready",
+          "dataFile": "data/biblio-sort.json"
         }
       ]
     }
