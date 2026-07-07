@@ -118,6 +118,32 @@ export function renderHome({
   }
   view.append(strandsWrap);
 
+  // ----- beyond the basics: where the rest of OSCOLA lives -----
+  const beyond = el('div', 'card signpost');
+  beyond.append(
+    el('p', 'card-kicker', 'Beyond the basics'),
+    el(
+      'p',
+      'card-blurb',
+      'This covers the sources you’ll reach for most as you find your feet. For everything else — EU and international sources, official publications, media — the full OSCOLA guide and the Quick Guide have the recipes.'
+    )
+  );
+  const links = el('div', 'signpost-links');
+  if (registry.fullGuideUrl) {
+    const full = el('a', 'guide-link', 'The full OSCOLA guide ↗');
+    full.href = registry.fullGuideUrl;
+    full.target = '_blank';
+    full.rel = 'noopener';
+    links.append(full);
+  }
+  const quick = el('a', 'guide-link', 'The OSCOLA Quick Guide ↗');
+  quick.href = registry.guideUrl;
+  quick.target = '_blank';
+  quick.rel = 'noopener';
+  links.append(quick);
+  beyond.append(links);
+  view.append(beyond);
+
   // ----- capstone: the final quiz and certificate -----
   if (registry.capstone) {
     const allLevels = [...moduleData.values()].flatMap((m) => m.levels);

@@ -2,11 +2,12 @@
   "appTitle": "Cite Right",
   "tagline": "OSCOLA referencing, learned in short bursts.",
   "guideUrl": "https://libguides.liverpool.ac.uk/referencing/oscola_quickguide",
+  "fullGuideUrl": "https://libguides.liverpool.ac.uk/referencing/oscola",
   "capstone": {
     "title": "The final quiz",
     "blurb": "Ten questions from across the whole course. Pass with 8 to earn your certificate.",
     "dataFile": "data/final-quiz.json",
-    "certificateSubtitle": "OSCOLA legal referencing · University of Liverpool Quick Guide (5th edition)"
+    "certificateSubtitle": "OSCOLA legal referencing (5th edition)"
   },
   "start": {
     "id": "foundations",
@@ -49,37 +50,7 @@
           "status": "ready",
           "dataFile": "data/journals.json"
         }
-      ],
-      "more": {
-        "title": "More sources",
-        "blurb": "For when you need them — no pressure otherwise.",
-        "modules": [
-          {
-            "id": "official-publications",
-            "title": "Official publications",
-            "blurb": "Hansard, Command Papers and Law Commission reports.",
-            "status": "soon"
-          },
-          {
-            "id": "websites-media",
-            "title": "Websites & media",
-            "blurb": "Blogs, broadcasts and podcasts.",
-            "status": "soon"
-          },
-          {
-            "id": "eu-sources",
-            "title": "EU sources",
-            "blurb": "EU legislation, cases and official documents.",
-            "status": "soon"
-          },
-          {
-            "id": "international",
-            "title": "ECtHR & international",
-            "blurb": "Strasbourg cases, treaties and UN documents.",
-            "status": "soon"
-          }
-        ]
-      }
+      ]
     },
     {
       "id": "bibliography",

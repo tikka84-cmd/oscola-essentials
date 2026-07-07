@@ -18,6 +18,10 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
   const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
   const checkpoint = quiz ? null : takeCheckpoint(progress, level.id, total);
 
+  // Whether the recap tab is expanded — remembered across questions so it
+  // stays as the student left it.
+  let recapOpen = false;
+
   if (checkpoint && checkpoint.index > 0 && checkpoint.index < level.questions.length) {
     showQuestion(checkpoint.index, checkpoint.earned);
   } else {
@@ -75,36 +79,31 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
     mount.replaceChildren(view);
   }
 
-  // ----- recap overlay: re-read this level's cards at any point -----
+  // ----- recap tab: the level's cards, minimised at the top of the
+  // questions so they can be reopened at any point -----
 
-  function showRecap() {
-    const overlay = el('div', 'overlay');
-    const panel = el('div', 'overlay-panel');
+  function recapBar() {
+    const wrap = el('div', `recap ${recapOpen ? 'recap-open' : ''}`);
 
-    const close = el('button', 'overlay-close', '✕');
-    close.type = 'button';
-    close.setAttribute('aria-label', 'Close the recap');
-    panel.append(close, el('h2', 'overlay-heading', 'Recap'));
-
-    for (const card of level.intro ?? []) {
-      panel.append(introCard(card));
-    }
-
-    overlay.append(panel);
-    document.body.append(overlay);
-
-    function dismiss() {
-      overlay.remove();
-      document.removeEventListener('keydown', onKey);
-    }
-    function onKey(e) {
-      if (e.key === 'Escape') dismiss();
-    }
-    close.addEventListener('click', dismiss);
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) dismiss();
+    const bar = el('button', 'recap-bar');
+    bar.type = 'button';
+    bar.setAttribute('aria-expanded', String(recapOpen));
+    bar.append(
+      el('span', 'recap-label', '📖 Recap the rules for this level'),
+      el('span', 'recap-toggle', recapOpen ? 'Minimise ▲' : 'Show ▾')
+    );
+    bar.addEventListener('click', () => {
+      recapOpen = !recapOpen;
+      wrap.replaceWith(recapBar());
     });
-    document.addEventListener('keydown', onKey);
+    wrap.append(bar);
+
+    if (recapOpen) {
+      const body = el('div', 'recap-body');
+      for (const card of level.intro ?? []) body.append(introCard(card));
+      wrap.append(body);
+    }
+    return wrap;
   }
 
   // ----- questions -----
@@ -117,6 +116,9 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
     view.append(header('questions', index));
 
     const fill = view.querySelector('.progress-fill');
+
+    // The level's cards, tucked into a tab the student can reopen any time.
+    if (level.intro?.length) view.append(recapBar());
 
     const qMount = el('div', 'question');
     qMount.dataset.qid = question.id;
@@ -279,16 +281,6 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
     });
 
     head.append(back, restart);
-
-    // During questions, the level's cards stay one tap away — students
-    // should never have to answer from memory of a card they skimmed.
-    if (phase === 'questions' && level.intro?.length) {
-      const recap = el('button', 'btn-quiet', '📖 Recap');
-      recap.type = 'button';
-      recap.title = 'Re-read this level’s cards — no penalty';
-      recap.addEventListener('click', showRecap);
-      head.append(recap);
-    }
 
     const label = el('span', 'level-title', renderRich(level.title));
 
