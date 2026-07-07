@@ -11,6 +11,7 @@ export function escapeHTML(text) {
     .replaceAll("'", '&#39;');
 }
 
+// **key term** -> <strong>key term</strong> (bold before italics, so ** wins)
 // *Administrative Law* -> <i>Administrative Law</i>
 // [Cardiff Index](https://...) -> a link opening in a new tab (http/https only)
 // \n -> line break (for showing footnote/bibliography pairs on two lines)
@@ -20,6 +21,7 @@ export function renderRich(text) {
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
       '<a href="$2" target="_blank" rel="noopener">$1</a>'
     )
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<i>$1</i>')
     .replace(/\n/g, '<br>');
 }

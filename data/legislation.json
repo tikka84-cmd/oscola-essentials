@@ -8,22 +8,31 @@
       "intro": [
         {
           "title": "The easiest citation in OSCOLA",
-          "body": "Statutes (Acts of Parliament) get the simplest citation in the whole system: the short title and the year. No author, no italics, no brackets - and a full stop to close.",
-          "example": "Human Rights Act 1998."
+          "body": "Statutes (Acts of Parliament) get the simplest citation in the whole system:",
+          "bullets": [
+            "**Short title + year** - nothing else",
+            "**No italics**, no author, no brackets",
+            "Close with a **full stop**"
+          ],
+          "footnotes": ["Human Rights Act 1998."]
         },
         {
           "title": "Pointing at a section",
-          "body": "To pinpoint a section, add a comma after the year, then s and the number. That one small recipe covers most of what you will ever cite from an Act.",
-          "example": "Human Rights Act 1998, s 7."
+          "body": "To pinpoint a section: a **comma after the year**, then **s** and the number. That one small recipe covers most of what you will ever cite from an Act.",
+          "footnotes": ["Human Rights Act 1998, s 7."]
         },
         {
           "title": "Two tricks worth knowing",
-          "body": "First: if your sentence already gives the statute's name, the relevant section and the year, you don't need a footnote at all. Second: citing the same Act repeatedly? Flag an abbreviation after the first full citation - Human Rights Act 1998 (HRA 1998) - and from then on, HRA 1998 is all you need."
+          "body": "Two habits that save words and marks:",
+          "bullets": [
+            "**No footnote needed** if your sentence already gives the statute's name, the relevant section and the year",
+            "Citing the same Act repeatedly? Flag an abbreviation once - Human Rights Act 1998 **(HRA 1998)** - then HRA 1998 is all you need"
+          ]
         },
         {
           "title": "One more shape to recognise",
-          "body": "Statutes have a junior sibling: statutory instruments (SIs) - secondary legislation, met as Orders, Regulations or Rules. Their citation is the title and year, then a comma and the SI number. You mostly just need to recognise the shape.",
-          "example": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617."
+          "body": "Statutes have a junior sibling: **statutory instruments (SIs)** - secondary legislation, met as Orders, Regulations or Rules. Their citation is the title and year, then a comma and the **SI number**. You mostly just need to recognise the shape.",
+          "footnotes": ["The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617."]
         }
       ],
       "outro": "Statutes divide further - subsections, schedules, parts - and SIs have pinpoints of their own (reg, r, art). When you need one, the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has each recipe ready, and you now know how to read them.",

@@ -8,17 +8,29 @@
       "intro": [
         {
           "title": "Two jobs, one line",
-          "body": "A case citation does two things: it names the case, then tells your reader exactly where to find it. Learn to read one and you are halfway to writing one.",
-          "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
+          "body": "A case citation does two things: it **names the case**, then tells your reader **exactly where to find it**. Learn to read one and you are halfway to writing one. Here is one at the foot of an essay page:",
+          "footnotes": ["*Corr v IBC Vehicles* [2008] UKHL 13."]
         },
         {
           "title": "The anatomy",
-          "body": "Take it apart, left to right: *Corr v IBC Vehicles* - the parties, in italics. [2008] - the year. UKHL - the abbreviation for the court that heard the case. 13 - the judgment number. Close with a full stop.",
-          "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
+          "body": "Take it apart, left to right:",
+          "bullets": [
+            "*Corr v IBC Vehicles* - the **parties**, in italics",
+            "[2008] - the **year**",
+            "UKHL - the **court** that heard the case",
+            "13 - the **judgment number**",
+            "Close with a **full stop**"
+          ],
+          "footnotes": ["*Corr v IBC Vehicles* [2008] UKHL 13."]
         },
         {
           "title": "Two kinds of address",
-          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation - the court's own reference for the judgment. Many cases have both; the next level covers writing each. And if you ever meet an abbreviation you don't recognise - the law uses hundreds - the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes them."
+          "body": "A case can have two addresses. Many cases have both; the next level covers writing each.",
+          "bullets": [
+            "A **law report citation** - where the case was printed",
+            "A **neutral citation** - the court's own reference for the judgment",
+            "Meet an abbreviation you don't recognise? The [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes it"
+          ]
         }
       ],
       "questions": [
@@ -144,8 +156,8 @@
       "intro": [
         {
           "title": "Where cases get printed",
-          "body": "For most of legal history, the printed law report was a case's only address. Reports have a pecking order - given a choice, cite the most authoritative one you can. The citation itself: the year, the volume number, the series abbreviation, and the first page of the report.",
-          "example": "*Corr v IBC Vehicles* [2008] 1 AC 884.",
+          "body": "For most of legal history, the printed law report was a case's only address - and the reports themselves have a **pecking order**. Given a choice, cite the **most authoritative** one you can. The citation runs: **year, volume, series abbreviation, first page**.",
+          "footnotes": ["*Corr v IBC Vehicles* [2008] 1 AC 884."],
           "list": [
             "The Law Reports - Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam), Queens Bench (QB)",
             "General series - the Weekly Law Reports and the All England Law Reports",
@@ -156,13 +168,17 @@
         },
         {
           "title": "Then came 2001",
-          "body": "Courts now publish judgments online, on sites like BAILII, as soon as they are handed down - often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the neutral citation. 'Neutral' because it belongs to no report series - the abbreviation names the court, and the final number is the judgment number.",
-          "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
+          "body": "Courts now publish judgments online, on sites like BAILII, as soon as they are handed down - often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the **neutral citation**.",
+          "bullets": [
+            "**'Neutral'** because it belongs to no report series",
+            "The abbreviation names the **court**; the final number is the **judgment number**"
+          ],
+          "footnotes": ["*Corr v IBC Vehicles* [2008] UKHL 13."]
         },
         {
           "title": "When a case has both",
-          "body": "Many cases end up with both addresses. Give the neutral citation first, then a comma, then the report.",
-          "example": "*Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884."
+          "body": "Many cases end up with both addresses. Give the **neutral citation first**, then a comma, then the report.",
+          "footnotes": ["*Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884."]
         }
       ],
       "outro": "Unreported cases, ranges of paragraphs, competing reports - the corners exist, and the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has a recipe for each. The skill you have built here is reading them.",
@@ -171,7 +187,7 @@
           "id": "cw-q1",
           "type": "choice",
           "teach": {
-            "body": "Some report series publish several volumes a year, restarting at volume 1 each January - so '1 AC' alone is meaningless, and the year becomes essential. Essential years wear square brackets. Round brackets mean the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise: follow whichever style your source shows."
+            "body": "Some report series publish several volumes a year, restarting at volume 1 each January - so '1 AC' alone is meaningless, and the year becomes **essential**. Essential years wear **square brackets**. **Round brackets** mean the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise: **follow whichever style your source shows**."
           },
           "prompt": "In *Corr v IBC Vehicles* [2008] 1 AC 884, why is the year in square brackets?",
           "options": [
@@ -207,7 +223,7 @@
           "id": "cw-q3",
           "type": "choice",
           "teach": {
-            "body": "A pinpoint sends your reader to the exact spot you used - and there are two styles, one rule each. Printed reports have pages: a comma after the first page, then your page - no 'p'. Judgments cited neutrally have no pages at all: they use numbered paragraphs, in square brackets, like [43]."
+            "body": "A pinpoint sends your reader to the exact spot you used - and there are two styles, one rule each. Printed reports have **pages**: a **comma** after the first page, then your page - **no 'p'**. Judgments cited neutrally have no pages at all: they use **numbered paragraphs in square brackets**, like [43]."
           },
           "prompt": "Send your reader to page 886 of the report.",
           "options": [
@@ -282,7 +298,7 @@
           "id": "cw-q7",
           "type": "choice",
           "teach": {
-            "body": "If the case name is already included in your text, you only need the citation in the footnote - not the name again."
+            "body": "If the case name is already included in your text, you **only need the citation** in the footnote - not the name again."
           },
           "prompt": "Your sentence reads: 'In *Corr v IBC Vehicles* the House of Lords considered the point.' What goes in the footnote?",
           "options": [

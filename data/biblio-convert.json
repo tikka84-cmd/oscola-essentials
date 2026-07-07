@@ -8,7 +8,7 @@
       "intro": [
         {
           "title": "Your essay's footnotes",
-          "body": "Here is the foot of an essay page - superscript numbers and all. Across this strand you will turn these footnotes into a finished bibliography: first converting each entry, then (next level) putting the whole thing in order.",
+          "body": "Here is the foot of an essay page - superscript numbers and all. Across this strand you will turn these footnotes into a finished **bibliography**: first **converting** each entry, then (next level) putting the whole thing **in order**.",
           "footnotes": [
             "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58.",
             "*Corr v IBC Vehicles* [2008] UKHL 13 [43].",
@@ -19,11 +19,11 @@
         {
           "title": "The changes",
           "body": "Converting a footnote is mostly small, mechanical changes:",
-          "list": [
-            "Numbers vanish - the superscripts are footnote furniture, not part of the reference",
-            "Authors flip - Timothy Endicott becomes Endicott T",
-            "Cases lose their italics - *Corr v IBC Vehicles* becomes Corr v IBC Vehicles",
-            "Pinpoints drop - no page numbers, paragraphs or sections in the bibliography"
+          "bullets": [
+            "**Numbers vanish** - the superscripts are footnote furniture, not part of the reference",
+            "**Authors flip** - Timothy Endicott becomes Endicott T",
+            "**Cases lose their italics** - *Corr v IBC Vehicles* becomes Corr v IBC Vehicles",
+            "**Pinpoints drop** - no page numbers, paragraphs or sections in the bibliography"
           ]
         }
       ],
@@ -52,7 +52,7 @@
           "id": "bc1-q1",
           "type": "gapfill",
           "teach": {
-            "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the surname comes first, followed by the author's initial(s) - not their first name.",
+            "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the **surname comes first**, followed by the author's **initial(s)** - not their first name.",
             "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).\nBibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
           },
           "footnotes": [

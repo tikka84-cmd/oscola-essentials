@@ -8,15 +8,27 @@
       "intro": [
         {
           "title": "Welcome to OSCOLA",
-          "body": "OSCOLA (the Oxford Standard for Citation of Legal Authorities) is a referencing style used in law schools across the UK. The big thing to know: it is a footnote style. Every citation goes in a footnote at the bottom of the page, never in brackets in the text."
+          "body": "OSCOLA (the Oxford Standard for Citation of Legal Authorities) is a referencing style used in law schools across the UK. The big thing to know:",
+          "bullets": [
+            "It is a **footnote style** - every citation lives in a footnote at the bottom of the page",
+            "**Never in brackets in the text** - that is other referencing styles, not OSCOLA"
+          ]
         },
         {
           "title": "Why bother?",
-          "body": "Whenever you claim 'the law is x', you cite an authority for it. That citation is part of your evidence: it lets your reader check your claim is accurate, and judge how strong the authority behind it is."
+          "body": "Whenever you claim 'the law is x', you cite an authority for it. That citation is part of your **evidence**:",
+          "bullets": [
+            "It lets your reader **check your claim** is accurate",
+            "It shows **how strong** the authority behind it is"
+          ]
         },
         {
           "title": "Footnotes have manners",
-          "body": "The footnote marker goes at the end of the sentence (unless it relates to a specific word or phrase), and every footnote closes with a full stop. Small habits, easy marks."
+          "body": "Two small habits, easy marks:",
+          "bullets": [
+            "The marker goes at the **end of the sentence** (unless it relates to one specific word or phrase)",
+            "Every footnote **closes with a full stop**"
+          ]
         }
       ],
       "questions": [
@@ -138,11 +150,16 @@
       "intro": [
         {
           "title": "The two halves of referencing",
-          "body": "Footnotes happen as you write, on every page. Then, at the end of your work, the bibliography gathers every source you referred to into one organised list. Best news first: the bibliography is not included in your word count."
+          "body": "**Footnotes** happen as you write, on every page. Then, at the end of your work, the **bibliography** gathers every source you referred to into one organised list. Best news first: the bibliography is **not included in your word count**."
         },
         {
           "title": "Three sections, always in order",
-          "body": "A bibliography usually has three sections: a Table of Cases, then a Table of Legislation, then Secondary Sources (books, journal articles and other commentary - including official publications). Within each section, sources are listed in alphabetical order."
+          "body": "A bibliography usually has three sections, in this order - and within each one, sources run in **alphabetical order**:",
+          "bullets": [
+            "**Table of Cases**",
+            "**Table of Legislation**",
+            "**Secondary Sources** - books, journal articles and other commentary (including official publications)"
+          ]
         },
         {
           "title": "Nearly the same, not quite",

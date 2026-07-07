@@ -8,17 +8,23 @@
       "intro": [
         {
           "title": "The recipe",
-          "body": "Author's name the natural way round, the title in italics followed by a comma, then round brackets holding the edition (only if it isn't the first), the publisher and the year. Full stop to close.",
-          "example": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011)."
+          "body": "One author, one italic title, one set of brackets:",
+          "bullets": [
+            "Author's name the **natural way round** - first name first",
+            "*Title in italics*, then a comma",
+            "Round brackets: **edition** (only if it isn't the first), **publisher and year**",
+            "Full stop to close"
+          ],
+          "footnotes": ["Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011)."]
         },
         {
           "title": "Book or not? The ISBN test",
-          "body": "Anything with an ISBN - the 13-digit number by the publication details - is cited as a book, whether you read it in print or online. No URL, no 'ebook version', just the book recipe."
+          "body": "Anything with an **ISBN** - the 13-digit number by the publication details - is cited as a **book**, whether you read it in print or online. **No URL**, no 'ebook version', just the book recipe."
         },
         {
           "title": "Pinpointing a page",
-          "body": "Put the page number at the end of the citation, after the brackets. No 'p' or 'pp' - just the number.",
-          "example": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58."
+          "body": "Put the page number **at the end**, after the brackets. **No 'p' or 'pp'** - just the number.",
+          "footnotes": ["Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58."]
         }
       ],
       "outro": "Multiple authors, edited collections, organisations as authors, books with no author at all - the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) covers each. The shape stays the same: author, *title*, (details).",

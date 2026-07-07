@@ -8,17 +8,26 @@
       "intro": [
         {
           "title": "The recipe",
-          "body": "Author's name the natural way round and a comma, the article title in 'single quotation marks' - not italics - then the year, the volume number, the journal abbreviation, and the first page of the article.",
-          "example": "Alison L Young, 'In Defence of Due Deference' (2009) 72 MLR 554."
+          "body": "Left to right:",
+          "bullets": [
+            "Author's name the **natural way round**, then a comma",
+            "Article title in **'single quotation marks'** - not italics",
+            "**Year, volume number, journal abbreviation, first page**"
+          ],
+          "footnotes": ["Alison L Young, 'In Defence of Due Deference' (2009) 72 MLR 554."]
         },
         {
           "title": "Those brackets again",
-          "body": "The rule you met with cases comes back. The Modern Law Review numbers its volumes consecutively - volume 72 exists only once - so the year is a courtesy in round brackets. Public Law has no volume number at all, so the year is the only way to find the article: essential, square brackets.",
-          "example": "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440."
+          "body": "The rule you met with cases comes back:",
+          "bullets": [
+            "**(Round)** - the journal has a unique, consecutive volume number (volume 72 exists only once), so the year is just a courtesy",
+            "**[Square]** - no volume number at all, so the **year is the only way in**"
+          ],
+          "footnotes": ["Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440."]
         },
         {
           "title": "Found it on Westlaw?",
-          "body": "Articles on databases like Westlaw or Lexis are online versions of printed journals. Cite them exactly as print - no database URL, no access date. Cite the source, never the tool you used to find it."
+          "body": "Articles on databases like Westlaw or Lexis are **print articles online**. Cite them exactly as print - **no database URL, no access date**. Cite the **source**, never the tool you used to find it."
         }
       ],
       "outro": "Online-only journals, case notes, articles pinpointed by paragraph - the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has the recipes. And any journal abbreviation you don't recognise is in the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/).",

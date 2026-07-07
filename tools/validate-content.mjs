@@ -103,6 +103,7 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
       checkRich(lWhere, card.body);
       checkRich(lWhere, card.example);
       for (const item of card.list ?? []) checkRich(lWhere, item);
+      for (const item of card.bullets ?? []) checkRich(lWhere, item);
       checkRich(lWhere, card.listLabels?.top);
       checkRich(lWhere, card.listLabels?.bottom);
       checkFootnotes(lWhere, card.footnotes);
