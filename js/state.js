@@ -5,7 +5,7 @@
 const KEY = 'cite-right-progress-v1';
 
 function emptyProgress() {
-  return { levels: {}, inProgress: null };
+  return { levels: {}, inProgress: null, capstone: null };
 }
 
 export function loadProgress() {
@@ -16,6 +16,7 @@ export function loadProgress() {
     return {
       levels: parsed.levels ?? {},
       inProgress: parsed.inProgress ?? null,
+      capstone: parsed.capstone ?? null,
     };
   } catch {
     return emptyProgress();
@@ -53,6 +54,25 @@ export function takeCheckpoint(progress, levelId, total) {
 
 export function clearCheckpoint(progress) {
   progress.inProgress = null;
+  save(progress);
+}
+
+// Final quiz results. Only the score and pass state are kept —
+// never the student's name, which exists only while the certificate
+// is on screen.
+export function recordQuizResult(progress, earned, total, passMark) {
+  const passed = earned >= passMark;
+  const prev = progress.capstone;
+  progress.capstone = {
+    best: Math.max(prev?.best ?? 0, earned),
+    total,
+    passed: Boolean(prev?.passed) || passed,
+    date:
+      prev?.date ??
+      (passed
+        ? new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+        : null),
+  };
   save(progress);
 }
 

@@ -33,6 +33,7 @@ index.html              App shell
 css/styles.css          All styling
 js/                     Game logic (no citation content in here)
   main.js               Entry point and view switching
+  certificate.js        The completion certificate (name never stored)
   home.js               Home screen with staged reveal
   engine.js             Runs a level: intro cards, questions, results
   questions.js          Renders and marks each question type
@@ -40,8 +41,9 @@ js/                     Game logic (no citation content in here)
   data.js               Loads JSON content files
   format.js             Renders *italics* markup safely
 data/                   ALL citation content lives here (auditable)
-  modules.json          Registry of strands, modules and levels
-  foundations.json      The Foundations module content
+  modules.json          Registry of strands, modules, levels and the capstone
+  foundations.json      The Foundations module content (one file per module)
+  final-quiz.json       The final quiz: pass mark and a pool of question ids
 tools/
   validate-content.mjs  Content sanity checker (run with Node)
 ```
@@ -71,6 +73,16 @@ Question types the engine understands:
 | `gapfill` | Complete a citation by choosing the missing fragment (Fix it)       |
 | `build`   | Assemble a citation or sequence from shuffled fragments (Build it)  |
 | `sort`    | Place each source into the correct category, one at a time          |
+
+## The final quiz and certificate
+
+Completing every level unlocks a final quiz: a random selection (see
+`data/final-quiz.json`) drawn from the existing question pool, served without
+rule cards. Passing it lets the student render a completion certificate with
+their name and download it as a PNG. The name is drawn onto the image in the
+browser and never stored or transmitted; only the score and pass state are
+kept in localStorage. The certificate is not secure evidence of completion —
+treat it as a nudge, not an assessment.
 
 ## Validating content
 

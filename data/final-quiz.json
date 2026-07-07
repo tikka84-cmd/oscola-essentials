@@ -1,0 +1,32 @@
+{
+  "id": "final-quiz",
+  "title": "The final quiz",
+  "pass": 8,
+  "pick": 10,
+  "pool": [
+    "f1-q1",
+    "f1-q8",
+    "f2-q8",
+    "cr-q4",
+    "cw-q2",
+    "cw-q3",
+    "cw-q4",
+    "cw-q6",
+    "cw-q7",
+    "ls-q1",
+    "ls-q2",
+    "ls-q6",
+    "bk-q1",
+    "bk-q4",
+    "bk-q6",
+    "j-q1",
+    "j-q3",
+    "j-q6",
+    "j-q7",
+    "bc1-q0",
+    "bc1-q5",
+    "bc1-q6",
+    "bs1-q3",
+    "bs1-q4b"
+  ]
+}

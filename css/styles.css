@@ -199,6 +199,45 @@ body {
 .more-summary:hover { color: var(--amber); }
 .more[open] .more-summary { margin-bottom: 6px; }
 
+/* capstone: the final quiz and certificate */
+.capstone { margin-bottom: 8px; }
+.capstone-locked { opacity: 0.8; border-top: 4px solid var(--line); }
+.capstone-open { border-top: 4px solid var(--amber); }
+.capstone-passed { border-top: 4px solid var(--green); }
+.capstone-passed .card-kicker { color: var(--green); }
+.capstone-locked .card-kicker { color: var(--ink-soft); }
+.capstone .progress-track { margin-top: 12px; }
+.capstone .btn-row-left { justify-content: flex-start; margin-top: 12px; }
+
+/* certificate view */
+.cert-view { animation: rise 0.25s ease; }
+.cert-heading {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-size: 1.6rem;
+  margin: 12px 0 4px;
+}
+.cert-privacy { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 14px; }
+.cert-name-input {
+  font: inherit;
+  font-size: 1.05rem;
+  width: 100%;
+  max-width: 340px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.cert-name-input:focus { outline: none; border-color: var(--amber); }
+.cert-stage {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.cert-stage svg { display: block; }
+.cert-hint { color: var(--ink-soft); font-size: 0.85rem; margin: 8px 0 0; }
+
 .home-footer {
   margin-top: 40px;
   text-align: center;

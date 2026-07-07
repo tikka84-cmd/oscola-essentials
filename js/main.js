@@ -1,12 +1,13 @@
 // Entry point: loads content, keeps hold of progress, and switches between
 // the home screen, a module screen and a running level.
 
-import { loadRegistry, loadModule } from './data.js';
+import { loadRegistry, loadModule, loadJSON } from './data.js';
 import { loadProgress } from './state.js';
 import { maxPoints } from './questions.js';
 import { renderHome, renderModule } from './home.js';
 import { runLevel } from './engine.js';
-import { el } from './format.js';
+import { renderCertificate } from './certificate.js';
+import { el, shuffle } from './format.js';
 
 const mount = document.getElementById('app');
 
@@ -37,6 +38,39 @@ async function init() {
 
   const progress = loadProgress();
 
+  // The final quiz: a random selection from a pool of existing questions,
+  // served with their rule cards stripped (it is a test, not a lesson).
+  const quizSpec = registry.capstone ? await loadJSON(registry.capstone.dataFile) : null;
+  const questionById = new Map();
+  for (const data of moduleData.values()) {
+    for (const level of data.levels) {
+      for (const q of level.questions) questionById.set(q.id, q);
+    }
+  }
+
+  function startQuiz() {
+    window.scrollTo(0, 0);
+    const questions = shuffle(quizSpec.pool)
+      .slice(0, quizSpec.pick)
+      .map((id) => {
+        const q = { ...questionById.get(id) };
+        delete q.teach;
+        return q;
+      });
+    runLevel({
+      level: { id: quizSpec.id, title: registry.capstone.title, questions },
+      progress,
+      mount,
+      onExit: goHome,
+      quiz: { passMark: quizSpec.pass, onPass: showCertificate, onRetry: startQuiz },
+    });
+  }
+
+  function showCertificate() {
+    window.scrollTo(0, 0);
+    renderCertificate({ registry, record: progress.capstone, mount, onBack: goHome });
+  }
+
   function goHome() {
     window.scrollTo(0, 0);
     renderHome({
@@ -46,6 +80,8 @@ async function init() {
       mount,
       onPlayLevel: (level) => playLevel(level, goHome),
       onOpenModule: openModule,
+      onStartQuiz: startQuiz,
+      onViewCertificate: showCertificate,
     });
   }
 

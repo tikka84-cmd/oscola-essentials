@@ -2,6 +2,12 @@
   "appTitle": "Cite Right",
   "tagline": "OSCOLA referencing, learned in short bursts.",
   "guideUrl": "https://libguides.liverpool.ac.uk/referencing/oscola_quickguide",
+  "capstone": {
+    "title": "The final quiz",
+    "blurb": "Ten questions from across the whole course. Pass with 8 to earn your certificate.",
+    "dataFile": "data/final-quiz.json",
+    "certificateSubtitle": "OSCOLA legal referencing · University of Liverpool Quick Guide (5th edition)"
+  },
   "start": {
     "id": "foundations",
     "title": "How OSCOLA works",

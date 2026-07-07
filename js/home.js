@@ -33,7 +33,16 @@ function levelRow(level, progress, onPlayLevel) {
   return row;
 }
 
-export function renderHome({ registry, moduleData, progress, mount, onPlayLevel, onOpenModule }) {
+export function renderHome({
+  registry,
+  moduleData,
+  progress,
+  mount,
+  onPlayLevel,
+  onOpenModule,
+  onStartQuiz,
+  onViewCertificate,
+}) {
   mount.replaceChildren();
 
   const view = el('section', 'home');
@@ -108,6 +117,63 @@ export function renderHome({ registry, moduleData, progress, mount, onPlayLevel,
     strandsWrap.append(section);
   }
   view.append(strandsWrap);
+
+  // ----- capstone: the final quiz and certificate -----
+  if (registry.capstone) {
+    const allLevels = [...moduleData.values()].flatMap((m) => m.levels);
+    const doneLevels = allLevels.filter((lv) => isLevelCompleted(progress, lv.id)).length;
+    const unlocked = doneLevels === allLevels.length;
+    const quizRecord = progress.capstone;
+
+    const card = el(
+      'div',
+      `card capstone ${quizRecord?.passed ? 'capstone-passed' : unlocked ? 'capstone-open' : 'capstone-locked'}`
+    );
+
+    if (quizRecord?.passed) {
+      card.append(
+        el('p', 'card-kicker', 'Certificate earned ✓'),
+        el('h3', 'card-title', renderRich(registry.capstone.title)),
+        el('p', 'card-blurb', `Best score: ${quizRecord.best}/${quizRecord.total}. Your certificate is ready whenever you need it.`)
+      );
+      const row = el('div', 'btn-row btn-row-left');
+      const view_ = el('button', 'btn btn-primary', 'View certificate');
+      view_.type = 'button';
+      view_.addEventListener('click', onViewCertificate);
+      const retake = el('button', 'btn', 'Retake the quiz');
+      retake.type = 'button';
+      retake.addEventListener('click', onStartQuiz);
+      row.append(view_, retake);
+      card.append(row);
+    } else if (unlocked) {
+      card.append(
+        el('p', 'card-kicker', 'Unlocked — the finish line'),
+        el('h3', 'card-title', renderRich(registry.capstone.title)),
+        el('p', 'card-blurb', renderRich(registry.capstone.blurb))
+      );
+      const start = el('button', 'btn btn-primary', 'Start the final quiz');
+      start.type = 'button';
+      start.addEventListener('click', onStartQuiz);
+      card.append(start);
+    } else {
+      card.append(
+        el('p', 'card-kicker', 'The finish line'),
+        el('h3', 'card-title', renderRich(registry.capstone.title)),
+        el(
+          'p',
+          'card-blurb',
+          `${renderRich(registry.capstone.blurb)} Unlocks when every level is complete — ${doneLevels} of ${allLevels.length} done.`
+        )
+      );
+      const track = el('div', 'progress-track');
+      const fill = el('div', 'progress-fill');
+      fill.style.width = `${Math.round((doneLevels / allLevels.length) * 100)}%`;
+      track.append(fill);
+      card.append(track);
+    }
+
+    view.append(card);
+  }
 
   // ----- footer -----
   const footer = el(

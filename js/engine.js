@@ -3,11 +3,20 @@
 
 import { el, renderRich } from './format.js';
 import { renderQuestion, maxPoints, footnotePanel } from './questions.js';
-import { saveCheckpoint, takeCheckpoint, clearCheckpoint, recordLevelResult } from './state.js';
+import {
+  saveCheckpoint,
+  takeCheckpoint,
+  clearCheckpoint,
+  recordLevelResult,
+  recordQuizResult,
+} from './state.js';
 
-export function runLevel({ level, progress, mount, onExit }) {
+// Pass a `quiz` option ({ passMark, onPass, onRetry }) to run a level as the
+// final quiz: no checkpoints, pass/fail results, and no completion record —
+// only the quiz result is stored.
+export function runLevel({ level, progress, mount, onExit, quiz }) {
   const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
-  const checkpoint = takeCheckpoint(progress, level.id, total);
+  const checkpoint = quiz ? null : takeCheckpoint(progress, level.id, total);
 
   if (checkpoint && checkpoint.index > 0 && checkpoint.index < level.questions.length) {
     showQuestion(checkpoint.index, checkpoint.earned);
@@ -68,6 +77,7 @@ export function runLevel({ level, progress, mount, onExit }) {
     const fill = view.querySelector('.progress-fill');
 
     const qMount = el('div', 'question');
+    qMount.dataset.qid = question.id;
     view.append(qMount);
 
     renderQuestion(question, qMount, {
@@ -81,16 +91,22 @@ export function runLevel({ level, progress, mount, onExit }) {
         const nextIndex = index + 1;
         fill.style.width = `${Math.round((nextIndex / steps) * 100)}%`;
         if (nextIndex < level.questions.length) {
-          saveCheckpoint(progress, level.id, nextIndex, runningTotal, total);
+          if (!quiz) saveCheckpoint(progress, level.id, nextIndex, runningTotal, total);
           const next = el('button', 'btn btn-primary', 'Next');
           next.type = 'button';
           next.addEventListener('click', () => showQuestion(nextIndex, runningTotal));
           view.append(next);
         } else {
-          recordLevelResult(progress, level.id, runningTotal, total);
+          if (quiz) {
+            recordQuizResult(progress, runningTotal, total, quiz.passMark);
+          } else {
+            recordLevelResult(progress, level.id, runningTotal, total);
+          }
           const finish = el('button', 'btn btn-primary', 'Finish');
           finish.type = 'button';
-          finish.addEventListener('click', () => showResults(runningTotal));
+          finish.addEventListener('click', () =>
+            quiz ? showQuizResults(runningTotal) : showResults(runningTotal)
+          );
           view.append(finish);
         }
       },
@@ -141,6 +157,54 @@ export function runLevel({ level, progress, mount, onExit }) {
 
     const row = el('div', 'btn-row');
     row.append(again, home);
+    view.append(row);
+
+    mount.replaceChildren(view);
+  }
+
+  // ----- quiz results: pass or try again -----
+
+  function showQuizResults(earned) {
+    mount.replaceChildren();
+    const view = el('section', 'level-view results');
+    const passed = earned >= quiz.passMark;
+
+    view.append(
+      el('p', 'results-kicker', 'The final quiz'),
+      el(
+        'h2',
+        'results-headline',
+        passed ? 'Passed — certificate unlocked!' : 'Not this time.'
+      ),
+      el('p', 'results-score', `${earned} of ${total}`),
+      el('p', 'results-sub', `answers correct · ${quiz.passMark} needed to pass`),
+      el(
+        'p',
+        'results-note',
+        passed
+          ? 'Every source type, one quiz — you have earned this.'
+          : 'No penalty for another go. Every retry is revision, and the questions change.'
+      )
+    );
+
+    const row = el('div', 'btn-row');
+    if (passed) {
+      const cert = el('button', 'btn btn-primary', 'Get your certificate');
+      cert.type = 'button';
+      cert.addEventListener('click', quiz.onPass);
+      const home = el('button', 'btn', 'Back to home');
+      home.type = 'button';
+      home.addEventListener('click', onExit);
+      row.append(cert, home);
+    } else {
+      const retry = el('button', 'btn btn-primary', 'Try again');
+      retry.type = 'button';
+      retry.addEventListener('click', quiz.onRetry);
+      const home = el('button', 'btn', 'Back to home');
+      home.type = 'button';
+      home.addEventListener('click', onExit);
+      row.append(retry, home);
+    }
     view.append(row);
 
     mount.replaceChildren(view);

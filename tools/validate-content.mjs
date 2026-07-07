@@ -176,6 +176,48 @@ function checkOptions(where, q) {
   }
 }
 
+// ---------- final quiz ----------
+
+if (registry.capstone) {
+  const where = 'modules.json → capstone';
+  if (!registry.capstone.title) problem(where, 'capstone missing "title"');
+  if (!registry.capstone.certificateSubtitle) problem(where, 'capstone missing "certificateSubtitle"');
+  if (!registry.capstone.dataFile) {
+    problem(where, 'capstone missing "dataFile"');
+  } else {
+    try {
+      const quiz = await loadJSON(registry.capstone.dataFile);
+      const qWhere = registry.capstone.dataFile;
+      if (!Number.isInteger(quiz.pick) || quiz.pick < 1) problem(qWhere, '"pick" must be a positive integer');
+      if (!Number.isInteger(quiz.pass) || quiz.pass < 1 || quiz.pass > quiz.pick) {
+        problem(qWhere, `"pass" (${quiz.pass}) must be between 1 and pick (${quiz.pick})`);
+      }
+      if (!Array.isArray(quiz.pool) || quiz.pool.length < quiz.pick) {
+        problem(qWhere, `pool needs at least ${quiz.pick} question ids`);
+      }
+      for (const id of quiz.pool ?? []) {
+        if (!questionIds.has(id)) problem(qWhere, `pool references unknown question id "${id}"`);
+      }
+      // Sort questions score multiple points, which would break the
+      // one-point-per-question pass mark.
+      const sortIds = new Set();
+      for (const mod of allModules.filter((m) => m.dataFile && m.status === 'ready')) {
+        const content = await loadJSON(mod.dataFile);
+        for (const level of content.levels ?? []) {
+          for (const q of level.questions ?? []) {
+            if (q.type === 'sort') sortIds.add(q.id);
+          }
+        }
+      }
+      for (const id of quiz.pool ?? []) {
+        if (sortIds.has(id)) problem(qWhere, `pool must not contain sort questions ("${id}")`);
+      }
+    } catch (err) {
+      problem(registry.capstone.dataFile, `cannot load: ${err.message}`);
+    }
+  }
+}
+
 // ---------- report ----------
 
 if (problems.length) {
