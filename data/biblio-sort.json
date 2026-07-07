@@ -12,7 +12,7 @@
         },
         {
           "title": "The alphabet, lawyer-style",
-          "body": "Within each section, everything runs alphabetically — but each section has its own idea of the alphabet. Cases file by the first major word of the case name, so Re Farquar's Estate sits under F as 'Farquar's Estate, Re'. Legislation files by the first significant word of the title, statutes first and then any statutory instruments. Secondary sources file by author surname. Never, ever by footnote number."
+          "body": "Within each section, everything runs alphabetically — but each section has its own idea of the alphabet. Cases file by the first major word of the case name, so Re Farquar's Estate sits under F as 'Farquar's Estate, Re'. Legislation runs in two tiers: statutes first (alphabetically), then any statutory instruments after them. Secondary sources file by author surname. Never, ever by footnote number."
         }
       ],
       "outro": "Hansard debates go in date order, repeat authors get a double dash, and EU cases can take a list of their own — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section covers the special cases. That's the whole journey: footnotes in, bibliography out.",
@@ -48,9 +48,9 @@
               "explain": "The essay's second case — Table of Cases."
             },
             {
-              "text": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617",
+              "text": "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166",
               "bucket": "Table of Legislation",
-              "explain": "A statutory instrument is legislation — it will sit after the statutes."
+              "explain": "An Order is a statutory instrument — legislation, and it will sit after the statutes."
             },
             {
               "text": "Endicott T, *Administrative Law* (2nd edn, OUP 2011)",
@@ -98,6 +98,21 @@
           "ruleRef": { "label": "Table of cases" }
         },
         {
+          "id": "bs1-q4b",
+          "type": "build",
+          "layout": "vertical",
+          "teach": {
+            "body": "The Table of Legislation has two tiers: statutes first, in alphabetical order, then any statutory instruments after them. An SI always follows the statutes — whatever letter its title starts with."
+          },
+          "prompt": "Order your Table of Legislation. (One is a statute, one is a statutory instrument.)",
+          "fragments": [
+            "Human Rights Act 1998.",
+            "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166."
+          ],
+          "explain": "Statutes come first — the Human Rights Act (a statute) leads, then the Penalties Order (an SI) follows. Not by first letter: the SI comes after the statute even though P comes before H.",
+          "ruleRef": { "label": "Table of legislation" }
+        },
+        {
           "id": "bs1-q5",
           "type": "build",
           "layout": "vertical",
@@ -111,7 +126,7 @@
             "Corr v IBC Vehicles [2008] UKHL 13.",
             "Table of Legislation",
             "Human Rights Act 1998.",
-            "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617.",
+            "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166.",
             "Secondary Sources",
             "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
             "Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
