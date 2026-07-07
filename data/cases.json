@@ -13,12 +13,12 @@
         },
         {
           "title": "The anatomy",
-          "body": "Take it apart, left to right: *Corr v IBC Vehicles* — the parties, in italics. [2008] — the year. UKHL — the abbreviation for the court that heard the case. 13 — the judgment number. Close with a full stop.",
+          "body": "Take it apart, left to right: *Corr v IBC Vehicles* - the parties, in italics. [2008] - the year. UKHL - the abbreviation for the court that heard the case. 13 - the judgment number. Close with a full stop.",
           "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
         },
         {
           "title": "Two kinds of address",
-          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation — the court's own reference for the judgment. Many cases have both; the next level covers writing each. And if you ever meet an abbreviation you don't recognise — the law uses hundreds — the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes them."
+          "body": "A case can have two addresses: a citation for a printed series of law reports, and a neutral citation - the court's own reference for the judgment. Many cases have both; the next level covers writing each. And if you ever meet an abbreviation you don't recognise - the law uses hundreds - the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) decodes them."
         }
       ],
       "questions": [
@@ -30,7 +30,7 @@
             { "text": "In italics: *Corr v IBC Vehicles*" },
             {
               "text": "In plain text: Corr v IBC Vehicles",
-              "explain": "Plain party names are for the bibliography — in the text and footnotes they are italicised."
+              "explain": "Plain party names are for the bibliography - in the text and footnotes they are italicised."
             },
             {
               "text": "In quotation marks: 'Corr v IBC Vehicles'",
@@ -38,8 +38,8 @@
             }
           ],
           "correct": 0,
-          "explain": "Party names are in italics in the text of your work and in the footnote — but not in the bibliography.",
-          "ruleRef": { "label": "Cases — general guidance" }
+          "explain": "Party names are in italics in the text of your work and in the footnote - but not in the bibliography.",
+          "ruleRef": { "label": "Cases - general guidance" }
         },
         {
           "id": "cr-q2",
@@ -58,7 +58,7 @@
           ],
           "correct": 0,
           "explain": "Reading left to right: the parties, the year, the court, and finally the judgment number.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cr-q3",
@@ -72,12 +72,12 @@
             },
             {
               "text": "The initials of the judge",
-              "explain": "Judges do not appear in the citation — this is the abbreviation for the court in which the case was heard."
+              "explain": "Judges do not appear in the citation - this is the abbreviation for the court in which the case was heard."
             }
           ],
           "correct": 0,
           "explain": "In a neutral citation, the year is followed by the abbreviation for the court in which the case was heard, then the judgment number.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cr-q4",
@@ -87,7 +87,7 @@
             { "text": "It is the court's own reference for the judgment, independent of any law report series" },
             {
               "text": "It takes no side on which party won",
-              "explain": "Citations never do! 'Neutral' means the reference belongs to no law report series — it is the court's own reference for the judgment."
+              "explain": "Citations never do! 'Neutral' means the reference belongs to no law report series - it is the court's own reference for the judgment."
             },
             {
               "text": "It works in any referencing style, not just OSCOLA",
@@ -96,7 +96,7 @@
           ],
           "correct": 0,
           "explain": "Neutral citations are references which the courts assign to cases, independently of the references used in the different series of law reports.",
-          "ruleRef": { "label": "Cases — general guidance" }
+          "ruleRef": { "label": "Cases - general guidance" }
         },
         {
           "id": "cr-q5",
@@ -110,12 +110,12 @@
             },
             {
               "text": "*Corr v IBC Vehicles* [2008] UKHL 13",
-              "explain": "Almost — but every footnote closes with a full stop."
+              "explain": "Almost - but every footnote closes with a full stop."
             }
           ],
           "correct": 0,
-          "explain": "Party names in italics, then the citation, no comma between them — and a full stop to finish.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "explain": "Party names in italics, then the citation, no comma between them - and a full stop to finish.",
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cr-q6",
@@ -124,17 +124,17 @@
           "options": [
             { "text": "The Cardiff Index to Legal Abbreviations" },
             {
-              "text": "Guess from context — abbreviations are usually obvious",
+              "text": "Guess from context - abbreviations are usually obvious",
               "explain": "Guessing is how wrong citations happen. The Cardiff Index to Legal Abbreviations exists exactly for this."
             },
             {
               "text": "Cite the abbreviation without worrying what it means",
-              "explain": "You should know what you are citing — look abbreviations up in the Cardiff Index to Legal Abbreviations."
+              "explain": "You should know what you are citing - look abbreviations up in the Cardiff Index to Legal Abbreviations."
             }
           ],
           "correct": 0,
           "explain": "Law report titles are usually abbreviated. Use the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/) to find out what they mean. (EMLR is the Entertainment and Media Law Reports, a specialist series.)",
-          "ruleRef": { "label": "Cases — general guidance" }
+          "ruleRef": { "label": "Cases - general guidance" }
         }
       ]
     },
@@ -144,19 +144,19 @@
       "intro": [
         {
           "title": "Where cases get printed",
-          "body": "For most of legal history, the printed law report was a case's only address. Reports have a pecking order — given a choice, cite the most authoritative one you can. The citation itself: the year, the volume number, the series abbreviation, and the first page of the report.",
+          "body": "For most of legal history, the printed law report was a case's only address. Reports have a pecking order - given a choice, cite the most authoritative one you can. The citation itself: the year, the volume number, the series abbreviation, and the first page of the report.",
           "example": "*Corr v IBC Vehicles* [2008] 1 AC 884.",
           "list": [
-            "The Law Reports — Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam), Queens Bench (QB)",
-            "General series — the Weekly Law Reports and the All England Law Reports",
-            "Specialist series — by field of law, e.g. the Entertainment and Media Law Reports (EMLR)",
-            "Case transcripts — the judgment direct from the court, with no report at all"
+            "The Law Reports - Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam), Queens Bench (QB)",
+            "General series - the Weekly Law Reports and the All England Law Reports",
+            "Specialist series - by field of law, e.g. the Entertainment and Media Law Reports (EMLR)",
+            "Case transcripts - the judgment direct from the court, with no report at all"
           ],
           "listLabels": { "top": "Most authoritative", "bottom": "Least authoritative" }
         },
         {
           "title": "Then came 2001",
-          "body": "Courts now publish judgments online, on sites like BAILII, as soon as they are handed down — often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the neutral citation. 'Neutral' because it belongs to no report series — the abbreviation names the court, and the final number is the judgment number.",
+          "body": "Courts now publish judgments online, on sites like BAILII, as soon as they are handed down - often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the neutral citation. 'Neutral' because it belongs to no report series - the abbreviation names the court, and the final number is the judgment number.",
           "example": "*Corr v IBC Vehicles* [2008] UKHL 13."
         },
         {
@@ -165,13 +165,13 @@
           "example": "*Corr v IBC Vehicles* [2008] UKHL 13, [2008] 1 AC 884."
         }
       ],
-      "outro": "Unreported cases, ranges of paragraphs, competing reports — the corners exist, and the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has a recipe for each. The skill you have built here is reading them.",
+      "outro": "Unreported cases, ranges of paragraphs, competing reports - the corners exist, and the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has a recipe for each. The skill you have built here is reading them.",
       "questions": [
         {
           "id": "cw-q1",
           "type": "choice",
           "teach": {
-            "body": "Some report series publish several volumes a year, restarting at volume 1 each January — so '1 AC' alone is meaningless, and the year becomes essential. Essential years wear square brackets. Round brackets mean the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise: follow whichever style your source shows."
+            "body": "Some report series publish several volumes a year, restarting at volume 1 each January - so '1 AC' alone is meaningless, and the year becomes essential. Essential years wear square brackets. Round brackets mean the volumes are numbered consecutively, so the year is just a courtesy. Don't agonise: follow whichever style your source shows."
           },
           "prompt": "In *Corr v IBC Vehicles* [2008] 1 AC 884, why is the year in square brackets?",
           "options": [
@@ -186,8 +186,8 @@
             }
           ],
           "correct": 0,
-          "explain": "Square brackets mean the year is essential to locating the report — here, because the series starts again at volume 1 each year.",
-          "ruleRef": { "label": "Cases — use of brackets" }
+          "explain": "Square brackets mean the year is essential to locating the report - here, because the series starts again at volume 1 each year.",
+          "ruleRef": { "label": "Cases - use of brackets" }
         },
         {
           "id": "cw-q2",
@@ -200,14 +200,14 @@
           ],
           "fragments": ["*Corr v IBC Vehicles*", "[2008]", "1", "AC", "884."],
           "distractors": ["(2008)"],
-          "explain": "Year in square brackets (the series restarts at volume 1 each year), volume number, series abbreviation, first page — full stop to finish.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "explain": "Year in square brackets (the series restarts at volume 1 each year), volume number, series abbreviation, first page - full stop to finish.",
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cw-q3",
           "type": "choice",
           "teach": {
-            "body": "A pinpoint sends your reader to the exact spot you used — and there are two styles, one rule each. Printed reports have pages: a comma after the first page, then your page — no 'p'. Judgments cited neutrally have no pages at all: they use numbered paragraphs, in square brackets, like [43]."
+            "body": "A pinpoint sends your reader to the exact spot you used - and there are two styles, one rule each. Printed reports have pages: a comma after the first page, then your page - no 'p'. Judgments cited neutrally have no pages at all: they use numbered paragraphs, in square brackets, like [43]."
           },
           "prompt": "Send your reader to page 886 of the report.",
           "options": [
@@ -218,12 +218,12 @@
             },
             {
               "text": "*Corr v IBC Vehicles* [2008] 1 AC 884, p 886.",
-              "explain": "So close — but never 'p' or 'pp' before page numbers."
+              "explain": "So close - but never 'p' or 'pp' before page numbers."
             }
           ],
           "correct": 0,
           "explain": "Insert a comma after the first page of the report, followed by the page you want your reader to see.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cw-q4",
@@ -243,7 +243,7 @@
           ],
           "correct": 0,
           "explain": "The year in square brackets comes first, then the abbreviation for the court, then the judgment number.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cw-q5",
@@ -253,7 +253,7 @@
             { "text": "*Corr v IBC Vehicles* [2008] UKHL 13 [43]." },
             {
               "text": "*Corr v IBC Vehicles* [2008] UKHL 13, 43.",
-              "explain": "A comma and a bare number pinpoints a page — but neutral citations pinpoint paragraphs, in square brackets."
+              "explain": "A comma and a bare number pinpoints a page - but neutral citations pinpoint paragraphs, in square brackets."
             },
             {
               "text": "*Corr v IBC Vehicles* [2008] UKHL 13, para 43.",
@@ -262,7 +262,7 @@
           ],
           "correct": 0,
           "explain": "Pinpoint paragraphs in square brackets after the neutral citation: [43].",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cw-q6",
@@ -276,13 +276,13 @@
           "fragments": ["*Corr v IBC Vehicles*", "[2008] UKHL 13,", "[2008] 1 AC 884."],
           "distractors": ["(2008) 1 AC 884."],
           "explain": "Neutral citation first, then a comma, then the law report citation.",
-          "ruleRef": { "label": "Cases — creating the footnote" }
+          "ruleRef": { "label": "Cases - creating the footnote" }
         },
         {
           "id": "cw-q7",
           "type": "choice",
           "teach": {
-            "body": "If the case name is already included in your text, you only need the citation in the footnote — not the name again."
+            "body": "If the case name is already included in your text, you only need the citation in the footnote - not the name again."
           },
           "prompt": "Your sentence reads: 'In *Corr v IBC Vehicles* the House of Lords considered the point.' What goes in the footnote?",
           "options": [
@@ -292,13 +292,13 @@
               "explain": "Not wrong-looking, but wasteful: the name is already in your text, so the footnote only needs the citation."
             },
             {
-              "text": "Nothing — the case is named in the text",
-              "explain": "That shortcut is for statutes. A case still needs its citation in the footnote — just not the name again."
+              "text": "Nothing - the case is named in the text",
+              "explain": "That shortcut is for statutes. A case still needs its citation in the footnote - just not the name again."
             }
           ],
           "correct": 0,
           "explain": "If the case name is included in the text, you only need to include the case citation in your footnote.",
-          "ruleRef": { "label": "Cases — general guidance" }
+          "ruleRef": { "label": "Cases - general guidance" }
         }
       ]
     }

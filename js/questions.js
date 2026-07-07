@@ -1,6 +1,6 @@
 // Renders and marks the four question types. Each renderer receives the
 // question object from a data file and a callbacks object:
-//   onResult({ earned, max }) — fired exactly once, when the question is
+//   onResult({ earned, max }) - fired exactly once, when the question is
 //   fully answered and its feedback is on screen.
 // Renderers own their inline feedback; the engine owns the Next button.
 
@@ -48,7 +48,7 @@ function promptBlock(question) {
   return wrap;
 }
 
-// A block of numbered footnotes, styled like the foot of an essay page —
+// A block of numbered footnotes, styled like the foot of an essay page -
 // superscript markers and all, so students see the real thing. Items are
 // plain strings (numbered 1, 2, 3…) or { n, text } to show a true number,
 // e.g. when a question displays just "footnote 4" from an earlier list.

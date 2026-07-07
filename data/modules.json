@@ -55,7 +55,7 @@
     {
       "id": "bibliography",
       "title": "Bibliography skills",
-      "blurb": "Turning your footnotes into a tidy bibliography — the other half of referencing.",
+      "blurb": "Turning your footnotes into a tidy bibliography - the other half of referencing.",
       "modules": [
         {
           "id": "biblio-convert",

@@ -53,7 +53,7 @@ export function renderHome({
     el('h1', 'home-title', renderRich(registry.appTitle)),
     el('p', 'home-tagline', renderRich(registry.tagline))
   );
-  const guideLink = el('a', 'guide-link', 'Open the OSCOLA Quick Guide ↗');
+  const guideLink = el('a', 'guide-link', 'Open the University of Liverpool OSCOLA Quick Guide ↗');
   guideLink.href = registry.guideUrl;
   guideLink.target = '_blank';
   guideLink.rel = 'noopener';
@@ -84,7 +84,7 @@ export function renderHome({
   const strandsWrap = el('div', `strands ${foundationsComplete ? '' : 'strands-quiet'}`);
   if (!foundationsComplete) {
     strandsWrap.append(
-      el('p', 'strands-note', 'Then two skills, side by side — dip into either, in any order.')
+      el('p', 'strands-note', 'Then two skills, side by side - dip into either, in any order.')
     );
   }
 
@@ -125,7 +125,7 @@ export function renderHome({
     el(
       'p',
       'card-blurb',
-      'This covers the sources you’ll reach for most as you find your feet. For everything else — EU and international sources, official publications, media — the full OSCOLA guide and the Quick Guide have the recipes.'
+      'This covers the sources you’ll reach for most as you find your feet. For everything else, such as EU and international sources, official publications and media, the University of Liverpool’s full OSCOLA guide and Quick Guide have the recipes.'
     )
   );
   const links = el('div', 'signpost-links');
@@ -173,7 +173,7 @@ export function renderHome({
       card.append(row);
     } else if (unlocked) {
       card.append(
-        el('p', 'card-kicker', 'Unlocked — the finish line'),
+        el('p', 'card-kicker', 'Unlocked - the finish line'),
         el('h3', 'card-title', renderRich(registry.capstone.title)),
         el('p', 'card-blurb', renderRich(registry.capstone.blurb))
       );
@@ -188,7 +188,7 @@ export function renderHome({
         el(
           'p',
           'card-blurb',
-          `${renderRich(registry.capstone.blurb)} Unlocks when every level is complete — ${doneLevels} of ${allLevels.length} done.`
+          `${renderRich(registry.capstone.blurb)} Unlocks when every level is complete - ${doneLevels} of ${allLevels.length} done.`
         )
       );
       const track = el('div', 'progress-track');

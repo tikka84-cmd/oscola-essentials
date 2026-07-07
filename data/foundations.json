@@ -8,7 +8,7 @@
       "intro": [
         {
           "title": "Welcome to OSCOLA",
-          "body": "OSCOLA (the Oxford Standard for Citation of Legal Authorities) is the referencing style used in the Liverpool Law School. The big thing to know: it is a footnote style. Every citation goes in a footnote at the bottom of the page — never in brackets in the text."
+          "body": "OSCOLA (the Oxford Standard for Citation of Legal Authorities) is a referencing style used in law schools across the UK. The big thing to know: it is a footnote style. Every citation goes in a footnote at the bottom of the page, never in brackets in the text."
         },
         {
           "title": "Why bother?",
@@ -28,15 +28,15 @@
             { "text": "In a footnote at the bottom of the page" },
             {
               "text": "In brackets in the text, like (Smith, 2020)",
-              "explain": "That is an in-text style such as Harvard — OSCOLA never puts citations in the text itself."
+              "explain": "That is an in-text style such as Harvard - OSCOLA never puts citations in the text itself."
             },
             {
               "text": "Only in a list of sources at the end",
-              "explain": "You will list every source at the end too — that is the bibliography — but the citation itself goes in a footnote on the page where you use the source."
+              "explain": "You will list every source at the end too - that is the bibliography - but the citation itself goes in a footnote on the page where you use the source."
             }
           ],
           "correct": 0,
-          "explain": "OSCOLA is a footnote style: citations go in footnotes as they arise. Every source is also gathered into a bibliography at the end — that is the next level.",
+          "explain": "OSCOLA is a footnote style: citations go in footnotes as they arise. Every source is also gathered into a bibliography at the end - that is the next level.",
           "ruleRef": { "label": "The OSCOLA referencing style" }
         },
         {
@@ -46,7 +46,7 @@
           "options": [
             { "text": "Cite a legal authority for it in a footnote" },
             {
-              "text": "Nothing — it is common legal knowledge",
+              "text": "Nothing - it is common legal knowledge",
               "explain": "Even well-known propositions need an authority: the citation is evidence for your claim."
             },
             {
@@ -63,14 +63,14 @@
           "type": "choice",
           "prompt": "An article helped shape your argument, but you never quote it directly. Do you reference it?",
           "options": [
-            { "text": "Yes — you reference work that helped form your ideas, even without quoting" },
+            { "text": "Yes - you reference work that helped form your ideas, even without quoting" },
             {
-              "text": "No — only direct quotations need a reference",
+              "text": "No - only direct quotations need a reference",
               "explain": "References are not just for quotes: work that helped you formulate your ideas must be credited too."
             },
             {
               "text": "Only if you borrow more than a sentence",
-              "explain": "There is no minimum amount — if the work helped form your ideas, it gets a reference."
+              "explain": "There is no minimum amount - if the work helped form your ideas, it gets a reference."
             }
           ],
           "correct": 0,
@@ -85,7 +85,7 @@
             { "text": "At the end of the sentence, unless it relates to a specific word or phrase" },
             {
               "text": "Always immediately after the author's name",
-              "explain": "The marker follows the sentence, not the author — unless it relates to a specific word or phrase."
+              "explain": "The marker follows the sentence, not the author - unless it relates to a specific word or phrase."
             },
             {
               "text": "Anywhere, as long as it is on the right page",
@@ -104,7 +104,7 @@
             { "text": "Human Rights Act 1998." },
             {
               "text": "Human Rights Act 1998",
-              "explain": "So close — but every footnote closes with a full stop."
+              "explain": "So close - but every footnote closes with a full stop."
             }
           ],
           "correct": 0,
@@ -116,19 +116,19 @@
           "type": "choice",
           "prompt": "You write: 'This case highlights the far-reaching judicial role ushered in by the Human Rights Act 1998.' Does this sentence need a footnote for the Act?",
           "options": [
-            { "text": "No — the statute's name and year are already in the text" },
+            { "text": "No - the statute's name and year are already in the text" },
             {
-              "text": "Yes — legislation always needs a footnote",
+              "text": "Yes - legislation always needs a footnote",
               "explain": "Not when the statute is named in the text: if the name, relevant section and year appear there, no footnote is needed."
             },
             {
-              "text": "Yes — every sentence in a law essay needs a footnote",
-              "explain": "Only claims that need supporting do — and here the authority is already named in the text itself."
+              "text": "Yes - every sentence in a law essay needs a footnote",
+              "explain": "Only claims that need supporting do - and here the authority is already named in the text itself."
             }
           ],
           "correct": 0,
           "explain": "If you include the name of the statute and the relevant section and year in your text, there is no need for a footnote.",
-          "ruleRef": { "label": "Legislation — general guidance" }
+          "ruleRef": { "label": "Legislation - general guidance" }
         }
       ]
     },
@@ -142,11 +142,11 @@
         },
         {
           "title": "Three sections, always in order",
-          "body": "A bibliography usually has three sections: a Table of Cases, then a Table of Legislation, then Secondary Sources (books, journal articles and other commentary — including official publications). Within each section, sources are listed in alphabetical order."
+          "body": "A bibliography usually has three sections: a Table of Cases, then a Table of Legislation, then Secondary Sources (books, journal articles and other commentary - including official publications). Within each section, sources are listed in alphabetical order."
         },
         {
           "title": "Nearly the same, not quite",
-          "body": "Many bibliography entries look exactly like the footnote, but some change in small ways — for example, authors flip to surname-first. You will practise those changes properly in the Bibliography strand.",
+          "body": "Many bibliography entries look exactly like the footnote, but some change in small ways - for example, authors flip to surname-first. You will practise those changes properly in the Bibliography strand.",
           "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).\nBibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
         }
       ],
@@ -163,7 +163,7 @@
             },
             {
               "text": "Only books and journal articles",
-              "explain": "Cases and legislation get their own tables — the bibliography covers everything you referred to."
+              "explain": "Cases and legislation get their own tables - the bibliography covers everything you referred to."
             }
           ],
           "correct": 0,
@@ -175,7 +175,7 @@
           "type": "choice",
           "prompt": "Is your bibliography included in your word count?",
           "options": [
-            { "text": "No — the bibliography is not included" },
+            { "text": "No - the bibliography is not included" },
             {
               "text": "Yes, all of it",
               "explain": "Good news: the bibliography is not included in your word count."
@@ -206,27 +206,27 @@
             {
               "text": "Corr v IBC Vehicles [2008] UKHL 13",
               "bucket": "Table of Cases",
-              "explain": "A case — it goes in the Table of Cases."
+              "explain": "A case - it goes in the Table of Cases."
             },
             {
               "text": "Human Rights Act 1998",
               "bucket": "Table of Legislation",
-              "explain": "A statute — straight into the Table of Legislation."
+              "explain": "A statute - straight into the Table of Legislation."
             },
             {
               "text": "Endicott T, *Administrative Law* (2nd edn, OUP 2011)",
               "bucket": "Secondary Sources",
-              "explain": "A book — books, articles and other commentary are Secondary Sources."
+              "explain": "A book - books, articles and other commentary are Secondary Sources."
             },
             {
               "text": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617",
               "bucket": "Table of Legislation",
-              "explain": "A statutory instrument is legislation too — it follows the statutes in the Table of Legislation."
+              "explain": "A statutory instrument is legislation too - it follows the statutes in the Table of Legislation."
             },
             {
               "text": "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440",
               "bucket": "Secondary Sources",
-              "explain": "A journal article — Secondary Sources."
+              "explain": "A journal article - Secondary Sources."
             },
             {
               "text": "Law Commission, *Reforming Bribery* (Law Com No 313, 2008)",
@@ -234,7 +234,7 @@
               "explain": "Official publications like Law Commission reports are listed in the Secondary Sources section."
             }
           ],
-          "explain": "Cases, then legislation (statutes and SIs), then everything else as Secondary Sources — including official publications.",
+          "explain": "Cases, then legislation (statutes and SIs), then everything else as Secondary Sources - including official publications.",
           "ruleRef": { "label": "Creating a bibliography" }
         },
         {
@@ -248,11 +248,11 @@
             { "text": "Under F, as 'Farquar's Estate, Re'" },
             {
               "text": "Under R, for 'Re'",
-              "explain": "'Re' is not a major word — cases are listed by the first major word, so it files under F."
+              "explain": "'Re' is not a major word - cases are listed by the first major word, so it files under F."
             },
             {
               "text": "Wherever it was first cited in the essay",
-              "explain": "The Table of Cases is alphabetical, not in citation order — this one files under F."
+              "explain": "The Table of Cases is alphabetical, not in citation order - this one files under F."
             }
           ],
           "correct": 0,

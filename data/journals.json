@@ -8,20 +8,20 @@
       "intro": [
         {
           "title": "The recipe",
-          "body": "Author's name the natural way round and a comma, the article title in 'single quotation marks' — not italics — then the year, the volume number, the journal abbreviation, and the first page of the article.",
+          "body": "Author's name the natural way round and a comma, the article title in 'single quotation marks' - not italics - then the year, the volume number, the journal abbreviation, and the first page of the article.",
           "example": "Alison L Young, 'In Defence of Due Deference' (2009) 72 MLR 554."
         },
         {
           "title": "Those brackets again",
-          "body": "The rule you met with cases comes back. The Modern Law Review numbers its volumes consecutively — volume 72 exists only once — so the year is a courtesy in round brackets. Public Law has no volume number at all, so the year is the only way to find the article: essential, square brackets.",
+          "body": "The rule you met with cases comes back. The Modern Law Review numbers its volumes consecutively - volume 72 exists only once - so the year is a courtesy in round brackets. Public Law has no volume number at all, so the year is the only way to find the article: essential, square brackets.",
           "example": "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440."
         },
         {
           "title": "Found it on Westlaw?",
-          "body": "Articles on databases like Westlaw or Lexis are online versions of printed journals. Cite them exactly as print — no database URL, no access date. Cite the source, never the tool you used to find it."
+          "body": "Articles on databases like Westlaw or Lexis are online versions of printed journals. Cite them exactly as print - no database URL, no access date. Cite the source, never the tool you used to find it."
         }
       ],
-      "outro": "Online-only journals, case notes, articles pinpointed by paragraph — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has the recipes. And any journal abbreviation you don't recognise is in the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/).",
+      "outro": "Online-only journals, case notes, articles pinpointed by paragraph - the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has the recipes. And any journal abbreviation you don't recognise is in the [Cardiff Index to Legal Abbreviations](https://www.legalabbrevs.cardiff.ac.uk/).",
       "questions": [
         {
           "id": "j-q1",
@@ -35,31 +35,31 @@
             },
             {
               "text": "In plain text",
-              "explain": "Article titles are marked out — with single quotation marks."
+              "explain": "Article titles are marked out - with single quotation marks."
             }
           ],
           "correct": 0,
           "explain": "Article titles go in single quotation marks; italics are for books and case names.",
-          "ruleRef": { "label": "Journal articles — creating the footnote" }
+          "ruleRef": { "label": "Journal articles - creating the footnote" }
         },
         {
           "id": "j-q2",
           "type": "choice",
-          "prompt": "Paul Craig's article is cited as [2005] PL 440 — square brackets. Why?",
+          "prompt": "Paul Craig's article is cited as [2005] PL 440 - square brackets. Why?",
           "options": [
             { "text": "Public Law has no volume number, so the year is the only way to find the article" },
             {
               "text": "PL is the most authoritative public law journal",
-              "explain": "Brackets say nothing about authority. Square brackets mean the year is essential — here because there is no volume number."
+              "explain": "Brackets say nothing about authority. Square brackets mean the year is essential - here because there is no volume number."
             },
             {
               "text": "Articles before 2010 always take square brackets",
-              "explain": "There is no cut-off date. Square brackets mean you need the year to find the volume — here because there is no volume number at all."
+              "explain": "There is no cut-off date. Square brackets mean you need the year to find the volume - here because there is no volume number at all."
             }
           ],
           "correct": 0,
           "explain": "Square brackets mean you need the year to find the journal volume; round brackets mean a unique volume number does the job on its own.",
-          "ruleRef": { "label": "Journal articles — general guidance" }
+          "ruleRef": { "label": "Journal articles - general guidance" }
         },
         {
           "id": "j-q3",
@@ -70,7 +70,7 @@
             { "text": "(2009) 72 MLR" },
             {
               "text": "[2009] 72 MLR",
-              "explain": "MLR has consecutive volume numbers, so the year is not essential — round brackets."
+              "explain": "MLR has consecutive volume numbers, so the year is not essential - round brackets."
             },
             {
               "text": "(2009) MLR 72",
@@ -79,7 +79,7 @@
           ],
           "correct": 0,
           "explain": "Year in round brackets (the volume number does the finding), then volume, journal abbreviation and first page.",
-          "ruleRef": { "label": "Journal articles — creating the footnote" }
+          "ruleRef": { "label": "Journal articles - creating the footnote" }
         },
         {
           "id": "j-q4",
@@ -89,7 +89,7 @@
             { "text": "The first page of the article" },
             {
               "text": "The volume number",
-              "explain": "PL has no volume number — that is why the year wears square brackets. 440 is the first page of the article."
+              "explain": "PL has no volume number - that is why the year wears square brackets. 440 is the first page of the article."
             },
             {
               "text": "The article number",
@@ -98,7 +98,7 @@
           ],
           "correct": 0,
           "explain": "A journal citation ends with the number of the first page of the article.",
-          "ruleRef": { "label": "Journal articles — creating the footnote" }
+          "ruleRef": { "label": "Journal articles - creating the footnote" }
         },
         {
           "id": "j-q5",
@@ -118,29 +118,29 @@
           ],
           "correct": 0,
           "explain": "A comma after the first page of the article, then the page you want: 440, 442.",
-          "ruleRef": { "label": "Journal articles — creating the footnote" }
+          "ruleRef": { "label": "Journal articles - creating the footnote" }
         },
         {
           "id": "j-q6",
           "type": "choice",
           "teach": {
-            "body": "Articles found on databases such as Westlaw or Lexis are online versions of printed journal articles: cite them as if they were print. Never cite the database itself — cite the source, not the tool used to locate it."
+            "body": "Articles found on databases such as Westlaw or Lexis are online versions of printed journal articles: cite them as if they were print. Never cite the database itself - cite the source, not the tool used to locate it."
           },
           "prompt": "You found Young's article on Westlaw. What goes in your footnote?",
           "options": [
             { "text": "Alison L Young, 'In Defence of Due Deference' (2009) 72 MLR 554." },
             {
               "text": "The same, plus the Westlaw URL and your access date",
-              "explain": "Database articles are print articles online — no URL, no access date."
+              "explain": "Database articles are print articles online - no URL, no access date."
             },
             {
               "text": "Westlaw UK, 'In Defence of Due Deference' (2009).",
-              "explain": "Never cite Westlaw or Lexis as sources — cite the article they helped you find."
+              "explain": "Never cite Westlaw or Lexis as sources - cite the article they helped you find."
             }
           ],
           "correct": 0,
-          "explain": "Cite database articles as if they were print — no URL — and never cite the database itself as the source.",
-          "ruleRef": { "label": "Journal articles — general guidance" }
+          "explain": "Cite database articles as if they were print - no URL - and never cite the database itself as the source.",
+          "ruleRef": { "label": "Journal articles - general guidance" }
         },
         {
           "id": "j-q7",
@@ -162,7 +162,7 @@
           ],
           "distractors": ["[2009]"],
           "explain": "Author, 'title' in single quotes, year in round brackets (MLR volumes are consecutive), volume, abbreviation, first page.",
-          "ruleRef": { "label": "Journal articles — creating the footnote" }
+          "ruleRef": { "label": "Journal articles - creating the footnote" }
         }
       ]
     }

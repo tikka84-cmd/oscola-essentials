@@ -1,6 +1,6 @@
 // The certificate view. The student types their name, sees it rendered live
 // on an ornate certificate, and downloads it as a PNG. The name is used only
-// to draw the certificate — it is never stored and never leaves the browser.
+// to draw the certificate - it is never stored and never leaves the browser.
 
 import { el, escapeHTML } from './format.js';
 
@@ -18,7 +18,7 @@ export function renderCertificate({ registry, record, mount, onBack }) {
     el(
       'p',
       'cert-privacy',
-      'Type your name to place it on the certificate. It is only drawn onto the image — never stored, never sent anywhere.'
+      'Type your name to place it on the certificate. It is only drawn onto the image - never stored, never sent anywhere.'
     )
   );
 

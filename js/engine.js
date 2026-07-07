@@ -12,13 +12,13 @@ import {
 } from './state.js';
 
 // Pass a `quiz` option ({ passMark, onPass, onRetry }) to run a level as the
-// final quiz: no checkpoints, pass/fail results, and no completion record —
+// final quiz: no checkpoints, pass/fail results, and no completion record -
 // only the quiz result is stored.
 export function runLevel({ level, progress, mount, onExit, quiz }) {
   const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
   const checkpoint = quiz ? null : takeCheckpoint(progress, level.id, total);
 
-  // Whether the recap tab is expanded — remembered across questions so it
+  // Whether the recap tab is expanded - remembered across questions so it
   // stays as the student left it.
   let recapOpen = false;
 
@@ -169,7 +169,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
     let headline;
     if (share === 1) headline = 'Perfect. Every single one.';
     else if (share >= 0.75) headline = 'Strong work.';
-    else if (share >= 0.5) headline = 'Good going — it’s sinking in.';
+    else if (share >= 0.5) headline = 'Good going - it’s sinking in.';
     else headline = 'That’s the hard first pass done.';
 
     view.append(
@@ -218,7 +218,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
       el(
         'h2',
         'results-headline',
-        passed ? 'Passed — certificate unlocked!' : 'Not this time.'
+        passed ? 'Passed - certificate unlocked!' : 'Not this time.'
       ),
       el('p', 'results-score', `${earned} of ${total}`),
       el('p', 'results-sub', `answers correct · ${quiz.passMark} needed to pass`),
@@ -226,7 +226,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
         'p',
         'results-note',
         passed
-          ? 'Every source type, one quiz — you have earned this.'
+          ? 'Every source type, one quiz - you have earned this.'
           : 'No penalty for another go. Every retry is revision, and the questions change.'
       )
     );
@@ -262,7 +262,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
 
     const back = el('button', 'btn-quiet', '‹ Back');
     back.type = 'button';
-    back.title = 'Leave the level — your progress is saved';
+    back.title = 'Leave the level - your progress is saved';
     back.addEventListener('click', onExit);
 
     const restart = el('button', 'btn-quiet', '↺');

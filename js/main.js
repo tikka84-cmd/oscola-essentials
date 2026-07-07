@@ -134,7 +134,7 @@ async function init() {
 
   history.replaceState({ view: 'home' }, '');
 
-  // If the student closed the tab mid-level, drop them straight back in —
+  // If the student closed the tab mid-level, drop them straight back in -
   // but only if the checkpoint still matches the level's current content.
   const checkpoint = progress.inProgress;
   if (checkpoint) {

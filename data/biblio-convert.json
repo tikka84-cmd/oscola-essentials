@@ -8,7 +8,7 @@
       "intro": [
         {
           "title": "Your essay's footnotes",
-          "body": "Here is the foot of an essay page — superscript numbers and all. Across this strand you will turn these footnotes into a finished bibliography: first converting each entry, then (next level) putting the whole thing in order.",
+          "body": "Here is the foot of an essay page - superscript numbers and all. Across this strand you will turn these footnotes into a finished bibliography: first converting each entry, then (next level) putting the whole thing in order.",
           "footnotes": [
             "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011) 58.",
             "*Corr v IBC Vehicles* [2008] UKHL 13 [43].",
@@ -20,28 +20,28 @@
           "title": "The changes",
           "body": "Converting a footnote is mostly small, mechanical changes:",
           "list": [
-            "Numbers vanish — the superscripts are footnote furniture, not part of the reference",
-            "Authors flip — Timothy Endicott becomes Endicott T",
-            "Cases lose their italics — *Corr v IBC Vehicles* becomes Corr v IBC Vehicles",
-            "Pinpoints drop — no page numbers, paragraphs or sections in the bibliography"
+            "Numbers vanish - the superscripts are footnote furniture, not part of the reference",
+            "Authors flip - Timothy Endicott becomes Endicott T",
+            "Cases lose their italics - *Corr v IBC Vehicles* becomes Corr v IBC Vehicles",
+            "Pinpoints drop - no page numbers, paragraphs or sections in the bibliography"
           ]
         }
       ],
-      "outro": "Multiple works by one author, works with no author, EU cases — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section has the ordering rules when you need them. Next level: putting your converted entries in order.",
+      "outro": "Multiple works by one author, works with no author, EU cases - the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section has the ordering rules when you need them. Next level: putting your converted entries in order.",
       "questions": [
         {
           "id": "bc1-q0",
           "type": "choice",
           "prompt": "Footnotes carry superscript numbers. What happens to those numbers in the bibliography?",
           "options": [
-            { "text": "They disappear — the bibliography is one alphabetical list, with no numbers" },
+            { "text": "They disappear - the bibliography is one alphabetical list, with no numbers" },
             {
               "text": "They carry over, so the reader can match entries to footnotes",
               "explain": "The numbers belong to the footnotes alone. The bibliography is a fresh, unnumbered list, ordered alphabetically."
             },
             {
               "text": "They set the order of the bibliography",
-              "explain": "A common mistake — the bibliography is never in citation order. It is alphabetical, and the numbers vanish."
+              "explain": "A common mistake - the bibliography is never in citation order. It is alphabetical, and the numbers vanish."
             }
           ],
           "correct": 0,
@@ -52,7 +52,7 @@
           "id": "bc1-q1",
           "type": "gapfill",
           "teach": {
-            "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
+            "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the surname comes first, followed by the author's initial(s) - not their first name.",
             "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).\nBibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
           },
           "footnotes": [
@@ -61,7 +61,7 @@
               "text": "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440, 442."
             }
           ],
-          "prompt": "Convert footnote 4 — Paul Craig's article. Complete the bibliography entry.",
+          "prompt": "Convert footnote 4 - Paul Craig's article. Complete the bibliography entry.",
           "template": "___, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
           "options": [
             { "text": "Craig P" },
@@ -75,8 +75,8 @@
             }
           ],
           "correct": 0,
-          "explain": "In the bibliography, the surname comes first, followed by the author's initial(s) — not their first name.",
-          "ruleRef": { "label": "Journal articles — general guidance" }
+          "explain": "In the bibliography, the surname comes first, followed by the author's initial(s) - not their first name.",
+          "ruleRef": { "label": "Journal articles - general guidance" }
         },
         {
           "id": "bc1-q4",
@@ -89,18 +89,18 @@
           ],
           "prompt": "Footnote 4 pinpointed page 442. What does your bibliography entry end with?",
           "options": [
-            { "text": "440. — the first page only" },
+            { "text": "440. - the first page only" },
             {
-              "text": "440, 442. — keep the pinpoint",
+              "text": "440, 442. - keep the pinpoint",
               "explain": "Pinpoints are for footnotes. The bibliography lists the article itself, ending at its first page: 440."
             },
             {
-              "text": "442. — the page you actually used",
+              "text": "442. - the page you actually used",
               "explain": "The bibliography points at the whole article, so it ends with the first page: 440."
             }
           ],
           "correct": 0,
-          "explain": "Bibliography entries drop pinpoints — the entry ends at the first page of the article.",
+          "explain": "Bibliography entries drop pinpoints - the entry ends at the first page of the article.",
           "ruleRef": { "label": "Creating a bibliography" }
         },
         {
@@ -112,16 +112,16 @@
             { "text": "Corr v IBC Vehicles [2008] UKHL 13" },
             {
               "text": "*Corr v IBC Vehicles* [2008] UKHL 13",
-              "explain": "Italics are for the text and footnotes — case names lose them in the bibliography."
+              "explain": "Italics are for the text and footnotes - case names lose them in the bibliography."
             },
             {
               "text": "Corr v IBC Vehicles [2008] UKHL 13 [43]",
-              "explain": "No italics is right — but the paragraph pinpoint [43] drops too."
+              "explain": "No italics is right - but the paragraph pinpoint [43] drops too."
             }
           ],
           "correct": 0,
           "explain": "Case names lose their italics in the bibliography, and pinpoints drop.",
-          "ruleRef": { "label": "Cases — general guidance" }
+          "ruleRef": { "label": "Cases - general guidance" }
         },
         {
           "id": "bc1-q3",
@@ -140,7 +140,7 @@
             }
           ],
           "correct": 0,
-          "explain": "In the Table of Legislation, do not include section or sub-section information — just the statute.",
+          "explain": "In the Table of Legislation, do not include section or sub-section information - just the statute.",
           "ruleRef": { "label": "Table of legislation" }
         },
         {
@@ -151,7 +151,7 @@
           "fragments": ["Endicott T,", "*Administrative Law*", "(2nd edn, OUP 2011)."],
           "distractors": ["Timothy Endicott,", "58."],
           "explain": "The author flips to surname-first, and the page pinpoint drops: Endicott T, *Administrative Law* (2nd edn, OUP 2011).",
-          "ruleRef": { "label": "Books — general guidance" }
+          "ruleRef": { "label": "Books - general guidance" }
         },
         {
           "id": "bc1-q6",
@@ -161,7 +161,7 @@
             { "text": "Human Rights Act 1998." },
             {
               "text": "Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).",
-              "explain": "Close — but the author flips: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
+              "explain": "Close - but the author flips: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
             },
             {
               "text": "*Corr v IBC Vehicles* [2008] UKHL 13.",
@@ -169,7 +169,7 @@
             }
           ],
           "correct": 0,
-          "explain": "Statutes pass through unchanged — no author to flip, no italics to lose. Books flip their authors; cases lose their italics.",
+          "explain": "Statutes pass through unchanged - no author to flip, no italics to lose. Books flip their authors; cases lose their italics.",
           "ruleRef": { "label": "Creating a bibliography" }
         }
       ]

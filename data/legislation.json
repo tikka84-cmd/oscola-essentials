@@ -8,7 +8,7 @@
       "intro": [
         {
           "title": "The easiest citation in OSCOLA",
-          "body": "Statutes (Acts of Parliament) get the simplest citation in the whole system: the short title and the year. No author, no italics, no brackets — and a full stop to close.",
+          "body": "Statutes (Acts of Parliament) get the simplest citation in the whole system: the short title and the year. No author, no italics, no brackets - and a full stop to close.",
           "example": "Human Rights Act 1998."
         },
         {
@@ -18,15 +18,15 @@
         },
         {
           "title": "Two tricks worth knowing",
-          "body": "First: if your sentence already gives the statute's name, the relevant section and the year, you don't need a footnote at all. Second: citing the same Act repeatedly? Flag an abbreviation after the first full citation — Human Rights Act 1998 (HRA 1998) — and from then on, HRA 1998 is all you need."
+          "body": "First: if your sentence already gives the statute's name, the relevant section and the year, you don't need a footnote at all. Second: citing the same Act repeatedly? Flag an abbreviation after the first full citation - Human Rights Act 1998 (HRA 1998) - and from then on, HRA 1998 is all you need."
         },
         {
           "title": "One more shape to recognise",
-          "body": "Statutes have a junior sibling: statutory instruments (SIs) — secondary legislation, met as Orders, Regulations or Rules. Their citation is the title and year, then a comma and the SI number. You mostly just need to recognise the shape.",
+          "body": "Statutes have a junior sibling: statutory instruments (SIs) - secondary legislation, met as Orders, Regulations or Rules. Their citation is the title and year, then a comma and the SI number. You mostly just need to recognise the shape.",
           "example": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617."
         }
       ],
-      "outro": "Statutes divide further — subsections, schedules, parts — and SIs have pinpoints of their own (reg, r, art). When you need one, the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has each recipe ready, and you now know how to read them.",
+      "outro": "Statutes divide further - subsections, schedules, parts - and SIs have pinpoints of their own (reg, r, art). When you need one, the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) has each recipe ready, and you now know how to read them.",
       "questions": [
         {
           "id": "ls-q1",
@@ -36,16 +36,16 @@
             { "text": "Human Rights Act 1998." },
             {
               "text": "*Human Rights Act 1998*.",
-              "explain": "Italics are for case names — statutes stay in plain text."
+              "explain": "Italics are for case names - statutes stay in plain text."
             },
             {
               "text": "Human Rights Act (1998).",
-              "explain": "No brackets around the year — the short title and year run together: Human Rights Act 1998."
+              "explain": "No brackets around the year - the short title and year run together: Human Rights Act 1998."
             }
           ],
           "correct": 0,
           "explain": "Statutes are cited by their short title and year, in plain text, with a full stop to close.",
-          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+          "ruleRef": { "label": "Legislation - creating a footnote for a statute" }
         },
         {
           "id": "ls-q2",
@@ -65,7 +65,7 @@
           ],
           "correct": 0,
           "explain": "Insert a comma after the year, then the abbreviation and the number: , s 7.",
-          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+          "ruleRef": { "label": "Legislation - creating a footnote for a statute" }
         },
         {
           "id": "ls-q3",
@@ -75,7 +75,7 @@
             { "text": "Only sentence B" },
             {
               "text": "Only sentence A",
-              "explain": "Sentence A already names the statute, the section and the year in the text — no footnote needed. It is the vaguer sentence B that needs the citation."
+              "explain": "Sentence A already names the statute, the section and the year in the text - no footnote needed. It is the vaguer sentence B that needs the citation."
             },
             {
               "text": "Both sentences",
@@ -84,7 +84,7 @@
           ],
           "correct": 0,
           "explain": "If the name of the statute, the relevant section and the year appear in your text, no footnote is needed. Sentence B names nothing, so the reader needs the footnote.",
-          "ruleRef": { "label": "Legislation — general guidance" }
+          "ruleRef": { "label": "Legislation - general guidance" }
         },
         {
           "id": "ls-q4",
@@ -93,7 +93,7 @@
           "options": [
             { "text": "Alert your reader: put (HRA 1998) after the first full citation" },
             {
-              "text": "Nothing — everyone knows what HRA means",
+              "text": "Nothing - everyone knows what HRA means",
               "explain": "Even famous abbreviations must be flagged: give the full title once, with (HRA 1998) after it."
             },
             {
@@ -102,8 +102,8 @@
             }
           ],
           "correct": 0,
-          "explain": "The first time you cite a statute, use the short title and year and put the abbreviation in brackets afterwards — Human Rights Act 1998 (HRA 1998). After that, the abbreviation is enough.",
-          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+          "explain": "The first time you cite a statute, use the short title and year and put the abbreviation in brackets afterwards - Human Rights Act 1998 (HRA 1998). After that, the abbreviation is enough.",
+          "ruleRef": { "label": "Legislation - creating a footnote for a statute" }
         },
         {
           "id": "ls-q5",
@@ -118,12 +118,12 @@
             },
             {
               "text": "Human Rights Act (HRA)",
-              "explain": "The flagging is done — later footnotes just use the abbreviated form: HRA 1998."
+              "explain": "The flagging is done - later footnotes just use the abbreviated form: HRA 1998."
             }
           ],
           "correct": 0,
           "explain": "Once flagged, use the abbreviated form with the year: HRA 1998.",
-          "ruleRef": { "label": "Legislation — creating a footnote for a statute" }
+          "ruleRef": { "label": "Legislation - creating a footnote for a statute" }
         },
         {
           "id": "ls-q6",
@@ -133,7 +133,7 @@
             { "text": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617." },
             {
               "text": "Human Rights Act 1998.",
-              "explain": "Short title and year alone is a statute — an Act of Parliament."
+              "explain": "Short title and year alone is a statute - an Act of Parliament."
             },
             {
               "text": "*Corr v IBC Vehicles* [2008] UKHL 13.",
@@ -142,7 +142,7 @@
           ],
           "correct": 0,
           "explain": "The giveaway is the SI number after the comma: SIs are numbered consecutively through the year, so SI 2007/3617 is the 3,617th of 2007.",
-          "ruleRef": { "label": "Legislation — creating a footnote for a statutory instrument" }
+          "ruleRef": { "label": "Legislation - creating a footnote for a statutory instrument" }
         }
       ]
     }

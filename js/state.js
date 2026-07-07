@@ -27,7 +27,7 @@ function save(progress) {
   try {
     localStorage.setItem(KEY, JSON.stringify(progress));
   } catch {
-    // Storage unavailable (private browsing quotas etc.) — play on without saving.
+    // Storage unavailable (private browsing quotas etc.) - play on without saving.
   }
 }
 
@@ -57,7 +57,7 @@ export function clearCheckpoint(progress) {
   save(progress);
 }
 
-// Final quiz results. Only the score and pass state are kept —
+// Final quiz results. Only the score and pass state are kept -
 // never the student's name, which exists only while the certificate
 // is on screen.
 export function recordQuizResult(progress, earned, total, passMark) {
@@ -80,13 +80,13 @@ export function resetAllProgress() {
   try {
     localStorage.removeItem(KEY);
   } catch {
-    // Nothing to do — storage was unavailable anyway.
+    // Nothing to do - storage was unavailable anyway.
   }
 }
 
 export function recordLevelResult(progress, levelId, earned, total) {
   const existing = progress.levels[levelId];
-  // A best score only carries over if the level still has the same total —
+  // A best score only carries over if the level still has the same total -
   // otherwise the content has changed and the old score is meaningless.
   const best =
     existing && existing.total === total ? Math.max(existing.best, earned) : earned;

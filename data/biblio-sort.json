@@ -8,14 +8,14 @@
       "intro": [
         {
           "title": "From footnotes to finished list",
-          "body": "You converted the entries — now assemble the bibliography itself. Two more sources turned up in the essay along the way: a second case and a statutory instrument. By the end of this level you will have shelved all six, in the right sections, in the right order."
+          "body": "You converted the entries - now assemble the bibliography itself. Two more sources turned up in the essay along the way: a second case and a statutory instrument. By the end of this level you will have shelved all six, in the right sections, in the right order."
         },
         {
           "title": "The alphabet, lawyer-style",
-          "body": "Within each section, everything runs alphabetically — but each section has its own idea of the alphabet. Cases file by the first major word of the case name, so Re Farquar's Estate sits under F as 'Farquar's Estate, Re'. Legislation runs in two tiers: statutes first (alphabetically), then any statutory instruments after them. Secondary sources file by author surname. Never, ever by footnote number."
+          "body": "Within each section, everything runs alphabetically - but each section has its own idea of the alphabet. Cases file by the first major word of the case name, so Re Farquar's Estate sits under F as 'Farquar's Estate, Re'. Legislation runs in two tiers: statutes first (alphabetically), then any statutory instruments after them. Secondary sources file by author surname. Never, ever by footnote number."
         }
       ],
-      "outro": "Hansard debates go in date order, repeat authors get a double dash, and EU cases can take a list of their own — the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section covers the special cases. That's the whole journey: footnotes in, bibliography out.",
+      "outro": "Hansard debates go in date order, repeat authors get a double dash, and EU cases can take a list of their own - the [OSCOLA Quick Guide](https://libguides.liverpool.ac.uk/referencing/oscola_quickguide) bibliography section covers the special cases. That's the whole journey: footnotes in, bibliography out.",
       "questions": [
         {
           "id": "bs1-q1",
@@ -35,32 +35,32 @@
             {
               "text": "Corr v IBC Vehicles [2008] UKHL 13",
               "bucket": "Table of Cases",
-              "explain": "A case — plain text now, exactly as you converted it."
+              "explain": "A case - plain text now, exactly as you converted it."
             },
             {
               "text": "Human Rights Act 1998",
               "bucket": "Table of Legislation",
-              "explain": "A statute — into the Table of Legislation, section pinpoint long gone."
+              "explain": "A statute - into the Table of Legislation, section pinpoint long gone."
             },
             {
               "text": "Chapman v UK (2001) 33 EHRR 18",
               "bucket": "Table of Cases",
-              "explain": "The essay's second case — Table of Cases."
+              "explain": "The essay's second case - Table of Cases."
             },
             {
               "text": "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166",
               "bucket": "Table of Legislation",
-              "explain": "An Order is a statutory instrument — legislation, and it will sit after the statutes."
+              "explain": "An Order is a statutory instrument - legislation, and it will sit after the statutes."
             },
             {
               "text": "Endicott T, *Administrative Law* (2nd edn, OUP 2011)",
               "bucket": "Secondary Sources",
-              "explain": "A book — Secondary Sources, author duly flipped."
+              "explain": "A book - Secondary Sources, author duly flipped."
             },
             {
               "text": "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440",
               "bucket": "Secondary Sources",
-              "explain": "A journal article — Secondary Sources."
+              "explain": "A journal article - Secondary Sources."
             }
           ],
           "explain": "Cases, then legislation (statutes and SIs), then books and articles as Secondary Sources.",
@@ -74,7 +74,7 @@
             { "text": "Under G, as 'G (A Child), Re'" },
             {
               "text": "Under R, for 'Re'",
-              "explain": "'Re' is not a major word — the case files by the first major word, here the initial G."
+              "explain": "'Re' is not a major word - the case files by the first major word, here the initial G."
             },
             {
               "text": "Under A, for 'A Child'",
@@ -89,12 +89,12 @@
           "id": "bs1-q4",
           "type": "build",
           "layout": "vertical",
-          "prompt": "Order your Table of Cases. (Corr was footnote 2, Chapman came later — does that matter?)",
+          "prompt": "Order your Table of Cases. (Corr was footnote 2, Chapman came later - does that matter?)",
           "fragments": [
             "Chapman v UK (2001) 33 EHRR 18.",
             "Corr v IBC Vehicles [2008] UKHL 13."
           ],
-          "explain": "Alphabetical by first major word — Chapman before Corr. Footnote order and date never come into it.",
+          "explain": "Alphabetical by first major word - Chapman before Corr. Footnote order and date never come into it.",
           "ruleRef": { "label": "Table of cases" }
         },
         {
@@ -102,14 +102,14 @@
           "type": "build",
           "layout": "vertical",
           "teach": {
-            "body": "The Table of Legislation has two tiers: statutes first, in alphabetical order, then any statutory instruments after them. An SI always follows the statutes — whatever letter its title starts with."
+            "body": "The Table of Legislation has two tiers: statutes first, in alphabetical order, then any statutory instruments after them. An SI always follows the statutes - whatever letter its title starts with."
           },
           "prompt": "Order your Table of Legislation. (One is a statute, one is a statutory instrument.)",
           "fragments": [
             "Human Rights Act 1998.",
             "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166."
           ],
-          "explain": "Statutes come first — the Human Rights Act (a statute) leads, then the Penalties Order (an SI) follows. Not by first letter: the SI comes after the statute even though P comes before H.",
+          "explain": "Statutes come first - the Human Rights Act (a statute) leads, then the Penalties Order (an SI) follows. Not by first letter: the SI comes after the statute even though P comes before H.",
           "ruleRef": { "label": "Table of legislation" }
         },
         {
@@ -117,9 +117,9 @@
           "type": "build",
           "layout": "vertical",
           "teach": {
-            "body": "The finale brings it all together: section headings in order, each entry in the right section, each section in its own alphabetical order — statutes before statutory instruments, cases by first major word, secondary sources by surname."
+            "body": "The finale brings it all together: section headings in order, each entry in the right section, each section in its own alphabetical order - statutes before statutory instruments, cases by first major word, secondary sources by surname."
           },
-          "prompt": "Build the entire bibliography — headings and all six entries.",
+          "prompt": "Build the entire bibliography - headings and all six entries.",
           "fragments": [
             "Table of Cases",
             "Chapman v UK (2001) 33 EHRR 18.",
@@ -142,11 +142,11 @@
             { "text": "In alphabetical order by the first major word of its title" },
             {
               "text": "At the very end of the section",
-              "explain": "No-author works join the alphabet like everything else — filed by the first major word of the title."
+              "explain": "No-author works join the alphabet like everything else - filed by the first major word of the title."
             },
             {
               "text": "Under 'Anonymous'",
-              "explain": "OSCOLA never invents an author — the title itself files the work, by its first major word."
+              "explain": "OSCOLA never invents an author - the title itself files the work, by its first major word."
             }
           ],
           "correct": 0,
