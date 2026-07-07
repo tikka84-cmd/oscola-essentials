@@ -1,8 +1,10 @@
-# Cite Right (working title)
+# OSCOLA Essentials
 
-A web-based game teaching University of Liverpool law students OSCOLA legal
-referencing (5th edition), in short approachable bursts. Built as a
-self-contained static web app for hosting on Netlify.
+A web-based game for learning OSCOLA legal referencing (5th edition) in short,
+approachable bursts — for anyone starting out with legal citation. Built as a
+self-contained static web app for hosting on Netlify. It uses the University of
+Liverpool OSCOLA Quick Guide as its source of truth, but is not exclusive to
+Liverpool students.
 
 The single source of truth for every rule, example and correct answer is the
 **OSCOLA Quick Guide (5th edition)** in [oscola-quick-guide.md](oscola-quick-guide.md).
