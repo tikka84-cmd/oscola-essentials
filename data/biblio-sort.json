@@ -14,10 +14,9 @@
           "title": "How each table is ordered",
           "body": "Within each section everything runs alphabetically - but each section has its own idea of the alphabet:",
           "bullets": [
-            "**Cases** - by the first major word of the case name, so Re Farquar's Estate sits under **F** as 'Farquar's Estate, Re'",
-            "**Legislation** - two tiers: **statutes first** (alphabetically), then any statutory instruments after them",
-            "**Secondary sources** - by **author surname**",
-            "Never, ever by footnote number"
+            "**Cases** - by the first major word of the case name (Re Farquar's Estate files under **F**), never by the order you cited them in",
+            "**Legislation** - **statutes first**, then statutory instruments after them, even when the SI's title would sort earlier",
+            "**Secondary sources** - by **author surname**"
           ]
         }
       ],
@@ -54,9 +53,9 @@
               "explain": "The essay's second case - Table of Cases."
             },
             {
-              "text": "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166",
+              "text": "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617",
               "bucket": "Table of Legislation",
-              "explain": "An Order is a statutory instrument - legislation, and it will sit after the statutes."
+              "explain": "An SI is legislation too - it goes in the Table of Legislation, after the statutes."
             },
             {
               "text": "Endicott T, *Administrative Law* (2nd edn, OUP 2011)",
@@ -92,54 +91,36 @@
           "ruleRef": { "label": "Table of cases" }
         },
         {
-          "id": "bs1-q4",
+          "id": "bs1-build",
           "type": "build",
-          "layout": "vertical",
-          "prompt": "Order your Table of Cases. (Corr was footnote 2, Chapman came later - does that matter?)",
-          "fragments": [
-            "Chapman v UK (2001) 33 EHRR 18.",
-            "Corr v IBC Vehicles [2008] UKHL 13."
-          ],
-          "explain": "Alphabetical by first major word - Chapman before Corr. Footnote order and date never come into it.",
-          "ruleRef": { "label": "Table of cases" }
-        },
-        {
-          "id": "bs1-q4b",
-          "type": "build",
-          "layout": "vertical",
           "teach": {
-            "body": "The Table of Legislation has two tiers: **statutes first**, in alphabetical order, then any **statutory instruments after them**. An SI always follows the statutes - **whatever letter its title starts with**."
+            "body": "Now put it all together, one section at a time. Each section in its own order: **cases** by first major word, **statutes before statutory instruments**, **secondary sources** by surname. Watch the bibliography build as you go."
           },
-          "prompt": "Order your Table of Legislation. (One is a statute, one is a statutory instrument.)",
-          "fragments": [
-            "Human Rights Act 1998.",
-            "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166."
+          "prompt": "Build the whole bibliography, section by section.",
+          "sections": [
+            {
+              "heading": "Table of Cases",
+              "fragments": [
+                "Chapman v UK (2001) 33 EHRR 18.",
+                "Corr v IBC Vehicles [2008] UKHL 13."
+              ]
+            },
+            {
+              "heading": "Table of Legislation",
+              "fragments": [
+                "Human Rights Act 1998.",
+                "The Compulsory Purchase (Inquiries Procedure) Rules 2007, SI 2007/3617."
+              ]
+            },
+            {
+              "heading": "Secondary Sources",
+              "fragments": [
+                "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
+                "Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
+              ]
+            }
           ],
-          "explain": "Statutes come first - the Human Rights Act (a statute) leads, then the Penalties Order (an SI) follows. Not by first letter: the SI comes after the statute even though P comes before H.",
-          "ruleRef": { "label": "Table of legislation" }
-        },
-        {
-          "id": "bs1-q5",
-          "type": "build",
-          "layout": "vertical",
-          "teach": {
-            "body": "The finale brings it all together: **section headings in order**, each entry in the **right section**, each section in its own **alphabetical order** - statutes before statutory instruments, cases by first major word, secondary sources by surname."
-          },
-          "prompt": "Build the entire bibliography, exactly as it would appear at the end of the essay.",
-          "hint": "Headings first, then each entry beneath its heading. Tap or drag - tap a placed piece to put it back.",
-          "headings": ["Table of Cases", "Table of Legislation", "Secondary Sources"],
-          "fragments": [
-            "Table of Cases",
-            "Chapman v UK (2001) 33 EHRR 18.",
-            "Corr v IBC Vehicles [2008] UKHL 13.",
-            "Table of Legislation",
-            "Human Rights Act 1998.",
-            "Penalties for Disorderly Behaviour (Amendment of Minimum Age) Order 2004, SI 2004/3166.",
-            "Secondary Sources",
-            "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
-            "Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
-          ],
-          "explain": "Cases (Chapman, Corr), then legislation (the statute, then the SI), then secondary sources by surname (Craig, Endicott). That is a complete, correct bibliography - the whole journey, footnotes in, bibliography out.",
+          "explain": "Cases by first major word (Chapman before Corr, not the order you cited them). Legislation with the statute first, then the SI - even though 'Compulsory' would sort before 'Human'. Secondary sources by surname (Craig before Endicott). That is a complete, correct bibliography.",
           "ruleRef": { "label": "Creating a bibliography" }
         }
       ]

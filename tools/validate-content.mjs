@@ -145,15 +145,25 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
           checkRich(where, q.template);
           break;
         case 'build':
-          if (!Array.isArray(q.fragments) || q.fragments.length < 2) {
-            problem(where, 'build needs at least two "fragments"');
-          }
-          for (const f of q.fragments ?? []) checkRich(where, f);
-          for (const d of q.distractors ?? []) checkRich(where, d);
-          for (const h of q.headings ?? []) {
-            if (!q.fragments?.includes(h)) {
-              problem(where, `heading "${h}" is not one of the fragments`);
+          if (q.sections) {
+            if (!Array.isArray(q.sections) || q.sections.length < 1) {
+              problem(where, 'sectioned build needs at least one "section"');
             }
+            for (const s of q.sections ?? []) {
+              if (!s.heading) problem(where, 'build section missing "heading"');
+              checkRich(where, s.heading);
+              if (!Array.isArray(s.fragments) || s.fragments.length < 1) {
+                problem(where, `build section "${s.heading}" needs "fragments"`);
+              }
+              for (const f of s.fragments ?? []) checkRich(where, f);
+              for (const d of s.distractors ?? []) checkRich(where, d);
+            }
+          } else {
+            if (!Array.isArray(q.fragments) || q.fragments.length < 2) {
+              problem(where, 'build needs at least two "fragments"');
+            }
+            for (const f of q.fragments ?? []) checkRich(where, f);
+            for (const d of q.distractors ?? []) checkRich(where, d);
           }
           checkRich(where, q.hint);
           for (const field of q.brief ?? []) {
@@ -226,19 +236,21 @@ if (registry.capstone) {
       for (const id of quiz.pool ?? []) {
         if (!questionIds.has(id)) problem(qWhere, `pool references unknown question id "${id}"`);
       }
-      // Sort questions score multiple points, which would break the
-      // one-point-per-question pass mark.
-      const sortIds = new Set();
+      // Multi-point questions (sort, sectioned build) would break the
+      // one-point-per-question pass mark, so the pool must not include them.
+      const multiPointIds = new Set();
       for (const mod of allModules.filter((m) => m.dataFile && m.status === 'ready')) {
         const content = await loadJSON(mod.dataFile);
         for (const level of content.levels ?? []) {
           for (const q of level.questions ?? []) {
-            if (q.type === 'sort') sortIds.add(q.id);
+            if (q.type === 'sort' || (q.type === 'build' && q.sections)) multiPointIds.add(q.id);
           }
         }
       }
       for (const id of quiz.pool ?? []) {
-        if (sortIds.has(id)) problem(qWhere, `pool must not contain sort questions ("${id}")`);
+        if (multiPointIds.has(id)) {
+          problem(qWhere, `pool must not contain multi-point questions ("${id}")`);
+        }
       }
     } catch (err) {
       problem(registry.capstone.dataFile, `cannot load: ${err.message}`);

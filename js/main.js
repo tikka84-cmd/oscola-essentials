@@ -42,12 +42,29 @@ async function init() {
 
   // Index levels and questions for routing and the final quiz.
   const levelById = new Map();
+  const levelOwner = new Map(); // level id -> its module entry
   const questionById = new Map();
   for (const entry of readyEntries) {
     for (const level of moduleData.get(entry.id).levels) {
       levelById.set(level.id, level);
+      levelOwner.set(level.id, entry);
       for (const q of level.questions) questionById.set(q.id, q);
     }
+  }
+
+  // After finishing a level: if its module has a later level still to do,
+  // return to that module's screen so the next piece is right there;
+  // otherwise (last level, single-level module, or Foundations) go home.
+  function afterLevel(levelId) {
+    const owner = levelOwner.get(levelId);
+    if (owner && owner.id !== registry.start.id) {
+      const levels = moduleData.get(owner.id).levels;
+      const idx = levels.findIndex((l) => l.id === levelId);
+      if (idx > -1 && idx < levels.length - 1) {
+        return navigate({ view: 'module', id: owner.id });
+      }
+    }
+    return navigate({ view: 'home' });
   }
 
   const quizSpec = registry.capstone ? await loadJSON(registry.capstone.dataFile) : null;
@@ -84,7 +101,7 @@ async function init() {
           progress,
           mount,
           onExit: () => history.back(),
-          onDone: () => navigate({ view: 'home' }),
+          onDone: () => afterLevel(level.id),
         });
         return;
       }

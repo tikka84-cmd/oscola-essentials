@@ -558,18 +558,41 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .build-answer-vertical .chip { text-align: left; border-radius: 8px; }
 
-/* section headings look structural, not like entries */
-.chip-heading {
-  font-family: var(--sans);
+/* sectioned build: assemble a bibliography one section at a time */
+.biblio-built:not(:empty) {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 6px 16px 12px;
+  margin-bottom: 16px;
+}
+.biblio-section { margin-top: 12px; }
+.biblio-section:first-child { margin-top: 6px; }
+.biblio-heading {
   font-weight: 800;
   color: var(--navy);
-  background: var(--paper);
-  border-color: var(--navy);
-  border-radius: 8px;
+  margin: 0 0 6px;
+  font-size: 0.95rem;
 }
-.build-answer .chip.chip-heading { background: var(--paper); border-color: var(--navy); }
-.build-answer-vertical .chip-heading { margin-top: 8px; }
-.build-answer-vertical .chip-heading:first-child { margin-top: 0; }
+.biblio-entry {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  margin: 0 0 6px 0;
+  padding-left: 20px;
+  text-indent: -20px;
+}
+.biblio-heading-live {
+  font-size: 1.05rem;
+  margin: 4px 0 2px;
+}
+.sectioned-count {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+}
 
 .build-pool {
   display: flex;

@@ -7,7 +7,9 @@
 import { el, renderRich, shuffle } from './format.js';
 
 export function maxPoints(question) {
-  return question.type === 'sort' ? question.items.length : 1;
+  if (question.type === 'sort') return question.items.length;
+  if (question.type === 'build' && question.sections) return question.sections.length;
+  return 1;
 }
 
 export function renderQuestion(question, mount, callbacks) {
@@ -161,64 +163,31 @@ function renderGapfill(question, mount, { onResult }) {
 }
 
 // ---------- build ----------
-// question.fragments is the correct sequence; optional question.distractors.
-// Pieces can be tapped (append / send back) or dragged, including dragging
-// to reorder within the answer row. The answer order is always read from
-// the DOM, so both interactions stay in sync.
+// A tray of shuffled fragments the student orders by tap (append / send back)
+// or drag (including reordering). The answer order is always read from the
+// DOM, so both interactions stay in sync. Returns { answerRow, pool, read,
+// lock } so both the plain build and the sectioned build can reuse it.
 
-function renderBuild(question, mount, { onResult }) {
-  mount.append(promptBlock(question));
-
-  if (question.brief?.length) {
-    const card = el('div', 'brief');
-    card.append(el('p', 'brief-title', 'Source details'));
-    for (const field of question.brief) {
-      const row = el('p', 'brief-row');
-      row.append(
-        el('span', 'brief-label', renderRich(field.label) + ':'),
-        el('span', 'brief-value', ' ' + renderRich(field.value))
-      );
-      card.append(row);
-    }
-    mount.append(card);
-  }
-
-  const answerRow = el('div', `build-answer ${question.layout === 'vertical' ? 'build-answer-vertical' : ''}`);
+function buildTray({ fragments, distractors = [], vertical, onChange }) {
+  const answerRow = el('div', `build-answer ${vertical ? 'build-answer-vertical' : ''}`);
   const pool = el('div', 'build-pool');
   const textOf = new Map();
-  let checked = false;
+  let locked = false;
   let dragging = null;
 
-  const checkBtn = el('button', 'btn btn-check', 'Check');
-  checkBtn.type = 'button';
-  checkBtn.disabled = true;
-
-  function refresh() {
-    checkBtn.disabled = checked || !answerRow.querySelector('.chip');
-  }
-
-  const allChips = shuffle([
-    ...question.fragments,
-    ...(question.distractors ?? []),
-  ]);
-
-  for (const text of allChips) {
+  for (const text of shuffle([...fragments, ...distractors])) {
     const chip = el('button', 'chip', renderRich(text));
     chip.type = 'button';
-    textOf.set(chip, text);
     chip.draggable = true;
-    // Section headings (e.g. "Table of Cases") look structural, not like
-    // entries, so the pool never reads as one jumbled pile.
-    if (question.headings?.includes(text)) chip.classList.add('chip-heading');
+    textOf.set(chip, text);
 
     chip.addEventListener('click', () => {
-      if (checked) return;
+      if (locked) return;
       (chip.parentElement === pool ? answerRow : pool).append(chip);
-      refresh();
+      onChange?.();
     });
-
     chip.addEventListener('dragstart', (e) => {
-      if (checked) {
+      if (locked) {
         e.preventDefault();
         return;
       }
@@ -228,13 +197,12 @@ function renderBuild(question, mount, { onResult }) {
     chip.addEventListener('dragend', () => {
       dragging = null;
     });
-
     pool.append(chip);
   }
 
   function makeDropZone(zone, position) {
     zone.addEventListener('dragover', (e) => {
-      if (dragging && !checked) {
+      if (dragging && !locked) {
         e.preventDefault();
         zone.classList.add('drop-hover');
       }
@@ -242,12 +210,12 @@ function renderBuild(question, mount, { onResult }) {
     zone.addEventListener('dragleave', () => zone.classList.remove('drop-hover'));
     zone.addEventListener('drop', (e) => {
       zone.classList.remove('drop-hover');
-      if (!dragging || checked) return;
+      if (!dragging || locked) return;
       e.preventDefault();
       const before = position ? position(e) : null;
       if (before) zone.insertBefore(dragging, before);
       else zone.append(dragging);
-      refresh();
+      onChange?.();
     });
   }
 
@@ -255,18 +223,66 @@ function renderBuild(question, mount, { onResult }) {
   makeDropZone(answerRow, (e) =>
     [...answerRow.querySelectorAll('.chip')].find((c) => {
       const r = c.getBoundingClientRect();
-      return e.clientY < r.top || (e.clientY <= r.bottom && e.clientX < r.left + r.width / 2);
+      return vertical
+        ? e.clientY < r.top + r.height / 2
+        : e.clientY < r.top || (e.clientY <= r.bottom && e.clientX < r.left + r.width / 2);
     })
   );
 
+  return {
+    answerRow,
+    pool,
+    read: () => [...answerRow.querySelectorAll('.chip')].map((c) => textOf.get(c)),
+    hasPlaced: () => Boolean(answerRow.querySelector('.chip')),
+    lock: (correct) => {
+      locked = true;
+      answerRow.classList.add(correct ? 'build-correct' : 'build-wrong');
+    },
+  };
+}
+
+function briefCard(question, mount) {
+  if (!question.brief?.length) return;
+  const card = el('div', 'brief');
+  card.append(el('p', 'brief-title', 'Source details'));
+  for (const field of question.brief) {
+    const row = el('p', 'brief-row');
+    row.append(
+      el('span', 'brief-label', renderRich(field.label) + ':'),
+      el('span', 'brief-value', ' ' + renderRich(field.value))
+    );
+    card.append(row);
+  }
+  mount.append(card);
+}
+
+function renderBuild(question, mount, callbacks) {
+  // A build with `sections` assembles a document one section at a time.
+  if (question.sections) return renderSectionedBuild(question, mount, callbacks);
+
+  mount.append(promptBlock(question));
+  briefCard(question, mount);
+
+  const checkBtn = el('button', 'btn btn-check', 'Check');
+  checkBtn.type = 'button';
+  checkBtn.disabled = true;
+
+  const tray = buildTray({
+    fragments: question.fragments,
+    distractors: question.distractors,
+    vertical: question.layout === 'vertical',
+    onChange: () => {
+      checkBtn.disabled = !tray.hasPlaced();
+    },
+  });
+
   checkBtn.addEventListener('click', () => {
-    checked = true;
     checkBtn.disabled = true;
-    const attempt = [...answerRow.querySelectorAll('.chip')].map((c) => textOf.get(c));
+    const attempt = tray.read();
     const correct =
       attempt.length === question.fragments.length &&
       attempt.every((text, i) => text === question.fragments[i]);
-    answerRow.classList.add(correct ? 'build-correct' : 'build-wrong');
+    tray.lock(correct);
     mount.append(
       feedbackPanel({
         correct,
@@ -274,7 +290,7 @@ function renderBuild(question, mount, { onResult }) {
         question,
       })
     );
-    onResult({ earned: correct ? 1 : 0, max: 1 });
+    callbacks.onResult({ earned: correct ? 1 : 0, max: 1 });
   });
 
   mount.append(
@@ -283,10 +299,106 @@ function renderBuild(question, mount, { onResult }) {
       'build-hint',
       question.hint ?? 'Tap or drag the pieces into order. Tap a placed piece to put it back.'
     ),
-    answerRow,
-    pool,
+    tray.answerRow,
+    tray.pool,
     checkBtn
   );
+}
+
+// ---------- sectioned build ----------
+// question.sections: [{ heading, fragments, distractors }]. The student fills
+// one section at a time, watching the document build up. Scores one point per
+// section put in the right order. Works on touch, since each section is a
+// short tap-in-order build.
+
+function renderSectionedBuild(question, mount, { onResult }) {
+  mount.append(promptBlock(question));
+
+  const built = el('div', 'biblio-built');
+  const stage = el('div', 'sectioned-stage');
+  mount.append(built, stage);
+
+  let index = 0;
+  let earned = 0;
+
+  function renderBuilt() {
+    built.replaceChildren();
+    for (let i = 0; i < index; i++) {
+      const s = question.sections[i];
+      const block = el('div', 'biblio-section');
+      block.append(el('p', 'biblio-heading', renderRich(s.heading)));
+      for (const entry of s.fragments) block.append(el('p', 'biblio-entry', renderRich(entry)));
+      built.append(block);
+    }
+  }
+
+  function showSection() {
+    renderBuilt();
+    stage.replaceChildren();
+    if (index >= question.sections.length) return;
+
+    const section = question.sections[index];
+    stage.append(
+      el('p', 'sectioned-count', `Section ${index + 1} of ${question.sections.length}`),
+      el('p', 'biblio-heading biblio-heading-live', renderRich(section.heading)),
+      el('p', 'build-hint', 'Add these entries in the right order:')
+    );
+
+    const checkBtn = el('button', 'btn btn-check', 'Check');
+    checkBtn.type = 'button';
+    checkBtn.disabled = true;
+
+    const tray = buildTray({
+      fragments: section.fragments,
+      distractors: section.distractors,
+      vertical: true,
+      onChange: () => {
+        checkBtn.disabled = !tray.hasPlaced();
+      },
+    });
+
+    checkBtn.addEventListener('click', () => {
+      checkBtn.disabled = true;
+      const attempt = tray.read();
+      const correct =
+        attempt.length === section.fragments.length &&
+        attempt.every((text, i) => text === section.fragments[i]);
+      if (correct) earned += 1;
+      tray.lock(correct);
+
+      const note = el(
+        'div',
+        `sort-note ${correct ? 'feedback-correct' : 'feedback-wrong'}`,
+        correct
+          ? renderRich(randomPraise())
+          : renderRich(`The right order here is: ${section.fragments.join('  ·  ')}`)
+      );
+      stage.append(note);
+
+      index += 1;
+      if (index < question.sections.length) {
+        const next = el('button', 'btn btn-primary', 'Next section');
+        next.type = 'button';
+        next.addEventListener('click', showSection);
+        stage.append(next);
+      } else {
+        renderBuilt();
+        stage.replaceChildren();
+        mount.append(
+          feedbackPanel({
+            correct: earned === question.sections.length,
+            heading: `Bibliography complete - ${earned} of ${question.sections.length} sections in the right order.`,
+            question,
+          })
+        );
+        onResult({ earned, max: question.sections.length });
+      }
+    });
+
+    stage.append(tray.answerRow, tray.pool, checkBtn);
+  }
+
+  showSection();
 }
 
 // ---------- sort ----------
