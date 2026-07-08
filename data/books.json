@@ -51,21 +51,21 @@
         {
           "id": "bk-q2",
           "type": "choice",
-          "prompt": "In a footnote, which way round does the author's name go?",
+          "prompt": "How does a book's title appear in a footnote?",
           "options": [
-            { "text": "First name before surname: Timothy Endicott" },
+            { "text": "In italics: *Administrative Law*" },
             {
-              "text": "Surname before initials: Endicott T",
-              "explain": "That is the bibliography form. In footnotes, the first name comes before the surname."
+              "text": "In 'single quotation marks'",
+              "explain": "Quotation marks are for journal article titles. Book titles take italics."
             },
             {
-              "text": "Whichever you prefer, as long as you are consistent",
-              "explain": "This one is fixed: first name before surname in footnotes, surname and initials in the bibliography."
+              "text": "In plain text",
+              "explain": "Book titles are marked out - in italics."
             }
           ],
           "correct": 0,
-          "explain": "In footnotes the author's first name comes before their surname. (In the bibliography it flips: surname first, then initials.)",
-          "ruleRef": { "label": "Books - general guidance" }
+          "explain": "Book titles go in italics, like case names. Quotation marks are for article titles.",
+          "ruleRef": { "label": "Books - creating the footnote" }
         },
         {
           "id": "bk-q3",

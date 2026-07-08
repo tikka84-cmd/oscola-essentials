@@ -549,9 +549,27 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .build-correct { border: 1.5px solid var(--green); background: var(--green-soft); }
 .build-wrong { border: 1.5px solid var(--red); background: var(--red-soft); }
 
-/* vertical build: pieces stack like a real bibliography */
-.build-answer-vertical { flex-direction: column; align-items: stretch; }
+/* vertical build: pieces stack like a real bibliography page */
+.build-answer-vertical {
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--card);
+  padding: 16px 14px;
+}
 .build-answer-vertical .chip { text-align: left; border-radius: 8px; }
+
+/* section headings look structural, not like entries */
+.chip-heading {
+  font-family: var(--sans);
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--paper);
+  border-color: var(--navy);
+  border-radius: 8px;
+}
+.build-answer .chip.chip-heading { background: var(--paper); border-color: var(--navy); }
+.build-answer-vertical .chip-heading { margin-top: 8px; }
+.build-answer-vertical .chip-heading:first-child { margin-top: 0; }
 
 .build-pool {
   display: flex;

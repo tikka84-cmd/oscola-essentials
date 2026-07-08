@@ -232,6 +232,7 @@ export function renderHome({
     }
 
     const data = moduleData.get(mod.id);
+    const single = data.levels.length === 1;
     const doneCount = data.levels.filter((lv) => isLevelCompleted(progress, lv.id)).length;
     const card = el('button', 'card module-card module-ready');
     card.type = 'button';
@@ -242,11 +243,18 @@ export function renderHome({
         'span',
         `module-progress ${doneCount === data.levels.length ? 'module-progress-done' : ''}`,
         doneCount === data.levels.length
-          ? 'All levels complete ✓'
-          : `${doneCount}/${data.levels.length} levels`
+          ? single
+            ? 'Complete ✓'
+            : 'All levels complete ✓'
+          : single
+            ? `${data.levels[0].questions.length} questions · ~3 min`
+            : `${doneCount}/${data.levels.length} levels`
       )
     );
-    card.addEventListener('click', () => onOpenModule(mod));
+    // Single-level modules skip the menu screen and go straight into play.
+    card.addEventListener('click', () =>
+      single ? onPlayLevel(data.levels[0]) : onOpenModule(mod)
+    );
     return card;
   }
 }

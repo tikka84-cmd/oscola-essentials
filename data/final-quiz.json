@@ -3,20 +3,30 @@
   "title": "The final quiz",
   "pass": 8,
   "pick": 10,
+  "intro": [
+    {
+      "title": "One quiz, every skill",
+      "body": "Ten questions drawn from across the whole course - a different mix every attempt. No rule cards this time: it is a test.",
+      "bullets": [
+        "You need **8 of 10** to pass and earn your certificate",
+        "**No penalty for retrying** - and the questions change each time"
+      ]
+    }
+  ],
   "pool": [
     "f1-q1",
     "f1-q8",
-    "f2-q8",
+    "cr-q1",
     "cr-q4",
     "cw-q2",
     "cw-q3",
     "cw-q4",
     "cw-q6",
-    "cw-q7",
     "ls-q1",
     "ls-q2",
     "ls-q6",
     "bk-q1",
+    "bk-q2",
     "bk-q4",
     "bk-q6",
     "j-q1",

@@ -207,6 +207,9 @@ function renderBuild(question, mount, { onResult }) {
     chip.type = 'button';
     textOf.set(chip, text);
     chip.draggable = true;
+    // Section headings (e.g. "Table of Cases") look structural, not like
+    // entries, so the pool never reads as one jumbled pile.
+    if (question.headings?.includes(text)) chip.classList.add('chip-heading');
 
     chip.addEventListener('click', () => {
       if (checked) return;
@@ -275,7 +278,11 @@ function renderBuild(question, mount, { onResult }) {
   });
 
   mount.append(
-    el('p', 'build-hint', 'Tap or drag the pieces into order. Tap a placed piece to put it back.'),
+    el(
+      'p',
+      'build-hint',
+      question.hint ?? 'Tap or drag the pieces into order. Tap a placed piece to put it back.'
+    ),
     answerRow,
     pool,
     checkBtn
@@ -337,7 +344,7 @@ function renderSort(question, mount, { onResult, onStep }) {
           mount.append(
             feedbackPanel({
               correct: earned === items.length,
-              heading: `You placed ${earned} of ${items.length} correctly.`,
+              heading: `That's all ${items.length} sorted - ${earned} of ${items.length} correct.`,
               question,
             })
           );

@@ -25,7 +25,7 @@
         {
           "id": "cases",
           "title": "Cases",
-          "blurb": "Party names, neutral citations and law reports.",
+          "blurb": "The biggest topic, so it gets two short levels: reading citations, then writing them.",
           "status": "ready",
           "dataFile": "data/cases.json"
         },

@@ -150,6 +150,12 @@ for (const mod of allModules.filter((m) => m.dataFile)) {
           }
           for (const f of q.fragments ?? []) checkRich(where, f);
           for (const d of q.distractors ?? []) checkRich(where, d);
+          for (const h of q.headings ?? []) {
+            if (!q.fragments?.includes(h)) {
+              problem(where, `heading "${h}" is not one of the fragments`);
+            }
+          }
+          checkRich(where, q.hint);
           for (const field of q.brief ?? []) {
             if (!field.label || !field.value) problem(where, 'brief rows need "label" and "value"');
           }
@@ -210,6 +216,12 @@ if (registry.capstone) {
       }
       if (!Array.isArray(quiz.pool) || quiz.pool.length < quiz.pick) {
         problem(qWhere, `pool needs at least ${quiz.pick} question ids`);
+      }
+      for (const card of quiz.intro ?? []) {
+        if (!card.body) problem(qWhere, 'quiz intro card missing "body"');
+        checkRich(qWhere, card.title);
+        checkRich(qWhere, card.body);
+        for (const item of card.bullets ?? []) checkRich(qWhere, item);
       }
       for (const id of quiz.pool ?? []) {
         if (!questionIds.has(id)) problem(qWhere, `pool references unknown question id "${id}"`);

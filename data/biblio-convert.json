@@ -4,7 +4,7 @@
   "levels": [
     {
       "id": "biblio-convert-1",
-      "title": "Small changes, easy marks",
+      "title": "Small changes, big difference",
       "intro": [
         {
           "title": "Your essay's footnotes",
@@ -77,31 +77,6 @@
           "correct": 0,
           "explain": "In the bibliography, the surname comes first, followed by the author's initial(s) - not their first name.",
           "ruleRef": { "label": "Journal articles - general guidance" }
-        },
-        {
-          "id": "bc1-q4",
-          "type": "choice",
-          "footnotes": [
-            {
-              "n": 4,
-              "text": "Paul Craig, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440, 442."
-            }
-          ],
-          "prompt": "Footnote 4 pinpointed page 442. What does your bibliography entry end with?",
-          "options": [
-            { "text": "440. - the first page only" },
-            {
-              "text": "440, 442. - keep the pinpoint",
-              "explain": "Pinpoints are for footnotes. The bibliography lists the article itself, ending at its first page: 440."
-            },
-            {
-              "text": "442. - the page you actually used",
-              "explain": "The bibliography points at the whole article, so it ends with the first page: 440."
-            }
-          ],
-          "correct": 0,
-          "explain": "Bibliography entries drop pinpoints - the entry ends at the first page of the article.",
-          "ruleRef": { "label": "Creating a bibliography" }
         },
         {
           "id": "bc1-q2",

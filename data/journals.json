@@ -91,25 +91,6 @@
           "ruleRef": { "label": "Journal articles - creating the footnote" }
         },
         {
-          "id": "j-q4",
-          "type": "choice",
-          "prompt": "In [2005] PL 440, what is the 440?",
-          "options": [
-            { "text": "The first page of the article" },
-            {
-              "text": "The volume number",
-              "explain": "PL has no volume number - that is why the year wears square brackets. 440 is the first page of the article."
-            },
-            {
-              "text": "The article number",
-              "explain": "Journals cite by page: 440 is the first page of the article."
-            }
-          ],
-          "correct": 0,
-          "explain": "A journal citation ends with the number of the first page of the article.",
-          "ruleRef": { "label": "Journal articles - creating the footnote" }
-        },
-        {
           "id": "j-q5",
           "type": "gapfill",
           "prompt": "Send your reader to page 442 of Craig's article.",

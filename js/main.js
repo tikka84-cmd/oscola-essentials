@@ -79,7 +79,13 @@ async function init() {
       case 'level': {
         const level = levelById.get(state.id);
         if (!level) return render({ view: 'home' });
-        runLevel({ level, progress, mount, onExit: () => history.back() });
+        runLevel({
+          level,
+          progress,
+          mount,
+          onExit: () => history.back(),
+          onDone: () => navigate({ view: 'home' }),
+        });
         return;
       }
       case 'quiz': {
@@ -118,10 +124,16 @@ async function init() {
         return q;
       });
     runLevel({
-      level: { id: quizSpec.id, title: registry.capstone.title, questions },
+      level: {
+        id: quizSpec.id,
+        title: registry.capstone.title,
+        intro: quizSpec.intro,
+        questions,
+      },
       progress,
       mount,
       onExit: () => history.back(),
+      onDone: () => navigate({ view: 'home' }),
       quiz: {
         passMark: quizSpec.pass,
         onPass: () => navigate({ view: 'certificate' }),

@@ -11,7 +11,7 @@
           "body": "You converted the entries - now assemble the bibliography itself. Two more sources turned up in the essay along the way: a second case and a statutory instrument. By the end of this level you will have shelved all six - **right sections, right order**."
         },
         {
-          "title": "The alphabet, lawyer-style",
+          "title": "How each table is ordered",
           "body": "Within each section everything runs alphabetically - but each section has its own idea of the alphabet:",
           "bullets": [
             "**Cases** - by the first major word of the case name, so Re Farquar's Estate sits under **F** as 'Farquar's Estate, Re'",
@@ -125,7 +125,9 @@
           "teach": {
             "body": "The finale brings it all together: **section headings in order**, each entry in the **right section**, each section in its own **alphabetical order** - statutes before statutory instruments, cases by first major word, secondary sources by surname."
           },
-          "prompt": "Build the entire bibliography - headings and all six entries.",
+          "prompt": "Build the entire bibliography, exactly as it would appear at the end of the essay.",
+          "hint": "Headings first, then each entry beneath its heading. Tap or drag - tap a placed piece to put it back.",
+          "headings": ["Table of Cases", "Table of Legislation", "Secondary Sources"],
           "fragments": [
             "Table of Cases",
             "Chapman v UK (2001) 33 EHRR 18.",
@@ -137,27 +139,8 @@
             "Craig P, 'Theory, \"Pure Theory\" and Values in Public Law' [2005] PL 440.",
             "Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
           ],
-          "explain": "Cases (Chapman, Corr), then legislation (the statute, then the SI), then secondary sources by surname (Craig, Endicott). That is a complete, correct bibliography.",
+          "explain": "Cases (Chapman, Corr), then legislation (the statute, then the SI), then secondary sources by surname (Craig, Endicott). That is a complete, correct bibliography - the whole journey, footnotes in, bibliography out.",
           "ruleRef": { "label": "Creating a bibliography" }
-        },
-        {
-          "id": "bs1-q6",
-          "type": "choice",
-          "prompt": "One last rule: a report with no author at all. Where does it go in Secondary Sources?",
-          "options": [
-            { "text": "In alphabetical order by the first major word of its title" },
-            {
-              "text": "At the very end of the section",
-              "explain": "No-author works join the alphabet like everything else - filed by the first major word of the title."
-            },
-            {
-              "text": "Under 'Anonymous'",
-              "explain": "OSCOLA never invents an author - the title itself files the work, by its first major word."
-            }
-          ],
-          "correct": 0,
-          "explain": "If there is no author, list the work in alphabetical order of the first major word of the title.",
-          "ruleRef": { "label": "Secondary sources" }
         }
       ]
     }

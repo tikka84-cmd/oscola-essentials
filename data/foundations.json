@@ -24,7 +24,7 @@
         },
         {
           "title": "Footnotes have manners",
-          "body": "Two small habits, easy marks:",
+          "body": "Two small habits that make every footnote look right:",
           "bullets": [
             "The marker goes at the **end of the sentence** (unless it relates to one specific word or phrase)",
             "Every footnote **closes with a full stop**"
@@ -120,7 +120,7 @@
             }
           ],
           "correct": 0,
-          "explain": "Close footnotes with a full stop. It is one of the easiest OSCOLA marks to collect.",
+          "explain": "Close footnotes with a full stop. It is one of the easiest OSCOLA habits to get right.",
           "ruleRef": { "label": "Creating footnotes" }
         },
         {
@@ -139,7 +139,7 @@
             }
           ],
           "correct": 0,
-          "explain": "If you include the name of the statute and the relevant section and year in your text, there is no need for a footnote.",
+          "explain": "If you include the name of the statute and the relevant section and year in your text, there is no need for a footnote. (The Act still earns its place in your bibliography's Table of Legislation.)",
           "ruleRef": { "label": "Legislation - general guidance" }
         }
       ]
@@ -150,7 +150,12 @@
       "intro": [
         {
           "title": "The two halves of referencing",
-          "body": "**Footnotes** happen as you write, on every page. Then, at the end of your work, the **bibliography** gathers every source you referred to into one organised list. Best news first: the bibliography is **not included in your word count**."
+          "body": "They look similar, but they do different jobs for your reader:",
+          "bullets": [
+            "**Footnotes** sit on the page so your reader can find - and pinpoint - the **exact source** behind each claim",
+            "The **bibliography** sits at the end to show the **range of your reading** at a glance - so it needs less detail",
+            "And the bibliography is **not included in your word count**"
+          ]
         },
         {
           "title": "Three sections, always in order",
@@ -253,28 +258,6 @@
           ],
           "explain": "Cases, then legislation (statutes and SIs), then everything else as Secondary Sources - including official publications.",
           "ruleRef": { "label": "Creating a bibliography" }
-        },
-        {
-          "id": "f2-q8",
-          "type": "choice",
-          "teach": {
-            "body": "Each section of the bibliography runs in alphabetical order: cases by the first major word of the case name, legislation by the first significant word of the title, and secondary sources by author surname."
-          },
-          "prompt": "Where is the case Re Farquar's Estate listed in the Table of Cases?",
-          "options": [
-            { "text": "Under F, as 'Farquar's Estate, Re'" },
-            {
-              "text": "Under R, for 'Re'",
-              "explain": "'Re' is not a major word - cases are listed by the first major word, so it files under F."
-            },
-            {
-              "text": "Wherever it was first cited in the essay",
-              "explain": "The Table of Cases is alphabetical, not in citation order - this one files under F."
-            }
-          ],
-          "correct": 0,
-          "explain": "List cases alphabetically by the first major word: Re Farquar's Estate is listed as 'Farquar's Estate, Re'.",
-          "ruleRef": { "label": "Table of cases" }
         }
       ]
     }

@@ -14,7 +14,10 @@ import {
 // Pass a `quiz` option ({ passMark, onPass, onRetry }) to run a level as the
 // final quiz: no checkpoints, pass/fail results, and no completion record -
 // only the quiz result is stored.
-export function runLevel({ level, progress, mount, onExit, quiz }) {
+// onExit = leaving mid-level (goes back where you came from);
+// onDone = finishing the level (goes home, so nobody lands on a menu screen).
+export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
+  const finish = onDone ?? onExit;
   const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
   const checkpoint = quiz ? null : takeCheckpoint(progress, level.id, total);
 
@@ -203,7 +206,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
 
     const done = el('button', 'btn btn-primary', 'Done');
     done.type = 'button';
-    done.addEventListener('click', onExit);
+    done.addEventListener('click', finish);
 
     const row = el('div', 'btn-row');
     row.append(again, done);
@@ -244,7 +247,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
       cert.addEventListener('click', quiz.onPass);
       const home = el('button', 'btn', 'Back to home');
       home.type = 'button';
-      home.addEventListener('click', onExit);
+      home.addEventListener('click', finish);
       row.append(cert, home);
     } else {
       const retry = el('button', 'btn btn-primary', 'Try again');
@@ -252,7 +255,7 @@ export function runLevel({ level, progress, mount, onExit, quiz }) {
       retry.addEventListener('click', quiz.onRetry);
       const home = el('button', 'btn', 'Back to home');
       home.type = 'button';
-      home.addEventListener('click', onExit);
+      home.addEventListener('click', finish);
       row.append(retry, home);
     }
     view.append(row);
