@@ -85,6 +85,14 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 .home-header { text-align: center; margin: 16px 0 28px; }
 
+.home-cert-hint {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.home-cert-hint::before { content: "🎓 "; }
+
 .home-attribution { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
 .home-attribution a { color: var(--link); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--link); }
 .home-attribution a:hover { color: var(--navy); border-color: var(--navy); }
