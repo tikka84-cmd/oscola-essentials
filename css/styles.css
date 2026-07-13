@@ -61,6 +61,24 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   outline-offset: 2px;
 }
 
+/* Programmatic focus targets (the heading/content we move focus to on a
+   view change) are not tab-reachable, so they should not draw a focus box. */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Visible only to screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
 /* key terms in teaching content */
 .intro-body strong, .card-points strong, .teach-body strong,
 .feedback-body strong, .card-blurb strong, .results-outro strong {
@@ -187,7 +205,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .level-row-status { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; }
 .level-done .level-row-status { color: var(--green); font-weight: 700; }
 
-.strands-quiet { opacity: 0.75; }
+/* The strands sit below the "Start here" hero; the hero's prominence
+   carries the visual hierarchy, so we do not dim this text (dimming with
+   opacity dropped it below the WCAG AA contrast threshold). */
 .strands-note {
   text-align: center;
   color: var(--ink-soft);
@@ -282,7 +302,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* capstone: the final quiz and certificate */
 .capstone { margin-bottom: 8px; }
-.capstone-locked { opacity: 0.85; border-top: 5px solid var(--line); }
+.capstone-locked { border-top: 5px solid var(--line); }
 .capstone-open { border-top: 5px solid var(--gold); }
 .capstone-passed { border-top: 5px solid var(--green); }
 .capstone-locked .card-kicker { color: var(--ink-soft); }
@@ -444,8 +464,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   padding: 10px 14px;
   margin: 6px 0;
   font-size: 0.95rem;
-  /* each rung down fades and narrows a little (clamped for long lists) */
-  opacity: max(0.55, calc(1 - var(--rung) * 0.13));
+  /* each rung down narrows a little to signal descending authority - the
+     top/bottom labels convey it too. (We used to fade the text with opacity
+     as well, but that pushed the lower rungs below AA contrast.) */
   width: max(72%, calc(100% - var(--rung) * 6%));
 }
 

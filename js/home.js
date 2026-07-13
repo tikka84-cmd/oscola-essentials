@@ -216,6 +216,7 @@ export function renderHome({
         )
       );
       const track = el('div', 'progress-track');
+      track.setAttribute('aria-hidden', 'true'); // "X of N done" is in the blurb
       const fill = el('div', 'progress-fill');
       fill.style.width = `${Math.round((doneLevels / allLevels.length) * 100)}%`;
       track.append(fill);

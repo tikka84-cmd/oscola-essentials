@@ -9,7 +9,7 @@ import { renderHome, renderModule } from './home.js';
 import { runLevel } from './engine.js';
 import { renderCertificate } from './certificate.js';
 import { confirmModal } from './modal.js';
-import { el, shuffle } from './format.js';
+import { el, shuffle, focusView } from './format.js';
 
 const mount = document.getElementById('app');
 
@@ -91,11 +91,13 @@ async function init() {
           onPlayLevel: (level) => navigate({ view: 'level', id: level.id }),
           onBack: () => history.back(),
         });
+        focusView(mount);
         return;
       }
       case 'level': {
         const level = levelById.get(state.id);
         if (!level) return render({ view: 'home' });
+        // The engine renders and manages focus for each of its own screens.
         runLevel({
           level,
           progress,
@@ -112,6 +114,7 @@ async function init() {
       case 'certificate': {
         if (!progress.capstone?.passed) return render({ view: 'home' });
         renderCertificate({ registry, record: progress.capstone, mount, onBack: () => history.back() });
+        focusView(mount);
         return;
       }
       default:
@@ -126,6 +129,7 @@ async function init() {
           onViewCertificate: () => navigate({ view: 'certificate' }),
           onReset: resetProgress,
         });
+        focusView(mount);
     }
   }
 

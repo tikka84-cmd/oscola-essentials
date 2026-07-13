@@ -1,7 +1,7 @@
 // Runs one level: intro cards, then questions with immediate feedback,
 // then a short results screen. Progress is checkpointed after every answer.
 
-import { el, renderRich } from './format.js';
+import { el, renderRich, focusView } from './format.js';
 import { renderQuestion, maxPoints, footnotePanel } from './questions.js';
 import {
   saveCheckpoint,
@@ -86,6 +86,7 @@ export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
     view.append(nav);
 
     mount.replaceChildren(view);
+    focusView(mount);
   }
 
   // ----- recap tab: the level's cards, minimised at the top of the
@@ -131,6 +132,7 @@ export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
 
     const qMount = el('div', 'question');
     qMount.dataset.qid = question.id;
+    qMount.dataset.focus = ''; // focus lands here on each new question
     view.append(qMount);
 
     renderQuestion(question, qMount, {
@@ -166,6 +168,7 @@ export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
     });
 
     mount.replaceChildren(view);
+    focusView(mount);
   }
 
   // ----- results -----
@@ -213,6 +216,7 @@ export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
     view.append(row);
 
     mount.replaceChildren(view);
+    focusView(mount);
   }
 
   // ----- quiz results: pass or try again -----
@@ -261,6 +265,7 @@ export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
     view.append(row);
 
     mount.replaceChildren(view);
+    focusView(mount);
   }
 
   // ----- chrome -----
@@ -293,7 +298,10 @@ export function runLevel({ level, progress, mount, onExit, onDone, quiz }) {
 
     const label = el('span', 'level-title', renderRich(level.title));
 
+    // Decorative: the "X of Y" counter beside it carries the same info to
+    // screen readers, so the bar itself is hidden from them.
     const bar = el('div', 'progress-track');
+    bar.setAttribute('aria-hidden', 'true');
     const fill = el('div', 'progress-fill');
     const ratio = phase === 'intro' ? 0.04 : step / steps;
     fill.style.width = `${Math.round(ratio * 100)}%`;

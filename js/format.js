@@ -35,6 +35,17 @@ export function el(tag, className, html) {
   return node;
 }
 
+// Move keyboard/screen-reader focus to the main content of a freshly
+// rendered view, so navigating the single-page app announces the new
+// screen and keyboard users are not stranded on a removed element.
+// Prefers an explicit [data-focus] target, else the first heading.
+export function focusView(container) {
+  const target = container.querySelector('[data-focus]') || container.querySelector('h1, h2, h3');
+  if (!target) return;
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+}
+
 export function shuffle(items) {
   const copy = [...items];
   for (let i = copy.length - 1; i > 0; i--) {

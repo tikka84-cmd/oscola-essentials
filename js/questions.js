@@ -68,6 +68,8 @@ export function footnotePanel(footnotes) {
 
 function feedbackPanel({ correct, heading, body, question }) {
   const panel = el('div', `feedback ${correct ? 'feedback-correct' : 'feedback-wrong'}`);
+  // Announce the result and explanation to screen readers (WCAG 4.1.3).
+  panel.setAttribute('role', 'status');
   panel.append(el('p', 'feedback-heading', heading ?? (correct ? randomPraise() : 'Not quite.')));
   if (body) panel.append(el('p', 'feedback-body', renderRich(body)));
   if (question.explain) panel.append(el('p', 'feedback-body', renderRich(question.explain)));
@@ -373,6 +375,7 @@ function renderSectionedBuild(question, mount, { onResult }) {
           ? renderRich(randomPraise())
           : renderRich(`The right order here is: ${section.fragments.join('  ·  ')}`)
       );
+      note.setAttribute('role', 'status');
       stage.append(note);
 
       index += 1;
@@ -442,6 +445,7 @@ function renderSort(question, mount, { onResult, onStep }) {
             ? renderRich(item.explain ?? randomPraise())
             : renderRich(item.explain ?? `This one belongs in ${item.bucket}.`)
         );
+        note.setAttribute('role', 'status');
         stage.append(note);
 
         if (index + 1 < items.length) {
