@@ -162,9 +162,9 @@ export function renderHome({
     a.rel = 'noopener';
     links.append(a);
   };
-  addLink('The OSCOLA Quick Guide ↗', registry.guideUrl);
-  addLink('Liverpool’s full OSCOLA guide ↗', registry.fullGuideUrl);
-  addLink('OSCOLA 5th edition (PDF) ↗', registry.oscolaPdfUrl);
+  addLink('Liverpool OSCOLA guide ↗', registry.fullGuideUrl);
+  addLink('OSCOLA Quick Guide ↗', registry.guideUrl);
+  addLink('OSCOLA 5th ed (PDF) ↗', registry.oscolaPdfUrl);
   beyond.append(links);
   view.append(beyond);
 

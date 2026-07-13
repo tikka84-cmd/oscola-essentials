@@ -259,7 +259,15 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* beyond the basics signpost */
 .signpost { margin: 8px 0 28px; }
-.signpost-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; }
+.signpost-links {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-top: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px; /* room for focus outline when scrolled */
+}
+.signpost-links a { white-space: nowrap; font-size: 0.85rem; }
 
 /* capstone: the final quiz and certificate */
 .capstone { margin-bottom: 8px; }
