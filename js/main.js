@@ -4,11 +4,11 @@
 // (and swipe-back on a phone) moves within the game instead of leaving it.
 
 import { loadRegistry, loadModule, loadJSON } from './data.js';
-import { loadProgress } from './state.js';
-import { maxPoints } from './questions.js';
+import { loadProgress, resetAllProgress } from './state.js';
 import { renderHome, renderModule } from './home.js';
 import { runLevel } from './engine.js';
 import { renderCertificate } from './certificate.js';
+import { confirmModal } from './modal.js';
 import { el, shuffle } from './format.js';
 
 const mount = document.getElementById('app');
@@ -124,7 +124,22 @@ async function init() {
           onOpenModule: (entry) => navigate({ view: 'module', id: entry.id }),
           onStartQuiz: () => navigate({ view: 'quiz' }),
           onViewCertificate: () => navigate({ view: 'certificate' }),
+          onReset: resetProgress,
         });
+    }
+  }
+
+  async function resetProgress() {
+    const ok = await confirmModal({
+      title: 'Reset all progress?',
+      body: 'This clears every completed level, your quiz result and your certificate on this device. It cannot be undone.',
+      confirmLabel: 'Yes, reset everything',
+      cancelLabel: 'Cancel',
+      danger: true,
+    });
+    if (ok) {
+      resetAllProgress();
+      window.location.reload();
     }
   }
 
@@ -160,21 +175,10 @@ async function init() {
   }
 
   // ----- initial view -----
-
+  // Always open on the home screen. A returning student who was mid-level
+  // was previously dropped straight back into a question with no context,
+  // which was disorienting. Their checkpoint still resumes the level when
+  // they choose to re-enter it from home.
   history.replaceState({ view: 'home' }, '');
-
-  // If the student closed the tab mid-level, drop them straight back in -
-  // but only if the checkpoint still matches the level's current content.
-  const checkpoint = progress.inProgress;
-  if (checkpoint) {
-    const level = levelById.get(checkpoint.levelId);
-    if (level) {
-      const total = level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
-      if (checkpoint.total === total) {
-        navigate({ view: 'level', id: level.id });
-        return;
-      }
-    }
-  }
   render({ view: 'home' });
 }

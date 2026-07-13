@@ -5,7 +5,7 @@
 
 import { el, renderRich } from './format.js';
 import { maxPoints } from './questions.js';
-import { isLevelCompleted, levelRecord, resetAllProgress } from './state.js';
+import { isLevelCompleted, levelRecord } from './state.js';
 
 function levelTotal(level) {
   return level.questions.reduce((sum, q) => sum + maxPoints(q), 0);
@@ -42,22 +42,37 @@ export function renderHome({
   onOpenModule,
   onStartQuiz,
   onViewCertificate,
+  onReset,
 }) {
   mount.replaceChildren();
 
   const view = el('section', 'home');
 
+  // ----- top bar: reset progress, always reachable once there is any -----
+  const hasProgress =
+    Object.keys(progress.levels).length > 0 || progress.inProgress || progress.capstone;
+  if (hasProgress) {
+    const topbar = el('div', 'home-topbar');
+    const reset = el('button', 'reset-btn', '↺ Reset progress');
+    reset.type = 'button';
+    reset.addEventListener('click', onReset);
+    topbar.append(reset);
+    view.append(topbar);
+  }
+
   // ----- header -----
   const head = el('header', 'home-header');
   head.append(
     el('h1', 'home-title', renderRich(registry.appTitle)),
-    el('p', 'home-tagline', renderRich(registry.tagline))
+    el('p', 'home-tagline', renderRich(registry.tagline)),
+    el(
+      'p',
+      'home-attribution',
+      renderRich(
+        `Based on the [University of Liverpool OSCOLA Quick Guide](${registry.guideUrl}) (5th edition).`
+      )
+    )
   );
-  const guideLink = el('a', 'guide-link', 'Open the University of Liverpool OSCOLA Quick Guide ↗');
-  guideLink.href = registry.guideUrl;
-  guideLink.target = '_blank';
-  guideLink.rel = 'noopener';
-  head.append(guideLink);
   view.append(head);
 
   // ----- foundations hero -----
@@ -125,22 +140,21 @@ export function renderHome({
     el(
       'p',
       'card-blurb',
-      'This covers the sources you’ll reach for most as you find your feet. For everything else, such as EU and international sources, official publications and media, the University of Liverpool’s full OSCOLA guide and Quick Guide have the recipes.'
+      'This covers the sources you’ll reach for most as you find your feet. For everything else, such as EU and international sources, official publications and media, the guides below have the recipes.'
     )
   );
   const links = el('div', 'signpost-links');
-  if (registry.fullGuideUrl) {
-    const full = el('a', 'guide-link', 'The full OSCOLA guide ↗');
-    full.href = registry.fullGuideUrl;
-    full.target = '_blank';
-    full.rel = 'noopener';
-    links.append(full);
-  }
-  const quick = el('a', 'guide-link', 'The OSCOLA Quick Guide ↗');
-  quick.href = registry.guideUrl;
-  quick.target = '_blank';
-  quick.rel = 'noopener';
-  links.append(quick);
+  const addLink = (label, url) => {
+    if (!url) return;
+    const a = el('a', 'guide-link', label);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    links.append(a);
+  };
+  addLink('The OSCOLA Quick Guide ↗', registry.guideUrl);
+  addLink('Liverpool’s full OSCOLA guide ↗', registry.fullGuideUrl);
+  addLink('OSCOLA 5th edition (PDF) ↗', registry.oscolaPdfUrl);
   beyond.append(links);
   view.append(beyond);
 
@@ -202,21 +216,9 @@ export function renderHome({
   }
 
   // ----- footer -----
-  const footer = el(
-    'footer',
-    'home-footer',
-    'Progress saves automatically in this browser. Based on the University of Liverpool OSCOLA Quick Guide (5th edition). '
+  view.append(
+    el('footer', 'home-footer', 'Progress saves automatically in this browser, on this device.')
   );
-  const reset = el('button', 'reset-link', 'Reset progress');
-  reset.type = 'button';
-  reset.addEventListener('click', () => {
-    if (confirm('Start again from scratch? All progress will be cleared.')) {
-      resetAllProgress();
-      window.location.reload();
-    }
-  });
-  footer.append(reset);
-  view.append(footer);
 
   mount.append(view);
 

@@ -69,7 +69,25 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 
 /* ---------- home ---------- */
 
-.home-header { text-align: center; margin: 24px 0 28px; }
+.home-topbar { display: flex; justify-content: flex-end; margin: 4px 0 -8px; }
+.reset-btn {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.reset-btn:hover { color: var(--red); border-color: var(--red-line); background: var(--red-soft); }
+
+.home-header { text-align: center; margin: 16px 0 28px; }
+
+.home-attribution { margin: 8px 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.home-attribution a { color: var(--link); font-weight: 600; text-decoration: none; border-bottom: 1px dotted var(--link); }
+.home-attribution a:hover { color: var(--navy); border-color: var(--navy); }
 
 .home-title {
   font-size: 2.1rem;
@@ -736,6 +754,37 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .cert-stage svg { display: block; }
 .cert-hint { color: var(--ink-soft); font-size: 0.85rem; margin: 8px 0 0; }
+
+/* footnote marker (superscript in example sentences) */
+.marker { color: var(--navy); font-weight: 700; font-size: 0.72em; }
+.q-citation .marker { font-family: var(--sans); }
+
+/* ---------- confirmation modal ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 40, 58, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 60;
+  animation: rise 0.15s ease;
+}
+.modal-panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 44px rgba(35, 40, 58, 0.4);
+  max-width: 420px;
+  width: 100%;
+  padding: 22px 24px;
+}
+.modal-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; color: var(--navy); }
+.modal-body { margin: 0 0 18px; color: var(--ink); font-size: 0.95rem; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.btn-danger { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-danger:hover:not(:disabled) { background: #a53c25; border-color: #a53c25; }
 
 /* ---------- animation ---------- */
 

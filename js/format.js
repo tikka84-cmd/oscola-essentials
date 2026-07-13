@@ -13,6 +13,7 @@ export function escapeHTML(text) {
 
 // **key term** -> <strong>key term</strong> (bold before italics, so ** wins)
 // *Administrative Law* -> <i>Administrative Law</i>
+// ^{1} -> <sup>1</sup> (footnote markers in example sentences)
 // [Cardiff Index](https://...) -> a link opening in a new tab (http/https only)
 // \n -> line break (for showing footnote/bibliography pairs on two lines)
 export function renderRich(text) {
@@ -23,6 +24,7 @@ export function renderRich(text) {
     )
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<i>$1</i>')
+    .replace(/\^\{([^}]+)\}/g, '<sup class="marker">$1</sup>')
     .replace(/\n/g, '<br>');
 }
 

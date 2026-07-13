@@ -1,6 +1,7 @@
 ﻿// The certificate view. The student types their name, sees it rendered live
-// on an ornate certificate, and downloads it as a PNG. The name is used only
-// to draw the certificate - it is never stored and never leaves the browser.
+// on an ornate certificate, and downloads it as a PDF (or PNG). The name is
+// used only to draw the certificate - it is never stored and never leaves
+// the browser.
 
 import { el, escapeHTML } from './format.js';
 
@@ -8,7 +9,7 @@ export function renderCertificate({ registry, record, mount, onBack }) {
   mount.replaceChildren();
   const view = el('section', 'cert-view');
 
-  const back = el('button', 'btn-quiet', 'â€¹ Home');
+  const back = el('button', 'btn-quiet', '‹ Back');
   back.type = 'button';
   back.addEventListener('click', onBack);
   view.append(back);
@@ -18,7 +19,7 @@ export function renderCertificate({ registry, record, mount, onBack }) {
     el(
       'p',
       'cert-privacy',
-      'Type your name to place it on the certificate. It is only drawn onto the image - never stored, never sent anywhere.'
+      'Type your name to place it on the certificate. It is only drawn onto the certificate itself - never stored, never sent anywhere.'
     )
   );
 
@@ -32,10 +33,14 @@ export function renderCertificate({ registry, record, mount, onBack }) {
   const stage = el('div', 'cert-stage');
   view.append(stage);
 
-  const download = el('button', 'btn btn-primary', 'Download as image');
-  download.type = 'button';
-  const hint = el('p', 'cert-hint', 'Saves a PNG you can keep or email to your tutor.');
-  view.append(download, hint);
+  const pdfBtn = el('button', 'btn btn-primary', 'Download as PDF');
+  pdfBtn.type = 'button';
+  const pngBtn = el('button', 'btn', 'Download as image (PNG)');
+  pngBtn.type = 'button';
+  const row = el('div', 'btn-row btn-row-left');
+  row.append(pdfBtn, pngBtn);
+  const hint = el('p', 'cert-hint', 'PDF is best for printing or emailing to a tutor.');
+  view.append(row, hint);
 
   function draw() {
     stage.innerHTML = certificateSVG({
@@ -50,33 +55,130 @@ export function renderCertificate({ registry, record, mount, onBack }) {
   input.addEventListener('input', draw);
   draw();
 
-  download.addEventListener('click', () => {
-    const svg = stage.querySelector('svg');
-    const xml = new XMLSerializer().serializeToString(svg);
-    const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const img = new Image();
-    img.onload = () => {
-      const scale = 2; // crisp export
-      const canvas = document.createElement('canvas');
-      canvas.width = 1100 * scale;
-      canvas.height = 800 * scale;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      const link = document.createElement('a');
-      link.download = 'oscola-certificate.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    };
-    img.src = url;
+  pdfBtn.addEventListener('click', async () => {
+    try {
+      const canvas = await renderCanvas(stage.querySelector('svg'), 3);
+      const jpeg = dataUrlToBytes(canvas.toDataURL('image/jpeg', 0.95));
+      const pdf = buildPdf({ jpeg, imgW: canvas.width, imgH: canvas.height, pageW: 792, pageH: 576 });
+      downloadBlob(new Blob([pdf], { type: 'application/pdf' }), 'oscola-essentials-certificate.pdf');
+    } catch (err) {
+      console.error('Certificate PDF failed', err);
+    }
+  });
+
+  pngBtn.addEventListener('click', async () => {
+    try {
+      const canvas = await renderCanvas(stage.querySelector('svg'), 2);
+      canvas.toBlob((blob) => downloadBlob(blob, 'oscola-essentials-certificate.png'), 'image/png');
+    } catch (err) {
+      console.error('Certificate PNG failed', err);
+    }
   });
 
   mount.append(view);
 }
 
+// ---------- export helpers ----------
+
+// Draw the certificate SVG onto a canvas at the given scale (1100x800 base).
+function renderCanvas(svgEl, scale) {
+  return new Promise((resolve, reject) => {
+    const xml = new XMLSerializer().serializeToString(svgEl);
+    const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1100 * scale;
+      canvas.height = 800 * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fdfcf7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas);
+    };
+    img.onerror = (e) => {
+      URL.revokeObjectURL(url);
+      reject(e);
+    };
+    img.src = url;
+  });
+}
+
+function dataUrlToBytes(dataUrl) {
+  const binary = atob(dataUrl.split(',')[1]);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.download = filename;
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// A minimal single-page PDF wrapping a JPEG image (DCTDecode), built by hand
+// so the app stays dependency-free.
+function buildPdf({ jpeg, imgW, imgH, pageW, pageH }) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  let length = 0;
+  const push = (bytes) => {
+    chunks.push(bytes);
+    length += bytes.length;
+  };
+  const pushStr = (s) => push(enc.encode(s));
+  const offsets = {};
+  const begin = (n) => {
+    offsets[n] = length;
+  };
+
+  pushStr('%PDF-1.4\n');
+  push(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a])); // binary marker
+
+  begin(1);
+  pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  begin(2);
+  pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  begin(3);
+  pushStr(
+    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] ` +
+      `/Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`
+  );
+  begin(4);
+  pushStr(
+    `4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} ` +
+      `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`
+  );
+  push(jpeg);
+  pushStr('\nendstream\nendobj\n');
+  const content = `q ${pageW} 0 0 ${pageH} 0 0 cm /Im0 Do Q`;
+  begin(5);
+  pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
+
+  const xrefPos = length;
+  let xref = 'xref\n0 6\n0000000000 65535 f \n';
+  for (let n = 1; n <= 5; n++) {
+    xref += String(offsets[n]).padStart(10, '0') + ' 00000 n \n';
+  }
+  pushStr(xref);
+  pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF\n`);
+
+  const out = new Uint8Array(length);
+  let p = 0;
+  for (const c of chunks) {
+    out.set(c, p);
+    p += c.length;
+  }
+  return out;
+}
+
 function certificateSVG({ name, appTitle, subtitle, score, total, date }) {
-  const safeName = escapeHTML(name) || 'Â ';
+  const safeName = escapeHTML(name) || ' ';
   const nameSize = name.length > 24 ? 42 : 54;
 
   return `
@@ -135,6 +237,6 @@ function certificateSVG({ name, appTitle, subtitle, score, total, date }) {
   </text>
 
   <!-- footer -->
-  <text x="550" y="756" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#5a6072">Generated locally in the browser &#8212; no personal data is stored or transmitted.</text>
+  <text x="550" y="756" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#5a6072">Generated locally in the browser - no personal data is stored or transmitted.</text>
 </svg>`;
 }

@@ -15,6 +15,12 @@
           ]
         },
         {
+          "title": "Marker and footnote",
+          "body": "The small raised number at the end of a sentence is the **footnote marker**. It points to a matching numbered **footnote** at the foot of the page, where the citation actually lives. Here the marker ^{1} in the text leads your reader down to footnote 1:",
+          "example": "The appeal was dismissed.^{1}",
+          "footnotes": ["Corr v IBC Vehicles [2008] UKHL 13."]
+        },
+        {
           "title": "Why bother?",
           "body": "Whenever you claim 'the law is x', you cite an authority for it. That citation is part of your **evidence**:",
           "bullets": [
@@ -26,7 +32,7 @@
           "title": "Footnotes have manners",
           "body": "Two small habits that make every footnote look right:",
           "bullets": [
-            "The marker goes at the **end of the sentence** (unless it relates to one specific word or phrase)",
+            "The **marker** goes at the **end of the sentence** (unless it relates to one specific word or phrase)",
             "Every footnote **closes with a full stop**"
           ]
         }

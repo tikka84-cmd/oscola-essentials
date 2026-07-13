@@ -1,8 +1,9 @@
 {
   "appTitle": "OSCOLA Essentials",
-  "tagline": "OSCOLA referencing, learned in short bursts.",
+  "tagline": "A short, interactive course in legal referencing.",
   "guideUrl": "https://libguides.liverpool.ac.uk/referencing/oscola_quickguide",
   "fullGuideUrl": "https://libguides.liverpool.ac.uk/referencing/oscola",
+  "oscolaPdfUrl": "https://www.law.ox.ac.uk/sites/default/files/2026-03/OSCOLA%205.pdf",
   "capstone": {
     "title": "The final quiz",
     "blurb": "Ten questions from across the whole course. Pass with 8 to earn your certificate.",
