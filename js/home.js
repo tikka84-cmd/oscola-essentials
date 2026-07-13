@@ -68,11 +68,7 @@ export function renderHome({
   );
   if (registry.capstone) {
     head.append(
-      el(
-        'p',
-        'home-cert-hint',
-        renderRich('Finish every level to unlock a certificate you can download.')
-      )
+      el('p', 'home-cert-hint', renderRich('Finish every level to unlock your certificate.'))
     );
   }
   head.append(
@@ -144,10 +140,35 @@ export function renderHome({
   }
   view.append(strandsWrap);
 
-  // ----- capstone: the final quiz and certificate -----
-  // Shown before "Beyond the basics" so it reads as the reward for
-  // finishing the core course, not an afterthought tacked on below the
-  // extra-reading section.
+  // ----- beyond the basics: where the rest of OSCOLA lives -----
+  // Kept above the capstone so a student scrolling down to the final quiz
+  // passes this signpost on the way - the certificate hint at the top of
+  // the page is what makes sure the quiz itself is not missed.
+  const beyond = el('div', 'card signpost');
+  beyond.append(
+    el('p', 'card-kicker', 'Beyond the basics'),
+    el(
+      'p',
+      'card-blurb',
+      'This covers the sources you’ll reach for most as you find your feet. For everything else, such as EU and international sources, official publications and media, the guides below have the recipes.'
+    )
+  );
+  const links = el('div', 'signpost-links');
+  const addLink = (label, url) => {
+    if (!url) return;
+    const a = el('a', 'guide-link', label);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    links.append(a);
+  };
+  addLink('The OSCOLA Quick Guide ↗', registry.guideUrl);
+  addLink('Liverpool’s full OSCOLA guide ↗', registry.fullGuideUrl);
+  addLink('OSCOLA 5th edition (PDF) ↗', registry.oscolaPdfUrl);
+  beyond.append(links);
+  view.append(beyond);
+
+  // ----- capstone: the final quiz and certificate (kept last) -----
   if (registry.capstone) {
     const allLevels = [...moduleData.values()].flatMap((m) => m.levels);
     const doneLevels = allLevels.filter((lv) => isLevelCompleted(progress, lv.id)).length;
@@ -203,31 +224,6 @@ export function renderHome({
 
     view.append(card);
   }
-
-  // ----- beyond the basics: where the rest of OSCOLA lives -----
-  const beyond = el('div', 'card signpost');
-  beyond.append(
-    el('p', 'card-kicker', 'Beyond the basics'),
-    el(
-      'p',
-      'card-blurb',
-      'This covers the sources you’ll reach for most as you find your feet. For everything else, such as EU and international sources, official publications and media, the guides below have the recipes.'
-    )
-  );
-  const links = el('div', 'signpost-links');
-  const addLink = (label, url) => {
-    if (!url) return;
-    const a = el('a', 'guide-link', label);
-    a.href = url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    links.append(a);
-  };
-  addLink('The OSCOLA Quick Guide ↗', registry.guideUrl);
-  addLink('Liverpool’s full OSCOLA guide ↗', registry.fullGuideUrl);
-  addLink('OSCOLA 5th edition (PDF) ↗', registry.oscolaPdfUrl);
-  beyond.append(links);
-  view.append(beyond);
 
   // ----- footer -----
   view.append(
