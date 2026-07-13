@@ -269,6 +269,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 }
 .signpost-links a { white-space: nowrap; font-size: 0.85rem; }
 
+/* Narrow phones: stack the links instead of scrolling them sideways. */
+@media (max-width: 420px) {
+  .signpost-links {
+    flex-direction: column;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 8px;
+  }
+  .signpost-links a { white-space: normal; }
+}
+
 /* capstone: the final quiz and certificate */
 .capstone { margin-bottom: 8px; }
 .capstone-locked { opacity: 0.85; border-top: 5px solid var(--line); }
