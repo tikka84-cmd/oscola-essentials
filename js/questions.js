@@ -409,6 +409,7 @@ function renderSectionedBuild(question, mount, { onResult }) {
 
 function renderSort(question, mount, { onResult, onStep }) {
   mount.append(promptBlock(question));
+  mount.append(el('p', 'build-hint', 'Tap the section each source belongs in.'));
 
   const stage = el('div', 'sort-stage');
   mount.append(stage);

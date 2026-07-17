@@ -113,9 +113,6 @@
         {
           "id": "j-q6",
           "type": "choice",
-          "teach": {
-            "body": "Articles found on databases such as Westlaw or Lexis are online versions of printed journal articles: cite them as if they were print. Never cite the database itself - cite the source, not the tool used to locate it."
-          },
           "prompt": "You found Young's article on Westlaw. What goes in your footnote?",
           "options": [
             { "text": "Alison L Young, 'In Defence of Due Deference' (2009) 72 MLR 554." },

@@ -51,10 +51,6 @@
         {
           "id": "bc1-q1",
           "type": "gapfill",
-          "teach": {
-            "body": "In footnotes, the author's first name comes before their surname. In the bibliography, the **surname comes first**, followed by the author's **initial(s)** - not their first name.",
-            "example": "Footnote: Timothy Endicott, *Administrative Law* (2nd edn, OUP 2011).\nBibliography: Endicott T, *Administrative Law* (2nd edn, OUP 2011)."
-          },
           "footnotes": [
             {
               "n": 4,

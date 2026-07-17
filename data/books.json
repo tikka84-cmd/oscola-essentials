@@ -90,9 +90,6 @@
         {
           "id": "bk-q4",
           "type": "choice",
-          "teach": {
-            "body": "All publications with an ISBN should be cited as a book, whether read online or in print."
-          },
           "prompt": "You read Endicott's book as an ebook on a library database. How do you cite it?",
           "options": [
             { "text": "Exactly as the print book - same recipe, no URL" },

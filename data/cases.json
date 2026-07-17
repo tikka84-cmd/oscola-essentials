@@ -156,7 +156,7 @@
       "intro": [
         {
           "title": "Where cases get printed",
-          "body": "For most of legal history, the printed law report was a case's only address - and the reports themselves have a **pecking order**. Given a choice, cite the **most authoritative** one you can. The citation runs: **year, volume, series abbreviation, first page**.",
+          "body": "For most of legal history, the printed law report was a case's only address - and the reports themselves rank in an **order of authority**. Given a choice, cite the **most authoritative** one you can. The citation runs: **year, volume, series abbreviation, first page**.",
           "footnotes": ["*Corr v IBC Vehicles* [2008] 1 AC 884."],
           "list": [
             "The Law Reports - Appeal Cases (AC), Chancery Division (Ch), Family Division (Fam), Queens Bench (QB)",
@@ -168,7 +168,7 @@
         },
         {
           "title": "Then came 2001",
-          "body": "Courts now publish judgments online, on sites like BAILII, as soon as they are handed down - often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the **neutral citation**.",
+          "body": "Courts now publish judgments online, on sites like [BAILII](https://www.bailii.org/), as soon as they are handed down - often before, and sometimes without, any printed report. So every judgment gets a reference of its own: the **neutral citation**.",
           "bullets": [
             "**'Neutral'** because it belongs to no report series",
             "The abbreviation names the **court**; the final number is the **judgment number**"
